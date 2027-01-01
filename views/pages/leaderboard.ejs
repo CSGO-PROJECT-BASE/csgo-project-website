@@ -1,0 +1,74 @@
+<%# Leaderboard for every mode. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('../partials/head', { title: t('leaderboard.title'), description: t('leaderboard.description'), pageStylesheets: ['app.css', 'leaderboard.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+  <div class="app-shell">
+<%- include('../partials/app-sidebar', { active: active }) %>
+
+    <main id="main" class="dashboard-main leaderboard-page">
+      <section class="leaderboard-head">
+        <div class="leaderboard-title">
+          <p class="label"><%- th('leaderboard.p1') %></p>
+          <h1 id="leaderboardTitle"><%- th('leaderboard.h11') %></h1>
+          <p class="leaderboard-subtitle" id="leaderboardSubtitle"><%- th('leaderboard.p2') %></p>
+        </div>
+        <div class="leaderboard-controls">
+          <!-- One ladder per game mode, the same three the launcher has
+               (5 Oct 2026). js/leaderboard.js swaps the table below. -->
+          <div class="segmented leaderboard-modes" id="leaderboardModes" role="group" aria-label="<%= t('leaderboard.arialabel1') %>">
+            <button type="button" class="segmented-btn is-active" data-mode="competitive" aria-pressed="true"><%- th('leaderboard.button1') %></button>
+            <button type="button" class="segmented-btn" data-mode="wingman" aria-pressed="false"><%- th('leaderboard.button2') %></button>
+            <button type="button" class="segmented-btn" data-mode="league" aria-pressed="false"><%- th('leaderboard.button3') %></button>
+          </div>
+          <div class="leaderboard-search-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
+            <input type="search" id="leaderboardSearch" class="field-input" placeholder="<%= t('leaderboard.placeholder1') %>" aria-label="<%= t('leaderboard.arialabel2') %>" autocomplete="off">
+          </div>
+        </div>
+      </section>
+
+      <!-- The signed-in player's own place, filled in by js/leaderboard.js. -->
+      <section class="lb-own" id="leaderboardOwn" aria-label="<%= t('leaderboard.arialabel3') %>" hidden>
+        <p class="lb-own-text" id="leaderboardOwnText"></p>
+        <button type="button" class="btn btn--secondary btn--sm" id="leaderboardJumpToMe" hidden><%- th('leaderboard.button4') %></button>
+      </section>
+
+      <section class="lb-board" aria-label="<%= t('leaderboard.arialabel4') %>">
+        <table class="lb-table" id="leaderboardTable">
+          <caption class="sr-only"><%- th('leaderboard.caption1') %></caption>
+          <thead>
+            <tr id="leaderboardHeadRow">
+              <th scope="col" class="lb-c-rank"><%- th('leaderboard.th1') %></th>
+              <th scope="col" class="lb-c-name"><%- th('leaderboard.th2') %></th>
+              <th scope="col" class="lb-c-tier"><%- th('leaderboard.th3') %></th>
+              <th scope="col" class="lb-c-main"><%- th('leaderboard.th4') %></th>
+              <th scope="col" class="lb-c-extra"><%- th('leaderboard.th5') %></th>
+              <th scope="col" class="lb-c-extra"><%- th('leaderboard.th6') %></th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardTableBody">
+            <% for (let i = 0; i < 10; i++) { %>
+            <tr aria-hidden="true">
+              <td class="lb-c-rank"><span class="skeleton lb-skel"></span></td>
+              <td class="lb-c-name"><span class="lb-player"><span class="avatar lb-avatar skeleton"></span><span class="skeleton lb-skel lb-skel--name"></span></span></td>
+              <td class="lb-c-tier"><span class="skeleton lb-skel"></span></td>
+              <td class="lb-c-main"><span class="skeleton lb-skel"></span></td>
+              <td class="lb-c-extra"><span class="skeleton lb-skel"></span></td>
+              <td class="lb-c-extra"><span class="skeleton lb-skel"></span></td>
+            </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+<script type="application/json" id="pageWords"><%- scriptWords('leaderboard') %></script>
+<%- include('../partials/scripts', { scripts: ['words.js', 'auth.js', 'user.js', 'util.js', 'reveal.js', 'tabs.js', 'app.js', 'sidebar.js', 'leaderboard.js'] }) %>
+</body>
+</html>

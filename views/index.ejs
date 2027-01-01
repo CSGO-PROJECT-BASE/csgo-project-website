@@ -1,0 +1,332 @@
+<%# Home: the five answers, live numbers, reviews line, Download. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('partials/head', { title: t('index.title'), description: t('index.description'), pageStylesheets: ['styles.css', 'reviews.css', 'live-numbers.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+<%- include('partials/marketing-header') %>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-wedge" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="label reveal"><%- th('index.p1') %></p>
+        <h1 class="reveal"><%- th('index.h11') %></h1>
+        <h2 class="reveal"><%- th('index.h21') %></h2>
+        <p class="lead reveal"><%- th('index.p2') %></p>
+
+        <div class="hero-actions reveal">
+          <%# 31 Oct 2026: downloads the installer straight away instead of
+               sending people to the Discord downloads channel. The file is
+               copied in from installer with manifest\INSTALLER HERE. %>
+          <a href="<%= localHref('/assets/downloads/CsgoProjectInstaller.exe') %>" download class="btn btn--primary btn--lg">
+            <img src="/assets/icon_download.png" alt="" aria-hidden="true" width="26" height="26" />
+            <%- th('index.text1') %>
+          </a>
+          <%# 3 Nov 2026: was "Open App", which read like the desktop app. Signed-out
+              visitors get the sign-in page; script.js swaps the words to
+              "Open Dashboard" once it knows you are signed in. %>
+          <a href="<%= localHref('/pages/app.html') %>" class="btn btn--secondary btn--lg" data-signed-in-label="<%= t('common.openDashboard') %>"><%- th('index.a1') %></a>
+        </div>
+        <% if (typeof installerSize !== 'undefined' && installerSize) { %>
+        <p class="download-size reveal">Windows installer, <%= installerSize %>. Free.</p>
+        <% } %>
+        <%# Signing in only to hit Access Denied is the single worst first
+             impression this site can give - telling people up front that
+             access is still whitelist-gated, with the actual way in (Discord)
+             right there, turns that dead end into a next step instead. %>
+        <p class="hero-note reveal"><%- th('index.p3') %></p>
+
+        <%# 2 Nov 2026: our star rating (Discord reviews plus Trustpilot),
+             filled in by js/reviews.js. Stays hidden until there is a score. %>
+        <a class="review-badge is-loading" href="<%= localHref('/reviews.html') %>" data-review-badge aria-label="<%= t('index.arialabel1') %>"></a>
+
+        <%# 2 Nov 2026: live player numbers, filled in by js/live-numbers.js.
+             Hidden until there is something to show. %>
+        <div class="live-numbers is-loading" data-live-numbers aria-label="<%= t('index.arialabel2') %>">
+          <div class="live-number" data-live="players">
+            <span class="live-number__value" data-live-value></span>
+            <span class="live-number__label"><%- th('index.span1') %></span>
+          </div>
+          <div class="live-number live-number--live" data-live="online">
+            <span class="live-number__value" data-live-value></span>
+            <span class="live-number__label"><%- th('index.span2') %></span>
+          </div>
+          <div class="live-number live-number--live" data-live="searching">
+            <span class="live-number__value" data-live-value></span>
+            <span class="live-number__label"><%- th('index.span3') %></span>
+          </div>
+          <div class="live-number live-number--live" data-live="inMatch">
+            <span class="live-number__value" data-live-value></span>
+            <span class="live-number__label"><%- th('index.span4') %></span>
+          </div>
+        </div>
+
+        <ul class="hero-meta reveal" aria-label="<%= t('index.arialabel3') %>">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M2 3h9v9H2zm11 0h9v9h-9zM2 14h9v7H2zm11 0h9v7h-9z" />
+            </svg>
+            <%- th('index.text2') %>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3a1 1 0 0 1 1 1v8.59l2.3-2.3a1 1 0 0 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L11 12.59V4a1 1 0 0 1 1-1Zm-7 14a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z" />
+            </svg>
+            <%- th('index.text3') %>
+          </li>
+        </ul>
+      </div>
+
+      <%# 3 Nov 2026: the app's Play page fills the empty right side on wide
+          screens (peeking in from the right between 980 and 1180px). Hidden on
+          smaller screens, where the "Inside the app" pictures further down
+          show it instead. %>
+      <figure class="hero-shot" aria-hidden="true">
+        <img src="/assets/update-shots/hero-play-1080.webp"
+             <%- th('index.text5') %>
+             <%- th('index.text6') %>
+             width="1620" height="782" alt="" fetchpriority="high" decoding="async" />
+      </figure>
+    </section>
+
+    <section class="features" id="features">
+      <div class="container">
+        <div class="features-heading reveal">
+          <p class="label"><%- th('index.p4') %></p>
+          <h3><%- th('index.h31') %></h3>
+        </div>
+
+        <article class="card card--interactive feature-spotlight reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-6M12 21V3M19 21V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" /></svg>
+          </div>
+          <div class="feature-spotlight-body">
+            <h3><%- th('index.h32') %></h3>
+            <p><%- th('index.p5') %></p>
+          </div>
+        </article>
+
+        <div class="features-grid">
+          <article class="card card--interactive feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none" /><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" stroke="currentColor" stroke-width="2" fill="none" /></svg>
+            </div>
+            <h3><%- th('index.h33') %></h3>
+            <p><%- th('index.p6') %></p>
+          </article>
+          <article class="card card--interactive feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 9 12l4 4 7-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M15 7h5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>
+            </div>
+            <h3><%- th('index.h34') %></h3>
+            <p><%- th('index.p7') %></p>
+          </article>
+          <article class="card card--interactive feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.25 3.5 9.86 8 11 4.5-1.14 8-5.75 8-11V5l-8-3Z" stroke="currentColor" stroke-width="2" fill="none" /><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2" fill="none" /></svg>
+            </div>
+            <h3><%- th('index.h35') %></h3>
+            <p><%- th('index.p8') %></p>
+          </article>
+          <article class="card card--interactive feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" fill="none" /></svg>
+            </div>
+            <h3><%- th('index.h36') %></h3>
+            <p><%- th('index.p9') %></p>
+          </article>
+          <article class="card card--interactive feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="currentColor" stroke-width="2" fill="none" /><path d="M3.27 6.96 12 12.01l8.73-5.05" stroke="currentColor" stroke-width="2" fill="none" /><path d="M12 22.08V12" stroke="currentColor" stroke-width="2" fill="none" /></svg>
+            </div>
+            <h3><%- th('index.h37') %></h3>
+            <p><%- th('index.p10') %></p>
+          </article>
+          <article class="card card--interactive feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-2 4 2 4H5" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" /></svg>
+            </div>
+            <h3><%- th('index.h38') %></h3>
+            <p><%- th('index.p11') %></p>
+          </article>
+        </div>
+        <p class="features-more reveal"><%- th('index.p12') %></p>
+      </div>
+    </section>
+
+    <%# 2 Nov 2026: reviews. Filled in by js/reviews.js and hidden until
+         there is a score to show. %>
+    <%# 3 Nov 2026: real pictures of the app, so people can see it before
+        downloading. Click one to open it full size. %>
+    <section class="app-shots" id="inside-the-app">
+      <div class="container">
+        <div class="features-heading reveal">
+          <p class="label"><%- th('index.p13') %></p>
+          <h3><%- th('index.h39') %></h3>
+        </div>
+        <div class="app-shots__grid">
+          <figure class="app-shot reveal">
+            <a href="<%= localHref('/assets/update-shots/play-searching.webp') %>" target="_blank" rel="noopener" aria-label="<%= t('index.arialabel4') %>">
+              <img src="/assets/update-shots/play-searching-960.webp"
+                   <%- th('index.text7') %>
+                   <%- th('index.text8') %>
+                   <%- th('index.text9') %>
+                   alt="<%= t('index.alt1') %>" />
+            </a>
+            <figcaption><%- th('index.figcaption1') %></figcaption>
+          </figure>
+          <figure class="app-shot reveal">
+            <a href="<%= localHref('/assets/update-shots/stats-overview.webp') %>" target="_blank" rel="noopener" aria-label="<%= t('index.arialabel5') %>">
+              <img src="/assets/update-shots/stats-overview-960.webp"
+                   <%- th('index.text10') %>
+                   <%- th('index.text11') %>
+                   <%- th('index.text12') %>
+                   alt="<%= t('index.alt2') %>" />
+            </a>
+            <figcaption><%- th('index.figcaption2') %></figcaption>
+          </figure>
+          <figure class="app-shot reveal">
+            <a href="<%= localHref('/assets/update-shots/after-match-coach.webp') %>" target="_blank" rel="noopener" aria-label="<%= t('index.arialabel6') %>">
+              <img src="/assets/update-shots/after-match-coach-960.webp"
+                   <%- th('index.text13') %>
+                   <%- th('index.text14') %>
+                   <%- th('index.text15') %>
+                   alt="<%= t('index.alt3') %>" />
+            </a>
+            <figcaption><%- th('index.figcaption3') %></figcaption>
+          </figure>
+          <figure class="app-shot reveal">
+            <a href="<%= localHref('/assets/update-shots/team-page.webp') %>" target="_blank" rel="noopener" aria-label="<%= t('index.arialabel7') %>">
+              <img src="/assets/update-shots/team-page-960.webp"
+                   <%- th('index.text16') %>
+                   <%- th('index.text17') %>
+                   <%- th('index.text18') %>
+                   alt="<%= t('index.alt4') %>" />
+            </a>
+            <figcaption><%- th('index.figcaption4') %></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-home" id="reviews" data-review-section hidden>
+      <div class="container">
+        <div class="reviews-home__heading">
+          <div>
+            <p class="label"><%- th('index.p14') %></p>
+            <h3><%- th('index.h310') %></h3>
+            <div class="review-score" data-review-score></div>
+            <%# 17 Dec 2026: our Discord support rating, filled in by
+                 js/reviews.js and hidden until there is a first rating. %>
+            <a class="support-line" href="<%= localHref('/reviews.html#support') %>" data-support-line hidden></a>
+          </div>
+          <div class="reviews-home__links">
+            <a href="<%= localHref('/reviews.html') %>" class="news-link"><%- th('index.a2') %></a>
+          </div>
+        </div>
+        <div class="review-grid" data-review-latest></div>
+      </div>
+    </section>
+
+    <section class="news" id="news">
+      <div class="container">
+        <div class="news-heading reveal">
+          <h3><%- th('index.h311') %></h3>
+          <a href="<%= localHref('/news.html') %>" class="news-link"><%- th('index.a3') %></a>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card reveal">
+            <img src="/assets/update-shots/card-december.webp" alt="<%= t('index.alt5') %>" loading="lazy" width="330" height="186" />
+            <div>
+              <p class="news-date"><%- th('index.p15') %></p>
+              <h4><%- th('index.h41') %></h4>
+              <p><%- th('index.p16') %></p>
+              <a href="<%= localHref('/news.html#december-2026') %>"><%- th('index.a4') %></a>
+            </div>
+          </article>
+
+          <article class="news-card reveal">
+            <img src="/assets/update-shots/card-november.webp" alt="<%= t('index.alt6') %>" loading="lazy" width="330" height="186" />
+            <div>
+              <p class="news-date"><%- th('index.p17') %></p>
+              <h4><%- th('index.h42') %></h4>
+              <p><%- th('index.p18') %></p>
+              <a href="<%= localHref('/news.html#november-2026') %>"><%- th('index.a5') %></a>
+            </div>
+          </article>
+
+          <article class="news-card reveal">
+            <img src="/assets/update-shots/card-october.webp" alt="<%= t('index.alt7') %>" loading="lazy" width="330" height="186" />
+            <div>
+              <p class="news-date"><%- th('index.p19') %></p>
+              <h4><%- th('index.h43') %></h4>
+              <p><%- th('index.p20') %></p>
+              <a href="<%= localHref('/news.html#october-2026') %>"><%- th('index.a6') %></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="faq-heading reveal">
+          <p class="label"><%- th('index.p21') %></p>
+          <h3><%- th('index.h312') %></h3>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item reveal">
+            <summary><%- th('index.summary1') %></summary>
+            <p><%- th('index.p22') %></p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><%- th('index.summary2') %></summary>
+            <p><%- th('index.p23') %></p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><%- th('index.summary3') %></summary>
+            <p><%- th('index.p24') %></p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><%- th('index.summary4') %></summary>
+            <p><%- th('index.p25') %></p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><%- th('index.summary5') %></summary>
+            <p><%- th('index.p26') %></p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><%- th('index.summary7') %></summary>
+            <p><%- th('index.p28') %></p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><%- th('index.summary8') %></summary>
+            <p><%- th('index.p29') %></p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><%- th('index.summary9') %></summary>
+            <p><%- th('index.p30') %></p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><%- th('index.summary10') %></summary>
+            <p><%- th('index.p31') %></p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><%- th('index.summary11') %></summary>
+            <p><%- th('index.p32') %></p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<%- include('partials/footer') %>
+
+<%- include('partials/scripts', { scripts: ['auth.js', 'user.js', 'reveal.js', 'script.js', 'reviews.js', 'live-numbers.js'] }) %>
+</body>
+</html>

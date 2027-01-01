@@ -1,0 +1,202 @@
+/* The looks of match rows, the same on Home, Matches and the profile. */
+
+.matches-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.matches-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* .matches-table-card / .matches-footer moved to components.css - shared
+   with css/profile.css, was duplicated in both. */
+
+/* Placeholder bar for js/matchHistory.js's renderSkeleton() rows - see the
+   matching comment in css/profile.css for why this is duplicated rather
+   than shared. */
+.match-skel-bar {
+  display: block;
+  height: 14px;
+  border-radius: var(--radius-1);
+}
+
+@media (max-width: 1024px) {
+  .matches-table thead th:nth-child(4),
+  .matches-table thead th:nth-child(5),
+  .matches-table tbody td:nth-child(4),
+  .matches-table tbody td:nth-child(5) {
+    display: none;
+  }
+}
+
+/* Was hiding Map + ELO here, which left the raw K/D ratio column as the
+   only "how am I doing" number visible at phone width - backwards for a
+   product built around a competitive ELO ranking. Hides Map + the K/D ratio
+   instead, keeping ELO delta (alongside Result/Score/Date). */
+@media (max-width: 768px) {
+  .matches-table thead th:nth-child(3),
+  .matches-table thead th:nth-child(6),
+  .matches-table tbody td:nth-child(3),
+  .matches-table tbody td:nth-child(6) {
+    display: none;
+  }
+}
+
+/* Per-map win-rate breakdown (js/matches.js builds these from the already-
+   fetched match array - matchId only encodes a map *slot* like "Map 2", not
+   a real CS map name, see js/matchHistory.js's mapLabelFor). */
+.map-breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.map-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  padding: var(--space-3) var(--space-4);
+}
+.map-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.map-card-head h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-300);
+  font-weight: var(--fw-medium);
+}
+.map-card-wr {
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+.map-bar {
+  height: 5px;
+  margin-top: var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  overflow: hidden;
+}
+.map-bar-fill {
+  display: block;
+  width: 0; /* js/matches.js sets the real value via element.style.width */
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-success);
+}
+.map-card-record {
+  margin-top: var(--space-2);
+  color: var(--color-text-faint);
+  font-size: var(--fs-100);
+}
+
+.matches-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.matches-map-select {
+  width: auto;
+  min-width: 160px;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-200);
+}
+
+.matches-pagination {
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.matches-pagination-summary {
+  color: var(--color-text-faint);
+  font-size: var(--fs-200);
+}
+.pager {
+  display: flex;
+  gap: var(--space-2);
+}
+.pager-btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-1);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-200);
+  font-weight: var(--fw-medium);
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+.pager-btn:hover:not(:disabled):not(.is-active) {
+  border-color: var(--color-accent-border);
+  color: var(--color-text);
+}
+.pager-btn.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+.pager-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .matches-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .matches-map-select {
+    width: 100%;
+  }
+}
+
+@media (pointer: coarse) {
+  /* The desktop pager buttons above are 32x32, below the WCAG-recommended
+     44x44 minimum touch target. On a coarse pointer (phone/tablet) bump
+     them so Prev/Next don't get mis-tapped when they sit side-by-side. */
+  .pager-btn {
+    min-width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .matches-header-row,
+  .matches-filters {
+    align-items: stretch;
+    width: 100%;
+  }
+  .matches-filters {
+    flex-wrap: wrap;
+  }
+  .matches-filters .tabs {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+  }
+  .matches-filters .back-button {
+    padding-inline: 0;
+  }
+  .matches-filters .tabs [role="tab"] {
+    flex: 1;
+    min-height: 44px;
+    padding-inline: var(--space-2);
+  }
+}

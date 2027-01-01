@@ -1,0 +1,131 @@
+<%# The project and the team. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('../partials/head', { title: t('project.title'), description: t('project.description'), pageStylesheets: ['app.css', 'project.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+  <div class="app-shell">
+<%- include('../partials/app-sidebar', { active: active }) %>
+
+    <main id="main" class="dashboard-main project-page">
+      <section class="hero project-hero" aria-label="<%= t('project.arialabel1') %>">
+        <div class="hero-wedge" aria-hidden="true"></div>
+        <div class="hero-lines" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <div class="hero-content project-top">
+          <div class="project-header">
+            <p class="label"><%- th('project.p1') %></p>
+            <div class="tabs tabs--pill project-tabs" role="tablist" aria-label="<%= t('project.arialabel2') %>">
+              <button role="tab" id="project-tab-about" aria-selected="true" aria-controls="project-panel-about" type="button"><%- th('project.button1') %></button>
+              <button role="tab" id="project-tab-roadmap" aria-selected="false" aria-controls="project-panel-roadmap" type="button"><%- th('project.button2') %></button>
+              <button role="tab" id="project-tab-team" aria-selected="false" aria-controls="project-panel-team" type="button"><%- th('project.button3') %></button>
+              <button role="tab" id="project-tab-community" aria-selected="false" aria-controls="project-panel-community" type="button"><%- th('project.button4') %></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="project-panel-about" role="tabpanel" aria-labelledby="project-tab-about" tabindex="0">
+        <section class="card project-hero-inner reveal">
+          <div class="project-copy">
+            <h1 class="project-title"><%- th('project.h11') %></h1>
+            <p class="project-description"><%- th('project.p2') %></p>
+          </div>
+        </section>
+
+        <section class="project-features" aria-label="<%= t('project.arialabel3') %>">
+          <h2 class="sr-only"><%- th('project.h21') %></h2>
+          <article class="card feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-6M12 21V3M19 21V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" /></svg>
+            </div>
+            <h3><%- th('project.h31') %></h3>
+            <p><%- th('project.p3') %></p>
+          </article>
+          <article class="card feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0" stroke="currentColor" stroke-width="2" fill="none" /><circle cx="10" cy="8" r="5" stroke="currentColor" stroke-width="2" fill="none" /><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" stroke="currentColor" stroke-width="2" fill="none" /></svg>
+            </div>
+            <h3><%- th('project.h32') %></h3>
+            <p><%- th('project.p4') %></p>
+          </article>
+          <article class="card feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="currentColor" stroke-width="2" fill="none" /><path d="M3.27 6.96 12 12.01l8.73-5.05" stroke="currentColor" stroke-width="2" fill="none" /><path d="M12 22.08V12" stroke="currentColor" stroke-width="2" fill="none" /></svg>
+            </div>
+            <h3><%- th('project.h33') %></h3>
+            <p><%- th('project.p5') %></p>
+          </article>
+          <article class="card feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" stroke="currentColor" stroke-width="2" fill="none" /></svg>
+            </div>
+            <h3><%- th('project.h34') %></h3>
+            <p><%- th('project.p6') %></p>
+          </article>
+        </section>
+      </div>
+
+      <div id="project-panel-roadmap" role="tabpanel" aria-labelledby="project-tab-roadmap" tabindex="0" hidden>
+        <section class="card roadmap-card">
+          <h2 class="label"><%- th('project.h22') %></h2>
+          <ol class="roadmap-list">
+            <li class="reveal"><%- th('project.li1') %></li>
+            <li class="reveal"><%- th('project.li2') %></li>
+            <li class="reveal"><%- th('project.li3') %></li>
+            <li class="reveal"><%- th('project.li4') %></li>
+            <li class="reveal"><%- th('project.li6') %></li>
+            <li class="reveal"><%- th('project.li7') %></li>
+            <li class="reveal"><%- th('project.li8') %></li>
+            <li class="reveal"><%- th('project.li9') %></li>
+            <li class="reveal"><%- th('project.li10') %></li>
+          </ol>
+        </section>
+      </div>
+
+      <div id="project-panel-team" role="tabpanel" aria-labelledby="project-tab-team" tabindex="0" hidden>
+        <section class="card project-hero-inner team-hero-inner reveal">
+          <div class="project-copy">
+            <h1 class="project-title"><%- th('project.h12') %></h1>
+            <p class="project-description"><%- th('project.p7') %></p>
+          </div>
+        </section>
+
+        <p class="empty-state" id="teamWidgetDisabledNotice" hidden>
+          <span class="empty-state-icon empty-state-icon--outline" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0" /><circle cx="10" cy="8" r="5" /><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /><path d="M2 2l20 20" /></svg></span>
+          <span class="empty-state-title"><%- th('project.span1') %></span>
+          <span class="empty-state-body"><%- th('project.span2') %></span>
+        </p>
+        <!-- Shown instead of the empty-state above when the bot is
+             unreachable but a last-known-good roster is still on hand
+             (server/lib/discordWidget.js's on-disk fallback) - the roster
+             below may be a little out of date, but it's real, so this stays
+             a small inline note rather than blanking the whole section. -->
+        <p class="team-stale-note badge badge--warning" id="teamStaleNote" hidden><%- th('project.p8') %></p>
+        <section class="team-groups" id="teamGroups" aria-label="<%= t('project.arialabel4') %>"></section>
+      </div>
+
+      <div id="project-panel-community" role="tabpanel" aria-labelledby="project-tab-community" tabindex="0" hidden>
+        <section class="card community-card reveal">
+          <div class="community-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.07.07 0 0 0-.079.037c-.211.375-.445.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.618-1.25.07.07 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.319 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.01c.12.099.246.198.373.292a.077.077 0 0 1-.007.127 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.077.077 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .031-.055c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.029ZM8.02 15.33c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z" /></svg>
+          </div>
+          <h2 class="label"><%- th('project.h23') %></h2>
+          <h3><%- th('project.h35') %></h3>
+          <p class="muted"><%- th('project.p9') %></p>
+          <div class="community-links">
+            <a class="btn btn--primary" href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer"><%- th('project.a1') %></a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+<script type="application/json" id="pageWords"><%- scriptWords('project') %></script>
+<%- include('../partials/scripts', { scripts: ['words.js', 'auth.js', 'user.js', 'util.js', 'reveal.js', 'tabs.js', 'app.js', 'sidebar.js', 'project.js'] }) %>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* Icon itself now reuses .login-icon (login.css) instead of its own
+   red "danger" styling - the box (.auth-panel) was already shared with
+   the login page, but a red icon on an otherwise identical card read as
+   a different, alarming design rather than the same box in a denied
+   state. */
+
+.auth-panel a.btn {
+  width: 100%;
+}
+
+.auth-panel a.btn + a.btn {
+  margin-top: var(--space-3);
+}

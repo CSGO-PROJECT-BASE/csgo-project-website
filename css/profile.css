@@ -1,0 +1,825 @@
+/* The looks of a player's profile page. */
+
+.profile-hero {
+  min-height: auto;
+  padding: var(--space-7) var(--space-6) 0;
+  display: block;
+}
+
+/* One continuous panel - identity + quick stats on top, a divider, then the
+   rank chip + labeled meter below - rather than two separate boxes side by
+   side. Matches the mockup's single hero card treatment. */
+.profile-panel {
+  position: relative;
+  z-index: 1;
+  /* .hero-content (app.css) caps width at 480px for the Dashboard's own,
+     much narrower hero text - this reuses the same shared class for an
+     entirely different, full-width panel, so that cap has to be undone
+     here or the whole thing collapses to a tall, cramped column instead
+     of the wide identity/stats row it's meant to be. */
+  max-width: none;
+  margin-bottom: var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  background: rgba(5, 10, 20, 0.35);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2);
+  backdrop-filter: blur(6px);
+}
+
+.profile-identity-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.profile-meta {
+  min-width: 0;
+}
+.profile-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.profile-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-3);
+}
+.profile-title-row h1 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  /* fs-800 is huge (4.8rem) - fine for short names, but a longer one
+     (e.g. an 8+ character Steam name) can run wide enough to leave no
+     room for the Verified badge beside it on the same line. flex-wrap on
+     the row above lets the badge drop to its own line under a name that
+     long instead of the two overlapping, which is what happened before -
+     nothing here forced them apart when the row ran out of width. */
+  font-size: var(--fs-800);
+  line-height: 0.95;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Who the player is (5 Oct 2026): staff green, Supporter blue, Supporter+
+   gold - the same blue and gold the two memberships have on the Shop, and
+   the same colours the launcher gives names. */
+.profile-title-row h1.flair-name--staff { color: var(--color-success); }
+.profile-title-row h1.flair-name--supporter { color: var(--color-accent-hover); }
+.profile-title-row h1.flair-name--plus { color: var(--color-warning); }
+.profile-flair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.profile-flair[hidden] { display: none; }
+.flair-badge {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: var(--fs-100);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.flair-badge--staff { color: var(--color-success); }
+.flair-badge--supporter { color: var(--color-accent-hover); }
+.flair-badge--plus { color: var(--color-warning); }
+
+.badge.verified {
+  gap: 6px;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  border: 1px solid rgba(95, 217, 119, 0.3);
+  letter-spacing: var(--tracking-wider);
+}
+.badge.verified svg {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.profile-subtitle {
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+/* Second row of .profile-panel, below the identity/quick-stats row - the
+   rank chip on the left, a labeled progress meter filling the rest of the
+   width. A border-top divider (not a separate boxed panel) is what visually
+   separates it from the row above, since both now live in one card. */
+.profile-rank-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.rank-readout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  /* Keeps its natural width - .rank-meter-wrap is flex-grow:1 below, so it's
+     the meter that gives first on a narrow panel, not the rank text. */
+  flex-shrink: 0;
+}
+
+.rank-readout-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  /* Solid badge fill (a gradient from the tier color down to a darkened
+     shade of itself) rather than the muted-background+outline treatment
+     used elsewhere (e.g. Leaderboard's .tier-chip) - this is the one
+     "you are here" identity badge on the whole site, so it earns a more
+     substantial, medal-like treatment than the smaller inline chips do.
+     --tier-color is set per group below; falls back to the pending-state
+     warning color before a group is known. */
+  background: linear-gradient(160deg, var(--tier-color, var(--color-warning)), color-mix(in srgb, var(--tier-color, var(--color-warning)) 55%, #000));
+  color: var(--color-bg);
+  border: none;
+  font-family: var(--font-display);
+  font-size: var(--fs-300);
+  font-weight: var(--fw-bold);
+  flex-shrink: 0;
+  /* Sharp corner cut instead of the standard border-radius - the site's
+     structural signature for a player's rank/identity chip specifically
+     (see .bevel/.bevel-lg in components.css), so a glance at the top of
+     any page tells rank badges apart from ordinary rounded UI. */
+  border-radius: var(--radius-1);
+}
+/* Tier group colors, matching the rank chart: E (grey) < D (orange) <
+   C (dark) < B (gold) < A (blue) < Star. Set via a class from profile.js
+   alongside the tier letters/glyph, so the badge and progress meter read
+   as the same color as the player's current group at a glance. */
+.rank-readout-icon--e { --tier-color: var(--rank-e); }
+.rank-readout-icon--d { --tier-color: var(--rank-d); }
+.rank-readout-icon--c { --tier-color: var(--rank-c); }
+.rank-readout-icon--b { --tier-color: var(--rank-b); }
+.rank-readout-icon--a { --tier-color: var(--rank-a); }
+.rank-readout-icon--star { --tier-color: var(--rank-star); }
+
+/* Was `.rank-readout--e .rank-meter span` etc. - a descendant selector that
+   could never match, since .rank-meter has never actually been nested
+   inside .rank-readout in the markup (siblings in both the old layout and
+   this one), so the meter fill has silently always fallen back to the
+   plain accent-blue default below regardless of tier. Fixed by giving the
+   fill span its own matching modifier class directly (js/profile.js sets
+   it alongside .rank-readout's own, same CSUtil.setRankGroupClass call). */
+/* .rank-meter-fill.rank-meter-fill--x (two classes) rather than a bare
+   modifier class, so this reliably outweighs the descendant selector
+   `.rank-meter span` above (0,1,1) on specificity - a single modifier
+   class alone (0,1,0) would otherwise lose to it regardless of source
+   order. */
+.rank-meter-fill.rank-meter-fill--e { background: var(--rank-e); box-shadow: 0 0 6px 0 var(--rank-e-muted); }
+.rank-meter-fill.rank-meter-fill--d { background: var(--rank-d); box-shadow: 0 0 6px 0 var(--rank-d-muted); }
+.rank-meter-fill.rank-meter-fill--c { background: var(--rank-c); box-shadow: 0 0 6px 0 var(--rank-c-muted); }
+.rank-meter-fill.rank-meter-fill--b { background: var(--rank-b); box-shadow: 0 0 6px 0 var(--rank-b-muted); }
+.rank-meter-fill.rank-meter-fill--a { background: var(--rank-a); box-shadow: 0 0 6px 0 var(--rank-a-muted); }
+.rank-meter-fill.rank-meter-fill--star { background: var(--rank-star); box-shadow: 0 0 6px 0 var(--rank-star-muted); }
+/* Before placement matches playedfinish there's no real rank tier to show yet.
+   A bare "?" glyph read as a missing/broken icon; a dashed ring on a
+   dashed box (an earlier attempt) doubled up on the same "incomplete"
+   idea and just looked busy. A plain lock is the actual, literal state -
+   your rank is locked until placements finish - so it reads as a
+   deliberate icon rather than an approximation of one. Same solid box as
+   the ranked state, just an icon instead of a tier glyph. */
+.rank-readout-icon--pending svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rank-readout-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* Fixed-height rows, shared with .quick-label/.quick-value below, so "Rank
+   D1" lines up with "MATCHES"/"WIN RATE" and "1,164 ELO" lines up with
+   "16"/"75%" - without this, the title/meta pair (small, tightly stacked)
+   and the label/value pair (small label + large bold number) settle at
+   different heights just from their own font metrics, so nothing reads as
+   sitting "in a line" even though both columns start at the same top. */
+.rank-readout-title {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+.rank-readout-meta {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  color: var(--color-text-faint);
+  font-size: var(--fs-200);
+  /* Ellipsis (cutting the text off mid-word, like "1/10 placement mat…")
+     was worse than just wrapping it - the pending state's longer copy now
+     wraps onto a second line instead of being cut off. Safe to do now that
+     the meter sits below this whole block as its own full-width line (see
+     .rank-meter) rather than immediately under this text - a taller
+     two-line wrap here just pushes the meter down slightly instead of
+     overlapping or clipping anything. min-height (not height) keeps the
+     single-line ranked state ("1,164 ELO") lined up with .quick-value
+     while still letting this grow when it needs the second line. */
+}
+/* Edit-About modal spacing - was inline style="" on each element; moved
+   here so the CSP doesn't need style-src: 'unsafe-inline'. */
+.field-hint--modal { margin-bottom: var(--space-5); }
+.field--modal { margin-bottom: var(--space-4); }
+.field--modal-last { margin-bottom: var(--space-6); }
+.field-error-message--modal { margin-bottom: var(--space-4); }
+.modal-actions--end { display: flex; justify-content: flex-end; gap: var(--space-3); }
+
+/* Fills the rest of .profile-rank-row beside the rank chip. */
+.rank-meter-wrap {
+  flex-grow: 1;
+  min-width: 160px;
+  max-width: 480px;
+}
+.rank-meter-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-100);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-faint);
+}
+
+/* A recessed track (inset shadow) instead of a flat fill gives it actual
+   depth to sit against, same idea as the site's other meters/bars. */
+.rank-meter {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.rank-meter span {
+  display: block;
+  width: 0; /* JS (profile.js) sets the real value via element.style.width */
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  box-shadow: 0 0 6px 0 var(--color-accent-muted);
+  /* .rank-readout--e/d/c/b/a/star (set alongside the icon's own modifier
+     class, above) override both of these to the matching tier color, so
+     the fill and its glow read as the same color as the badge next to it -
+     the plain --color-accent here only ever shows before that class lands. */
+}
+
+.quick-stats {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  gap: var(--space-5);
+}
+/* A thin divider between stats instead of gap-spacing alone. */
+.quick-stat + .quick-stat {
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--color-border);
+}
+.quick-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.quick-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-500);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+.quick-label {
+  margin-top: var(--space-1);
+  font-size: var(--fs-100);
+  color: var(--color-text-faint);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  white-space: nowrap;
+}
+
+.profile-tabs-row {
+  display: flex;
+  align-items: flex-end;
+  /* Same gap as the tabs use internally, and no space-between - Inventory
+     sits flush after Stats, styled like one more item in the row (see
+     .profile-inventory-btn below) rather than pinned off at the opposite
+     edge as a distinct action. */
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  margin-top: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  z-index: 1;
+}
+
+.profile-tabs {
+  border-bottom: none;
+}
+
+/* Same size/weight/color/hover as .tabs--underline [role="tab"]
+   (components.css) - not a real tab (no panel, just a link), but sits in
+   the same row and should read as one more item in it, not a visually
+   distinct action. */
+.profile-inventory-btn {
+  display: flex;
+  align-items: center;
+  padding: var(--space-3) 0;
+  margin-bottom: -1px;
+  color: var(--color-text-faint);
+  font-family: var(--font-body);
+  font-size: var(--fs-300);
+  font-weight: var(--fw-bold);
+  transition: color var(--duration-base) var(--ease-standard);
+}
+.profile-inventory-btn:hover,
+.profile-inventory-btn:focus-visible {
+  color: var(--color-text);
+}
+.profile-inventory-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* About (identity/self-report fields) alongside a Playstyle summary (the
+   same five-axis breakdown as the Stats tab's radar chart, just as compact
+   horizontal bars here - a glance-friendly summary on the tab a visitor
+   actually lands on first, not buried one tab over). About gets the
+   narrower column since its rows are short label/value pairs; Playstyle's
+   bars want the extra width. */
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: var(--space-4);
+}
+
+.about-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.about-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4) var(--space-5);
+  margin-top: var(--space-4);
+}
+.about-list > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--fs-200);
+  color: var(--color-text-muted);
+}
+.about-list strong {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+}
+
+/* Overview's Playstyle card - a compact horizontal-bar rendering of the
+   same five stats js/profile.js's buildRadarStats() already computes for
+   the Stats tab's radar chart, shared rather than recomputed. */
+.playstyle-card .about-card-header {
+  margin-bottom: var(--space-2);
+}
+.perf-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.perf-bar-row {
+  display: grid;
+  grid-template-columns: 74px 1fr 32px;
+  align-items: center;
+  gap: var(--space-3);
+}
+.perf-bar-label {
+  font-size: var(--fs-200);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+}
+.perf-bar-track {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-alt);
+  overflow: hidden;
+}
+.perf-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-hover);
+}
+.perf-bar-value {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+}
+
+.weapon-panel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+.weapon-preview {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-1);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+.weapon-name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+}
+.weapon-skin {
+  color: var(--color-accent-hover);
+  font-size: var(--fs-200);
+}
+.weapon-kills {
+  color: var(--color-text-faint);
+  font-size: var(--fs-200);
+}
+
+/* .matches-table-card / .matches-footer moved to components.css - shared
+   with css/matches.css, was duplicated in both. */
+
+/* Placeholder bar for js/matchHistory.js's renderSkeleton() rows - duplicated
+   in css/matches.css (same reasoning as the block above: views/partials/
+   match-table.ejs is shared by both pages, but each page only loads its own
+   stylesheet, so anything the shared partial's *rendered* rows need has to
+   live in both). */
+.match-skel-bar {
+  display: block;
+  height: 14px;
+  border-radius: var(--radius-1);
+}
+
+/* Mirrors css/matches.css's breakpoints for the same .matches-table markup -
+   without this, the standalone Matches page collapsed columns on a narrow
+   screen but Profile's identical Match History tab table didn't, so the
+   same data overflowed here instead. Result/Score/ELO/Date survive down to
+   phone width; ELO delta is the metric that matters most for a competitive
+   ranking product, so it's kept over the raw K/D ratio (see the matching
+   comment in matches.css). */
+@media (max-width: 1024px) {
+  .recent-matches .matches-table thead th:nth-child(4),
+  .recent-matches .matches-table thead th:nth-child(5),
+  .recent-matches .matches-table tbody td:nth-child(4),
+  .recent-matches .matches-table tbody td:nth-child(5) {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  .recent-matches .matches-table thead th:nth-child(3),
+  .recent-matches .matches-table thead th:nth-child(6),
+  .recent-matches .matches-table tbody td:nth-child(3),
+  .recent-matches .matches-table tbody td:nth-child(6) {
+    display: none;
+  }
+}
+
+.stats-panel .ticker {
+  margin-bottom: var(--space-4);
+}
+
+.stats-main-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.stats-main-grid .reveal:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.graph-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.radar-card {
+  display: flex;
+  flex-direction: column;
+}
+.radar-card .radar-chart {
+  --radar-size: min(320px, 100%);
+  position: relative;
+  margin-top: auto;
+  margin-bottom: var(--space-5);
+}
+
+.radar-chart-stats {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3) var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+.radar-chart-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 0 0 auto;
+  min-width: 44px;
+}
+.radar-chart-stat-value {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-200);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+.radar-chart-stat-label {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-faint);
+  white-space: nowrap;
+}
+
+.graph-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  row-gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  flex-shrink: 0;
+}
+.graph-card-header > div:first-child {
+  min-width: 0;
+}
+.graph-card-header > .badge {
+  margin-left: auto;
+}
+.graph-card-header h3 {
+  font-size: var(--fs-500);
+  margin-top: var(--space-1);
+}
+
+.elo-chart {
+  flex: 1;
+  min-height: 220px;
+}
+
+/* Default/failure-state content for .elo-chart and #radarChart (see
+   js/charts.js's renderChartEmptyState and the zero-match guard added to
+   renderRadar) - both containers are otherwise emptied out and refilled via
+   innerHTML by charts.js, so this just needs to size/center reasonably
+   inside whichever box it lands in instead of using .empty-state's
+   full-card padding, which is too generous for a chart-sized area. */
+.chart-empty-state,
+.radar-chart .empty-state {
+  width: 100%;
+  align-self: center;
+  padding: var(--space-5) var(--space-3);
+}
+.radar-chart .empty-state {
+  height: 100%;
+  align-content: center;
+}
+
+.graph-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-faint);
+  flex-shrink: 0;
+}
+
+.graph-axis span {
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.graph-axis span.is-active {
+  color: var(--color-accent-hover);
+  font-weight: var(--fw-bold);
+}
+.graph-axis span.is-hidden {
+  visibility: hidden;
+}
+
+.playtime-top {
+  margin-bottom: var(--space-4);
+}
+.playtime-top h3 {
+  font-size: var(--fs-500);
+  margin-top: var(--space-1);
+}
+.radar-chart {
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 1024px) {
+  .stats-main-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-identity-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .quick-stats {
+    align-self: stretch;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-title-row h1 {
+    font-size: var(--fs-700);
+  }
+  /* Below ~768px there isn't room for the rank badge and its meter side by
+     side on one line - .rank-readout is flex-shrink:0 (deliberately, so the
+     tier text never gets cramped), which would otherwise leave
+     .rank-meter-wrap squeezed into whatever's left. Wrapping the row itself
+     drops the meter to its own full-width line below the rank badge instead. */
+  .profile-rank-row {
+    flex-wrap: wrap;
+    row-gap: var(--space-3);
+  }
+  .rank-meter-wrap {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-avatar {
+    --avatar-size: 88px;
+  }
+  .profile-summary {
+    gap: var(--space-3);
+  }
+  .profile-title-row {
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
+  }
+  .profile-title-row h1 {
+    font-size: var(--fs-600);
+  }
+  .quick-stats {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+  }
+}
+
+@media (max-width: 640px) {
+  .profile-hero.hero {
+    padding: var(--space-4) var(--space-4) 0;
+  }
+  .profile-panel {
+    margin-bottom: var(--space-2);
+    padding: 0;
+    border: none;
+    background: none;
+    backdrop-filter: none;
+  }
+  .profile-summary {
+    align-items: flex-start;
+    width: 100%;
+  }
+  .profile-avatar {
+    --avatar-size: 72px;
+  }
+  .profile-title-row h1 {
+    font-size: 2.4rem;
+    line-height: 1.15;
+  }
+  .profile-title-row {
+    gap: var(--space-2);
+  }
+  .profile-title-row h1 {
+    flex-basis: 100%;
+  }
+  /* Three equal boxes in one line, not a ragged row. */
+  .quick-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-strong);
+  }
+  .quick-stat {
+    align-items: center;
+  }
+  .quick-stat + .quick-stat {
+    padding-left: 0;
+    border-left: 1px solid var(--color-border-strong);
+  }
+  .profile-rank-row {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top-color: var(--color-border-strong);
+  }
+  /* All four tabs on one line, scrolling sideways if a phone is very narrow. */
+  .profile-tabs-row {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .profile-tabs {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    gap: var(--space-3);
+  }
+  .profile-tabs [role="tab"],
+  .profile-inventory-btn {
+    flex-shrink: 0;
+    min-height: 44px;
+    font-size: var(--fs-200);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .profile-tabs-row,
+  .profile-tabs {
+    gap: 10px;
+  }
+  .profile-tabs [role="tab"],
+  .profile-inventory-btn {
+    font-size: 1.3rem;
+  }
+  .profile-title-row h1 {
+    font-size: 2.1rem;
+  }
+}
+
+/* Playstyle bars in other languages (23 Dec 2026): the name column was a fixed 74px in every row, so
+   long names (Russian, French, Spanish, Portuguese, Italian) ran into the bar. The rows now share one
+   grid: the name column is as wide as the longest name, never under 74px (so English is as before) and
+   at most 45% of the card (longer names wrap), and every bar starts at the same place. Browsers
+   without subgrid keep the fixed column above. */
+@supports (grid-template-columns: subgrid) {
+  .perf-bars {
+    display: grid;
+    grid-template-columns: fit-content(45%) 1fr 32px;
+    column-gap: var(--space-3);
+    row-gap: var(--space-3);
+  }
+  .perf-bar-row {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+  .perf-bar-label {
+    min-width: 74px;
+  }
+  /* Anything else in the list (the "Unavailable" message when stats fail to load) spans the whole row, as before. */
+  .perf-bars > :not(.perf-bar-row) {
+    grid-column: 1 / -1;
+  }
+}

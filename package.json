@@ -1,0 +1,40 @@
+{
+  "name": "csgo-project-website",
+  "private": true,
+  "version": "0.0.0",
+  "description": "CS:GO Project website with Steam OpenID login and live profile data.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test",
+    "lint": "eslint ."
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@sentry/node": "^10.70.0",
+    "compression": "^1.8.1",
+    "dotenv": "^16.4.5",
+    "ejs": "^6.0.1",
+    "express": "^4.19.2",
+    "express-mysql-session": "^3.0.3",
+    "express-rate-limit": "^8.6.2",
+    "express-session": "^1.18.0",
+    "helmet": "^8.3.0",
+    "mysql2": "^3.11.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "axe-core": "^4.13.0",
+    "eslint": "10.8.1",
+    "globals": "17.11.0",
+    "jsdom": "^26.1.0",
+    "sharp": "^0.35.3"
+  },
+  "overrides": {
+    "mysql2": "$mysql2",
+    "qs": "^6.16.0"
+  }
+}

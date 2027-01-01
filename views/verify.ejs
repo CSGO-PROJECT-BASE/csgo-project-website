@@ -1,0 +1,151 @@
+<%# The join check on the website, for players without Discord. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('partials/head', { title: 'Get your invite code | CS:GO Project', description: 'Can\'t use Discord? Sign in with Steam and do the CS:GO Project join check here to get your invite code.', pageStylesheets: ['login.css', 'appeal.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<%- include('partials/auth-header') %>
+
+<%
+  const who = steamName || 'this Steam account';
+  const reasons = (state && state.reasons) || [];
+%>
+
+  <main id="main" class="auth-main">
+    <section class="auth-panel appeal-panel" aria-labelledby="verify-title">
+      <p class="label reveal">Join check</p>
+      <h1 id="verify-title" class="reveal">Get Your Invite Code</h1>
+
+<% if (mode === 'member') { %>
+      <p class="subtext reveal">You already have access. Open the launcher and sign in with Steam.</p>
+      <a class="btn btn--primary reveal" href="/pages/app.html">Open the website app</a>
+
+<% } else if (mode === 'closed') { %>
+      <p class="subtext reveal">The join check on the website isn't open yet. Please use our <a href="<%= discordInvite %>" target="_blank" rel="noopener noreferrer">Discord</a> for now.</p>
+
+<% } else if (mode === 'signin') { %>
+      <p class="subtext reveal">Everyone needs an invite code to play. Normally you get it from our Discord. If you can't use Discord, you can do the same join check here.</p>
+      <ol class="appeal-steps reveal">
+        <li>Sign in with your Steam account: the one you will play on.</li>
+        <li>Answer two short questions.</li>
+        <li>We check your Steam account, the same way as in Discord. Most people get their code at once.</li>
+        <li>Use the code within 7 days, or you have to do the check again.</li>
+      </ol>
+      <a class="btn btn--primary steam-login reveal" href="<%= signInUrl %>" role="button">Sign In With Steam</a>
+      <p class="note reveal">We never see your Steam password. Your profile and game details need to be public for the check.</p>
+
+<% } else { %>
+      <div class="appeal-who reveal">
+        <p>Signed in as <strong><%= who %></strong><% if (steamId) { %> <span class="appeal-who__id">(Steam ID <%= steamId %>)</span><% } %></p>
+        <form method="post" action="/verify/sign-out" class="appeal-who__out">
+          <input type="hidden" name="token" value="<%= token %>" />
+          <button type="submit" class="appeal-link-button">Not you? Use another Steam account</button>
+        </form>
+      </div>
+
+<% if (error) { %>
+      <p class="appeal-banner appeal-banner--bad reveal" role="alert"><%= error %></p>
+<% } %>
+
+<% if (mode === 'error') { %>
+      <p class="subtext reveal">We couldn't reach the join check right now. Please try again in a few minutes.</p>
+      <a class="btn btn--secondary reveal" href="/verify.html">Try again</a>
+
+<% } else if (mode === 'checking') { %>
+      <p class="appeal-banner reveal" role="status">Checking your Steam account. This page updates by itself, usually within a minute.</p>
+      <noscript><p class="note">If it doesn't, <a href="/verify.html">press here</a> to look again.</p></noscript>
+
+<% } else if (mode === 'approved') { %>
+<% if (code) { %>
+      <p class="appeal-banner appeal-banner--good reveal" role="status">You passed. Here is your invite code.</p>
+      <p class="verify-code reveal"><code id="invite-code"><%= code %></code></p>
+      <p class="hero-actions reveal">
+        <button type="button" class="btn btn--secondary" data-copy-target="invite-code" hidden>Copy</button>
+        <a class="btn btn--primary" href="<%= launcherLink %>">Open the launcher with this code</a>
+      </p>
+      <p class="subtext reveal"><strong>Your code works for 7 days<% if (codeUntil) { %>, until <%= when(codeUntil) %> (UK time)<% } %>.</strong> Open the launcher and enter it. If you don't use it in time, it stops working and you have to verify again here.</p>
+      <p class="note reveal">The code only works for this Steam account, once. Sign in to the launcher with the same Steam account. If the button doesn't open the launcher, copy the code and paste it on the launcher's sign-up screen.</p>
+<% } else if (state && state.codeCheck) { %>
+      <p class="appeal-banner reveal" role="status">Your invite code's 7 days are over, and we couldn't check just now whether you used it. If you did, just sign in to the launcher. If not, please look here again in a few minutes.</p>
+<% } else if (state && state.already) { %>
+      <p class="appeal-banner appeal-banner--good reveal" role="status">You passed, and you already have an account, so you don't need a code. Just sign in to the launcher.</p>
+<% } else if (state && state.note === 'discord') { %>
+      <p class="appeal-banner appeal-banner--good reveal" role="status">This Steam account was approved through our Discord. The code was sent to you there.</p>
+<% } else { %>
+      <p class="appeal-banner appeal-banner--good reveal" role="status">You passed. Your code is on its way: staff have been told. Come back to this page later and sign in again to see it.</p>
+<% } %>
+      <p class="note reveal">Don't have the launcher yet? <a href="/assets/downloads/CsgoProjectInstaller.exe" download>Download it here</a>.</p>
+
+<% } else if (mode === 'review') { %>
+      <p class="appeal-banner reveal" role="status">A member of staff needs to look at your application. You don't need to do anything else.</p>
+      <p class="subtext reveal">Come back to this page and sign in again with Steam to see the answer. If staff have a question for you, it shows here. If you can, check back within a day.</p>
+<% if (state && state.question) { %>
+      <div class="appeal-reply reveal"><p class="appeal-reply__label">Question from staff</p><p class="appeal-reply__text"><%= state.question.text %></p></div>
+<% if (state.answered) { %>
+      <p class="note reveal">Thanks, your answer has been sent to staff.</p>
+<% } else { %>
+      <form class="appeal-form reveal" method="post" action="/verify/answer" novalidate>
+        <input type="hidden" name="token" value="<%= token %>" />
+        <div class="field">
+          <label class="field-label" for="verify-answer">Your answer</label>
+          <textarea id="verify-answer" name="answer" rows="4" maxlength="<%= limits.answer %>" required><%= values.answer %></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary appeal-send">Send answer</button>
+      </form>
+<% } %>
+<% } %>
+
+<% } else if (mode === 'denied') { %>
+      <div class="appeal-status appeal-status--denied reveal">
+        <p class="appeal-status__line">Sorry, your application wasn't accepted:</p>
+        <ul><% reasons.forEach(function (r) { %><li><%= r %></li><% }) %></ul>
+        <p class="appeal-status__when">You can try again from <strong><%= when(state.retryAt) %></strong> (UK time).</p>
+      </div>
+
+<% } else if (mode === 'fix' || mode === 'fixform') { %>
+      <div class="appeal-status reveal">
+        <p class="appeal-status__line">Nearly there. One thing to sort out first:</p>
+        <ul><% reasons.forEach(function (r) { %><li><%= r %></li><% }) %></ul>
+<% if (mode === 'fix') { %>
+        <p class="appeal-status__when">Steam can take a few minutes to update. You can try again from <strong><%= when(state.nextTryAt) %></strong> (UK time).</p>
+<% } %>
+      </div>
+<% } %>
+
+<% if (mode === 'form' && state && state.codeRanOut) { %>
+      <p class="appeal-banner reveal" role="status">Your invite code ran out. It wasn't used within 7 days, so you have to verify again. If you pass, you get a new code.</p>
+<% } %>
+
+<% if (mode === 'form' || mode === 'fixform') { %>
+      <form class="appeal-form reveal" method="post" action="/verify.html" novalidate>
+        <input type="hidden" name="token" value="<%= token %>" />
+        <div class="field">
+          <label class="field-label" for="verify-found">How did you find us?</label>
+          <input class="field-input" id="verify-found" name="found" type="text" maxlength="<%= limits.found %>" required value="<%= values.found %>" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="verify-hopes">What do you hope to see in CS:GO Project?</label>
+          <textarea id="verify-hopes" name="hopes" rows="4" maxlength="<%= limits.hopes %>" required><%= values.hopes %></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="verify-faceit">FACEIT username or link (optional)</label>
+          <input class="field-input" id="verify-faceit" name="faceit" type="text" maxlength="<%= limits.faceit %>" autocomplete="off" value="<%= values.faceit %>" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="verify-fastcup">FastCup profile link (optional)</label>
+          <input class="field-input" id="verify-fastcup" name="fastcup" type="url" maxlength="<%= limits.fastcup %>" autocomplete="off" placeholder="https://fastcup.net/cs2/id1234567" value="<%= values.fastcup %>" />
+        </div>
+        <button type="submit" class="btn btn--primary appeal-send">Check my account</button>
+        <p class="note">One application per Steam account, the same as in our Discord.</p>
+      </form>
+<% } %>
+<% } %>
+    </section>
+  </main>
+
+<%- include('partials/scripts', { scripts: ['reveal.js', 'script.js', 'verify.js'] }) %>
+</body>
+</html>

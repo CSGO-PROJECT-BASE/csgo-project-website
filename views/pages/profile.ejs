@@ -1,0 +1,229 @@
+<%# A player's page: numbers, playstyle, rating line, matches, about. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('../partials/head', { title: t('profile.title'), description: t('profile.description'), pageStylesheets: ['app.css', 'profile.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+<% const isViewingOther = typeof viewSteamId !== 'undefined' && viewSteamId; %>
+  <div class="app-shell">
+<%- include('../partials/app-sidebar', { active: active }) %>
+
+    <main id="main" class="dashboard-main profile-page" data-view-steam-id="<%= isViewingOther ? viewSteamId : '' %>">
+      <section class="hero profile-hero" aria-label="<%= t('profile.arialabel1') %>">
+        <div class="hero-wedge" aria-hidden="true"></div>
+        <div class="hero-lines" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <div class="hero-content profile-panel reveal">
+          <div class="profile-identity-row">
+            <div class="profile-summary">
+              <span class="avatar avatar--xl profile-avatar"><img data-current-user="avatar" alt="" hidden></span>
+              <div class="profile-meta">
+                <p class="label"><%- th('profile.p1') %></p>
+                <div class="profile-title-row">
+                  <h1 data-current-user="name" id="profileName"><%- th('profile.h11') %></h1>
+                  <span class="profile-flair" id="profileFlair" hidden></span>
+                  <span class="badge badge--success verified" title="<%= t('profile.title1') %>">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>
+                    <%- th('profile.text1') %>
+                  </span>
+                </div>
+                <p class="profile-subtitle" id="profileMemberSince"></p>
+              </div>
+            </div>
+
+            <div class="quick-stats">
+              <div class="quick-stat">
+                <p class="quick-value skeleton" id="quickMatches">–</p>
+                <p class="quick-label"><%- th('profile.p2') %></p>
+              </div>
+              <div class="quick-stat">
+                <p class="quick-value skeleton" id="quickWinRate">–</p>
+                <p class="quick-label"><%- th('profile.p3') %></p>
+              </div>
+              <div class="quick-stat">
+                <p class="quick-value skeleton" id="quickKd">–</p>
+                <p class="quick-label">K/D</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-rank-row">
+            <div class="rank-readout" id="rankReadout">
+              <div class="rank-readout-icon skeleton" id="rankReadoutIcon">–</div>
+              <div class="rank-readout-info">
+                <p class="rank-readout-title" id="rankReadoutTitle"><%- th('profile.p4') %></p>
+                <p class="rank-readout-meta" id="rankReadoutMeta"></p>
+              </div>
+            </div>
+
+            <div class="rank-meter-wrap" id="rankReadoutMeterWrap" role="img" aria-label="<%= t('profile.arialabel2') %>" hidden>
+              <div class="rank-meter-labels">
+                <span id="rankMeterLabelCurrent"></span>
+                <span id="rankMeterLabelNext"></span>
+              </div>
+              <div class="rank-meter">
+                <span class="rank-meter-fill" id="rankReadoutMeter"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-tabs-row">
+          <div class="tabs tabs--underline profile-tabs" role="tablist" aria-label="<%= t('profile.arialabel3') %>">
+            <button role="tab" id="profile-tab-overview" aria-selected="true" aria-controls="profile-panel-overview" type="button"><%- th('profile.button1') %></button>
+            <button role="tab" id="profile-tab-matches" aria-selected="false" aria-controls="profile-panel-matches" type="button"><%- th('profile.button2') %></button>
+            <button role="tab" id="profile-tab-stats" aria-selected="false" aria-controls="profile-panel-stats" type="button"><%- th('profile.button3') %></button>
+          </div>
+          <a class="profile-inventory-btn" id="profileInventoryBtn" href="<%= localHref('/pages/inventory.html') %>"><%- th('profile.a1') %></a>
+        </div>
+      </section>
+
+      <section id="profile-panel-overview" role="tabpanel" aria-labelledby="profile-tab-overview" tabindex="0" class="overview-grid" aria-label="<%= t('profile.arialabel4') %>">
+
+        <article class="card about-card reveal">
+          <div class="about-card-header">
+            <p class="label"><%- th('profile.p5') %></p>
+<% if (!isViewingOther) { %>
+            <button class="btn btn--icon btn--ghost btn--sm" type="button" id="editAboutBtn" aria-label="<%= t('profile.arialabel5') %>" data-tooltip="<%= t('profile.datatooltip1') %>">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>
+            </button>
+<% } %>
+          </div>
+          <div class="about-list">
+            <div><%- th('profile.div1') %></div>
+            <div><%- th('profile.div2') %></div>
+            <div><%- th('profile.div3') %></div>
+            <div><%- th('profile.div4') %></div>
+          </div>
+        </article>
+
+        <article class="card playstyle-card reveal">
+          <div class="about-card-header">
+            <p class="label"><%- th('profile.p6') %></p>
+            <span class="badge badge--neutral" id="playstyleMatchCount"></span>
+          </div>
+          <div class="perf-bars" id="playstyleBars"></div>
+        </article>
+      </section>
+
+      <section id="profile-panel-matches" role="tabpanel" aria-labelledby="profile-tab-matches" tabindex="0" hidden class="recent-matches" aria-label="<%= t('profile.arialabel6') %>">
+        <div class="card matches-table-card">
+<%- include('../partials/match-table', { matches: [] }) %>
+          <div class="matches-footer">
+<% if (!isViewingOther) { %>
+            <a class="btn btn--ghost btn--sm" href="<%= localHref('/pages/matches.html') %>"><%- th('profile.a2') %></a>
+<% } %>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile-panel-stats" role="tabpanel" aria-labelledby="profile-tab-stats" tabindex="0" hidden class="stats-panel" aria-label="<%= t('profile.arialabel7') %>">
+        <div class="ticker">
+          <div class="ticker-item reveal">
+            <span class="ticker-value" id="tickerKd">–</span>
+            <span class="ticker-label"><%- th('profile.span1') %></span>
+          </div>
+          <div class="ticker-item reveal">
+            <span class="ticker-value" id="tickerWinRate">–</span>
+            <span class="ticker-label"><%- th('profile.span2') %></span>
+          </div>
+          <div class="ticker-item is-highlighted reveal">
+            <span class="ticker-value" id="tickerElo">–</span>
+            <span class="ticker-label"><%- th('profile.span3') %></span>
+          </div>
+        </div>
+
+        <div class="stats-main-grid">
+
+          <article class="card graph-card reveal">
+            <div class="graph-card-header">
+              <div>
+                <h2 class="label"><%- th('profile.h21') %></h2>
+                <h3 id="eloProgressionCurrent">–</h3>
+              </div>
+              <span class="badge badge--neutral" id="eloProgressionLatestDate"></span>
+            </div>
+            <div class="elo-chart">
+              <div class="empty-state chart-empty-state">
+                <span class="empty-state-title"><%- th('profile.span4') %></span>
+                <span class="empty-state-body"><%- th('profile.span5') %></span>
+              </div>
+            </div>
+            <div class="graph-axis"></div>
+          </article>
+
+          <article class="card radar-card reveal">
+            <div class="graph-card-header">
+              <div>
+                <h2 class="label"><%- th('profile.h22') %></h2>
+                <h3><%- th('profile.h31') %></h3>
+              </div>
+              <span class="badge badge--neutral" id="radarMatchCount"></span>
+            </div>
+            <div class="radar-chart" id="radarChart"></div>
+            <div class="radar-chart-stats" id="radarStats"></div>
+          </article>
+        </div>
+
+        <div class="ticker">
+          <div class="ticker-item reveal"><%- th('profile.div5') %></div>
+          <div class="ticker-item reveal"><%- th('profile.div6') %></div>
+          <div class="ticker-item reveal"><%- th('profile.div7') %></div>
+        </div>
+      </section>
+
+<% if (!isViewingOther) { %>
+      <div id="editAboutModal" class="modal-backdrop" hidden aria-hidden="true">
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="editAboutTitle">
+          <button id="closeEditAboutModal" class="modal-close" type="button" aria-label="<%= t('profile.arialabel8') %>">×</button>
+          <h2 id="editAboutTitle" class="modal-title"><%- th('profile.h23') %></h2>
+          <p class="field-hint field-hint--modal"><%- th('profile.p7') %></p>
+          <form id="editAboutForm">
+            <div class="field field--modal">
+              <label class="field-label" for="aboutFavoriteMapInput"><%- th('profile.label1') %></label>
+              <select class="field-input" id="aboutFavoriteMapInput" name="favoriteMap">
+                <option value=""><%- th('profile.option1') %></option>
+                <option value="Dust II">Dust II</option>
+                <option value="Mirage">Mirage</option>
+                <option value="Inferno">Inferno</option>
+                <option value="Nuke">Nuke</option>
+                <option value="Ancient">Ancient</option>
+                <option value="Anubis">Anubis</option>
+                <option value="Vertigo">Vertigo</option>
+                <option value="Overpass">Overpass</option>
+                <option value="Train">Train</option>
+              </select>
+            </div>
+            <div class="field field--modal-last">
+              <label class="field-label" for="aboutPlayStyleInput"><%- th('profile.label2') %></label>
+              <select class="field-input" id="aboutPlayStyleInput" name="playStyle">
+                <option value=""><%- th('profile.option11') %></option>
+                <option value="Rifler"><%- th('profile.option12') %></option>
+                <option value="AWPer"><%- th('profile.option13') %></option>
+                <option value="IGL"><%- th('profile.option14') %></option>
+                <option value="Entry Fragger"><%- th('profile.option15') %></option>
+                <option value="Support"><%- th('profile.option16') %></option>
+                <option value="Lurker"><%- th('profile.option17') %></option>
+                <option value="Anchor"><%- th('profile.option18') %></option>
+              </select>
+            </div>
+            <p class="field-error-message field-error-message--modal" id="editAboutError" hidden></p>
+            <div class="modal-actions modal-actions--end">
+              <button type="button" class="btn btn--ghost" id="cancelEditAboutBtn"><%- th('profile.button4') %></button>
+              <button type="submit" class="btn btn--primary" id="saveAboutBtn"><%- th('profile.button5') %></button>
+            </div>
+          </form>
+        </div>
+      </div>
+<% } %>
+    </main>
+  </div>
+
+<script type="application/json" id="pageWords"><%- scriptWords('profile') %></script>
+<%- include('../partials/scripts', { scripts: ['words.js', 'auth.js', 'user.js', 'util.js', 'reveal.js', 'tabs.js', 'app.js', 'sidebar.js', 'charts.js', 'matchHistory.js', 'profile.js'] }) %>
+</body>
+</html>

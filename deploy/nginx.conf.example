@@ -1,0 +1,83 @@
+# LINUX ONLY. The production database VPS is Windows - see
+# deploy/Caddyfile.example + deploy/DEPLOYMENT-MANUAL.md for the Caddy
+# config used there instead. Kept for a Linux host.
+#
+# Nginx reverse proxy for example.com -> the Node app (PM2-managed,
+# listening on 127.0.0.1:3000 by default - matches PORT in .env).
+#
+# Install: copy this to /etc/nginx/sites-available/example.com,
+# then `sudo ln -s /etc/nginx/sites-available/example.com
+# /etc/nginx/sites-enabled/`, then `sudo nginx -t` (validates the config)
+# and `sudo systemctl reload nginx`.
+#
+# This file only has the plain-HTTP server block below - Certbot
+# (see DEPLOY.md) edits this file IN PLACE to add the HTTPS server block,
+# the certificate paths, and an http->https redirect, the first time you run
+# `sudo certbot --nginx -d example.com -d www.example.com`.
+# Don't hand-write the HTTPS block yourself; let Certbot generate it so the
+# certificate paths are always correct.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name example.com www.example.com;
+
+    # Real client IP/protocol through to the app - server/index.js already
+    # has `app.set("trust proxy", 1)`, which is exactly what this pairs
+    # with: without both the proxy header AND that trust-proxy setting,
+    # req.protocol/req.ip inside the app would see Nginx's own IP and think
+    # every request is plain HTTP, breaking the secure-cookie logic and any
+    # IP-based logic.
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+
+    # A generous but real cap - defense in depth alongside the app's own
+    # express.json({ limit: "16kb" }) on specific routes (see
+    # server/index.js); this just stops something huge from ever reaching
+    # Node's process at all.
+    client_max_body_size 1m;
+}
+
+# Internal DB API (server/db-api/index.js, PM2 app "csgo-project-db-api"
+# in ecosystem.config.js, listening on 127.0.0.1:3001 by default - matches
+# DB_API_PORT in its own .env) - only needed if a separate deployment of
+# this site (e.g. shared hosting with no direct MySQL access) calls into
+# this VPS's database instead of connecting directly. See
+# deploy/DB-API-DEPLOY.md. Deliberately its own server block on its own
+# subdomain, not a location{} tacked onto the block above - this is a
+# service-to-service endpoint no browser ever hits, so it stays decoupled
+# from the main site's CSP/session/cookie config. Skip this whole block
+# (and the matching `certbot -d db-api.example.com` in
+# DB-API-DEPLOY.md) if you don't need remote DB access at all - the website
+# runs fine without it when it's next to its own MySQL (deploy/DEPLOY.md).
+#
+# Pick whatever subdomain you actually want here - db-api.example.com
+# is just this file's placeholder; update both this server_name and the
+# DB_API_URL you set in the remote deployment's .env to match.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name db-api.example.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # RPC call bodies are small (steamId strings, chat message bodies capped
+    # at 2000 chars server-side, etc.) - same reasoning as the main site's
+    # cap above, just tighter since nothing here ever needs anywhere near 1m.
+    client_max_body_size 64k;
+}

@@ -1,0 +1,31 @@
+<%# The empty table that match rows are put in, shared by several pages. -%>
+<% var _t = typeof t === 'function' ? t : function (k) { return k; }; %>
+<div class="table-wrap reveal">
+  <table class="table matches-table">
+    <caption class="sr-only"><%= _t('common.matchTable.caption') %></caption>
+    <thead>
+      <tr>
+        <th scope="col"><%= _t('common.matchTable.result') %></th>
+        <th scope="col" class="num"><%= _t('common.matchTable.score') %></th>
+        <th scope="col"><%= _t('common.matchTable.map') %></th>
+        <th scope="col" class="num">K</th>
+        <th scope="col" class="num">D</th>
+        <th scope="col" class="num">K/D</th>
+        <th scope="col" class="num"><%= _t('common.matchTable.elo') %></th>
+        <th scope="col" class="num"><%= _t('common.matchTable.date') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!matches || matches.length === 0) { %>
+      <tr>
+        <td colspan="8">
+          <div class="empty-state">
+            <span class="empty-state-title"><%= _t('common.matchTable.emptyTitle') %></span>
+            <span class="empty-state-body"><%= _t('common.matchTable.emptyBody') %></span>
+          </div>
+        </td>
+      </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

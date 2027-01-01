@@ -1,0 +1,58 @@
+<%# Words come from locales/<code>/common.json (23 Dec 2026). server/index.js puts the
+    English ones in app.locals, so every page has them. %>
+<% var _t = typeof t === 'function' ? t : function (k) { return k; }; %>
+<% var _href = typeof localHref === 'function' ? localHref : function (a) { return a; }; %>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="<%= _href('/index.html') %>" class="brand" aria-label="<%= _t('common.brandLabel') %>">
+        <img src="/assets/logo.png" alt="<%= _t('common.logoAlt') %>" width="42" height="42" />
+        <span class="brand-text" lang="en">CS:GO <span class="brand-text-accent">Project</span></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="<%= _t('common.openMenu') %>">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="primary-nav" class="main-nav" aria-label="<%= _t('common.nav.label') %>">
+        <a href="<%= _href('/index.html') %>"><%= _t('common.nav.home') %></a>
+        <a href="<%= _href('/features.html') %>"><%= _t('common.nav.features') %></a>
+        <a href="<%= _href('/news.html') %>"><%= _t('common.nav.news') %></a>
+        <a href="<%= _href('/guides.html') %>"><%= _t('common.nav.guides') %></a>
+        <a href="<%= _href('/help.html') %>"><%= _t('common.nav.help') %></a>
+        <a href="<%= _href('/reviews.html') %>"><%= _t('common.nav.reviews') %></a>
+        <a href="<%= _href('/index.html#faq') %>"><%= _t('common.nav.faq') %></a>
+        <a href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer"><%= _t('common.nav.support') %></a>
+        <a href="/assets/downloads/CsgoProjectInstaller.exe" download class="nav-download"><%= _t('common.nav.download') %></a>
+      </nav>
+
+      <% if (typeof languagePicker !== 'undefined' && languagePicker) { %>
+      <%# The language picker (23 Dec 2026): flags, no script needed. %>
+      <details class="lang-picker">
+        <% var _cur = languagePicker.find(function (l) { return l.current; }) || languagePicker[0]; %>
+        <summary aria-label="<%= _t('common.language') %>: <%= _cur.name %>">
+          <img src="/assets/flags/<%= _cur.flag %>.svg" alt="" width="22" height="16" />
+          <span class="lang-picker__code"><%= _cur.code.toUpperCase() %></span>
+        </summary>
+        <ul class="lang-picker__list" role="list">
+          <% languagePicker.forEach(function (l) { %>
+          <li><a href="<%= l.href %>" lang="<%= l.code %>" dir="<%= l.dir %>" hreflang="<%= l.code %>" rel="nofollow"<%- l.current ? ' aria-current="true"' : '' %>>
+            <img src="/assets/flags/<%= l.flag %>.svg" alt="" width="22" height="16" /> <span><%= l.name %></span>
+          </a></li>
+          <% }) %>
+        </ul>
+      </details>
+      <% } %>
+      <a class="btn btn--primary btn--sm header-login" href="/pages/login.html" role="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" />
+        </svg>
+        <span><%= _t('common.login') %></span>
+      </a>
+      <a class="header-account" href="/pages/app.html" role="button" hidden>
+        <span class="avatar avatar--xs header-account-avatar"><img data-current-user="avatar" alt="" hidden></span>
+        <span data-current-user="name"><%= _t('common.player') %></span>
+      </a>
+    </div>
+  </header>
+  <div class="nav-scrim" data-nav-scrim hidden></div>

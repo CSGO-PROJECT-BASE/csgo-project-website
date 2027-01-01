@@ -1,0 +1,40 @@
+<%# A page for people who search for CS:GO matchmaking. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('partials/head', { title: t('csgo-matchmaking.title'), description: t('csgo-matchmaking.description'), pageStylesheet: 'styles.css', ogCard: 'csgo-matchmaking' }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+<%- include('partials/marketing-header') %>
+
+  <%# Words from Marketing, 20 Dec 2026, in locales/<code>/csgo-matchmaking.json. Only change them for true ones. %>
+  <main id="main">
+    <section class="legal">
+      <div class="container legal-layout">
+        <div class="legal-content">
+          <p class="label reveal"><%= t('csgo-matchmaking.label') %></p>
+          <h1 class="reveal"><%= t('csgo-matchmaking.h1') %></h1>
+          <p class="reveal"><%= t('csgo-matchmaking.intro1') %></p>
+          <p class="reveal"><%= t('csgo-matchmaking.intro2') %></p>
+<% ['comp', 'wingman', 'tick', 'friends', 'ranks', 'fair', 'busy', 'need'].forEach(function (part) { %>
+          <h2 class="reveal"><%= t('csgo-matchmaking.' + part + '.h') %></h2>
+          <p class="reveal"><%= t('csgo-matchmaking.' + part + '.p') %></p>
+<% }) %>
+          <h2 class="reveal"><%= t('csgo-matchmaking.join.h') %></h2>
+          <p class="reveal"><%- t('csgo-matchmaking.join.p') %></p>
+          <p class="hero-actions reveal">
+            <a class="btn btn--primary" href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer"><%= t('csgo-matchmaking.cta.apply') %></a>
+            <a class="btn btn--secondary" href="<%= localHref('/features.html') %>"><%= t('csgo-matchmaking.cta.features') %></a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<%- include('partials/footer') %>
+
+<%- include('partials/scripts', { scripts: ['auth.js', 'user.js', 'reveal.js', 'script.js'] }) %>
+</body>
+</html>

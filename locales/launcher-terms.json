@@ -1,0 +1,980 @@
+{
+  "_read_me": "23 Dec 2026: names the launcher already translates. The website uses the launcher's word for each (test/i18n.test.js checks it). Words copied from launcher/tools/i18n_catalog.json; launcherKey says where.",
+  "terms": {
+    "Wingman": {
+      "launcherKey": "prf.rank.modeWingman",
+      "words": {
+        "ar": "Wingman",
+        "zh": "搭档",
+        "en": "Wingman",
+        "fr": "Wingman",
+        "de": "Wingman",
+        "it": "Wingman",
+        "pt": "Wingman",
+        "ru": "Напарники",
+        "es": "Wingman",
+        "tr": "Wingman"
+      }
+    },
+    "Wingman 2v2": {
+      "launcherKey": "play.mode.wingman",
+      "words": {
+        "ar": "Wingman 2 ضد 2",
+        "zh": "搭档 2v2",
+        "en": "Wingman 2v2",
+        "fr": "Wingman 2v2",
+        "de": "Wingman 2v2",
+        "it": "Wingman 2v2",
+        "pt": "Wingman 2v2",
+        "ru": "Напарники 2 на 2",
+        "es": "Wingman 2v2",
+        "tr": "Wingman 2v2"
+      }
+    },
+    "Competitive": {
+      "launcherKey": "prf.rank.modeCompetitive",
+      "words": {
+        "ar": "تنافسي",
+        "zh": "竞技",
+        "en": "Competitive",
+        "fr": "Compétitif",
+        "de": "Wettkampf",
+        "it": "Competitiva",
+        "pt": "Competitivo",
+        "ru": "Соревновательный",
+        "es": "Competitivo",
+        "tr": "Rekabetçi"
+      }
+    },
+    "Competitive 5v5": {
+      "launcherKey": "play.mode.competitive",
+      "words": {
+        "ar": "تنافسي 5 ضد 5",
+        "zh": "竞技 5v5",
+        "en": "Competitive 5v5",
+        "fr": "Compétitif 5v5",
+        "de": "Wettkampf 5v5",
+        "it": "Competitiva 5v5",
+        "pt": "Competitivo 5v5",
+        "ru": "Соревновательный 5 на 5",
+        "es": "Competitivo 5v5",
+        "tr": "Rekabetçi 5v5"
+      }
+    },
+    "Stats": {
+      "launcherKey": "tm.stats.title",
+      "words": {
+        "ar": "الإحصائيات",
+        "zh": "数据",
+        "en": "Stats",
+        "fr": "Stats",
+        "de": "Statistiken",
+        "it": "Statistiche",
+        "pt": "Estatísticas",
+        "ru": "Статистика",
+        "es": "Estadísticas",
+        "tr": "İstatistikler"
+      }
+    },
+    "Leaderboard": {
+      "launcherKey": "nav.leaderboard",
+      "words": {
+        "ar": "الترتيب",
+        "zh": "排行榜",
+        "en": "Leaderboard",
+        "fr": "Classement",
+        "de": "Rangliste",
+        "it": "Classifica",
+        "pt": "Classificação",
+        "ru": "Таблица лидеров",
+        "es": "Clasificación",
+        "tr": "Liderlik tablosu"
+      }
+    },
+    "Utility Hub": {
+      "launcherKey": "wu.type.nadr",
+      "words": {
+        "ar": "مركز الأدوات",
+        "zh": "道具中心",
+        "en": "Utility Hub",
+        "fr": "Centre des grenades",
+        "de": "Utility-Zentrale",
+        "it": "Centro Utility",
+        "pt": "Central de Granadas",
+        "ru": "Центр Гранат",
+        "es": "Centro de Utilidad",
+        "tr": "El Bombası Merkezi"
+      }
+    },
+    "Warm-up": {
+      "launcherKey": "nav.warmup",
+      "words": {
+        "ar": "الإحماء",
+        "zh": "热身",
+        "en": "Warm-up",
+        "fr": "Échauffement",
+        "de": "Aufwärmen",
+        "it": "Riscaldamento",
+        "pt": "Aquecimento",
+        "ru": "Разминка",
+        "es": "Calentamiento",
+        "tr": "Isınma"
+      }
+    },
+    "Warm-up routines": {
+      "launcherKey": "wu.title",
+      "words": {
+        "ar": "روتينات الإحماء",
+        "zh": "热身流程",
+        "en": "Warm-up routines",
+        "fr": "Routines d'échauffement",
+        "de": "Aufwärmroutinen",
+        "it": "Routine di riscaldamento",
+        "pt": "Rotinas de aquecimento",
+        "ru": "Разминочные программы",
+        "es": "Rutinas de calentamiento",
+        "tr": "Isınma rutinleri"
+      }
+    },
+    "Placement": {
+      "launcherKey": "match.placement",
+      "words": {
+        "ar": "مباراة تصنيف",
+        "zh": "定级赛",
+        "en": "Placement",
+        "fr": "Placement",
+        "de": "Platzierung",
+        "it": "Piazzamento",
+        "pt": "Colocação",
+        "ru": "Калибровка",
+        "es": "Clasificación",
+        "tr": "Yerleştirme"
+      }
+    },
+    "Placements": {
+      "launcherKey": "lfg.placements",
+      "words": {
+        "ar": "مباريات التصنيف",
+        "zh": "定级赛",
+        "en": "Placements",
+        "fr": "Placement",
+        "de": "Platzierung",
+        "it": "Piazzamento",
+        "pt": "Colocação",
+        "ru": "Калибровка",
+        "es": "Clasificación",
+        "tr": "Yerleştirme"
+      }
+    },
+    "Deathmatch": {
+      "launcherKey": "wyw.deathmatch",
+      "words": {
+        "ar": "ديثماتش",
+        "zh": "死亡竞赛",
+        "en": "Deathmatch",
+        "fr": "Match à mort",
+        "de": "Deathmatch",
+        "it": "Deathmatch",
+        "pt": "Mata-mata",
+        "ru": "Бой насмерть",
+        "es": "Duelo a muerte",
+        "tr": "Ölüm maçı"
+      }
+    },
+    "Montage Maker": {
+      "launcherKey": "mt.title",
+      "words": {
+        "ar": "صانع المونتاج",
+        "zh": "蒙太奇制作",
+        "en": "Montage Maker",
+        "fr": "Créateur de montage",
+        "de": "Montage-Macher",
+        "it": "Crea montaggi",
+        "pt": "Criador de montagem",
+        "ru": "Съёмка для монтажа",
+        "es": "Creador de montajes",
+        "tr": "Montaj Yapıcı"
+      }
+    },
+    "Loadout": {
+      "launcherKey": "nav.loadout",
+      "words": {
+        "ar": "العتاد",
+        "zh": "武器装备",
+        "en": "Loadout",
+        "fr": "Équipement",
+        "de": "Ausrüstung",
+        "it": "Equipaggiamento",
+        "pt": "Equipamento",
+        "ru": "Снаряжение",
+        "es": "Equipamiento",
+        "tr": "Ekipman"
+      }
+    },
+    "Inventory": {
+      "launcherKey": "nav.inventory",
+      "words": {
+        "ar": "المخزون",
+        "zh": "库存",
+        "en": "Inventory",
+        "fr": "Inventaire",
+        "de": "Inventar",
+        "it": "Inventario",
+        "pt": "Inventário",
+        "ru": "Инвентарь",
+        "es": "Inventario",
+        "tr": "Envanter"
+      }
+    },
+    "Weekly Cup": {
+      "launcherKey": "cup.tab",
+      "words": {
+        "ar": "الكأس الأسبوعية",
+        "zh": "每周杯赛",
+        "en": "Weekly Cup",
+        "fr": "Coupe hebdo",
+        "de": "Wochen-Cup",
+        "it": "Coppa settimanale",
+        "pt": "Copa semanal",
+        "ru": "Еженедельный кубок",
+        "es": "Copa semanal",
+        "tr": "Haftalık Kupa"
+      }
+    },
+    "Casual": {
+      "launcherKey": "srv.casual",
+      "words": {
+        "ar": "عادي",
+        "zh": "休闲",
+        "en": "Casual",
+        "fr": "Détente",
+        "de": "Casual",
+        "it": "Casual",
+        "pt": "Casual",
+        "ru": "Обычный",
+        "es": "Casual",
+        "tr": "Gündelik"
+      }
+    },
+    "Missions": {
+      "launcherKey": "nav.missions",
+      "words": {
+        "ar": "المهام",
+        "zh": "任务",
+        "en": "Missions",
+        "fr": "Missions",
+        "de": "Missionen",
+        "it": "Missioni",
+        "pt": "Missões",
+        "ru": "Задания",
+        "es": "Misiones",
+        "tr": "Görevler"
+      }
+    },
+    "Streak Ladder": {
+      "launcherKey": "wu.type.ladder",
+      "words": {
+        "ar": "سلم السلاسل",
+        "zh": "连杀阶梯",
+        "en": "Streak Ladder",
+        "fr": "Échelle de Série",
+        "de": "Serien-Leiter",
+        "it": "Scala delle Serie",
+        "pt": "Escada de Sequência",
+        "ru": "Лестница Серий",
+        "es": "Escalera de Rachas",
+        "tr": "Seri Merdiveni"
+      }
+    },
+    "Library": {
+      "launcherKey": "wu.tab.library",
+      "words": {
+        "ar": "المكتبة",
+        "zh": "训练库",
+        "en": "Library",
+        "fr": "Bibliothèque",
+        "de": "Bibliothek",
+        "it": "Libreria",
+        "pt": "Biblioteca",
+        "ru": "Библиотека",
+        "es": "Biblioteca",
+        "tr": "Kütüphane"
+      }
+    },
+    "Bootcamp": {
+      "launcherKey": "wu.tab.bootcamp",
+      "words": {
+        "ar": "المعسكر",
+        "zh": "训练营",
+        "en": "Bootcamp",
+        "fr": "Bootcamp",
+        "de": "Bootcamp",
+        "it": "Bootcamp",
+        "pt": "Bootcamp",
+        "ru": "Буткемп",
+        "es": "Bootcamp",
+        "tr": "Kamp"
+      }
+    },
+    "Case Watch": {
+      "launcherKey": "prg.watch.title",
+      "words": {
+        "ar": "Case Watch",
+        "zh": "Case Watch",
+        "en": "Case Watch",
+        "fr": "Case Watch",
+        "de": "Case Watch",
+        "it": "Case Watch",
+        "pt": "Case Watch",
+        "ru": "Case Watch",
+        "es": "Case Watch",
+        "tr": "Case Watch"
+      }
+    },
+    "Clips": {
+      "launcherKey": "nav.clips",
+      "words": {
+        "en": "Clips",
+        "ar": "المقاطع",
+        "zh": "片段",
+        "fr": "Clips",
+        "de": "Clips",
+        "it": "Clip",
+        "pt": "Clipes",
+        "ru": "Клипы",
+        "es": "Clips",
+        "tr": "Klipler"
+      }
+    },
+    "Entry Frag": {
+      "launcherKey": "wu.type.angles",
+      "words": {
+        "ar": "اقتحام أول",
+        "zh": "首杀突破",
+        "en": "Entry Frag",
+        "fr": "Entry Frag",
+        "de": "Entry Frag",
+        "it": "Entry Frag",
+        "pt": "Entry Frag",
+        "ru": "Энтри-фраг",
+        "es": "Entry Frag",
+        "tr": "Giriş Leşi"
+      }
+    },
+    "Aim Botz": {
+      "launcherKey": "wu.type.botz",
+      "words": {
+        "ar": "Aim Botz",
+        "zh": "Aim Botz",
+        "en": "Aim Botz",
+        "fr": "Aim Botz",
+        "de": "Aim Botz",
+        "it": "Aim Botz",
+        "pt": "Aim Botz",
+        "ru": "Aim Botz",
+        "es": "Aim Botz",
+        "tr": "Aim Botz"
+      }
+    },
+    "Prefires": {
+      "launcherKey": "wu.type.prefire",
+      "words": {
+        "ar": "تمهيد الطلقات",
+        "zh": "预瞄",
+        "en": "Prefires",
+        "fr": "Prétirs",
+        "de": "Prefires",
+        "it": "Prefire",
+        "pt": "Prefires",
+        "ru": "Префайры",
+        "es": "Prefires",
+        "tr": "Ön Atış"
+      }
+    },
+    "Crossfire": {
+      "launcherKey": "wu.type.xfire",
+      "words": {
+        "ar": "تقاطع النيران",
+        "zh": "交叉火力",
+        "en": "Crossfire",
+        "fr": "Tirs Croisés",
+        "de": "Kreuzfeuer",
+        "it": "Fuoco Incrociato",
+        "pt": "Fogo Cruzado",
+        "ru": "Перекрёстный Огонь",
+        "es": "Fuego Cruzado",
+        "tr": "Çapraz Ateş"
+      }
+    },
+    "Quick Clears": {
+      "launcherKey": "wu.type.rapid",
+      "words": {
+        "ar": "تطهير سريع",
+        "zh": "快速清点",
+        "en": "Quick Clears",
+        "fr": "Nettoyages Rapides",
+        "de": "Schnelles Räumen",
+        "it": "Pulizie Rapide",
+        "pt": "Limpezas Rápidas",
+        "ru": "Быстрая Зачистка",
+        "es": "Limpiezas Rápidas",
+        "tr": "Hızlı Temizlik"
+      }
+    },
+    "Reactions": {
+      "launcherKey": "wu.type.quickfire",
+      "words": {
+        "ar": "ردود الفعل",
+        "zh": "反应",
+        "en": "Reactions",
+        "fr": "Réflexes",
+        "de": "Reaktionen",
+        "it": "Riflessi",
+        "pt": "Reações",
+        "ru": "Реакция",
+        "es": "Reflejos",
+        "tr": "Refleksler"
+      }
+    },
+    "Overrun": {
+      "launcherKey": "wu.type.blitz",
+      "words": {
+        "ar": "اكتساح",
+        "zh": "压制",
+        "en": "Overrun",
+        "fr": "Submersion",
+        "de": "Überrollt",
+        "it": "Assalto",
+        "pt": "Avalanche",
+        "ru": "Натиск",
+        "es": "Avalancha",
+        "tr": "İstila"
+      }
+    },
+    "AWP Flick": {
+      "launcherKey": "wu.type.awpflick",
+      "words": {
+        "ar": "AWP Flick",
+        "zh": "AWP 甩狙",
+        "en": "AWP Flick",
+        "fr": "AWP Flick",
+        "de": "AWP Flick",
+        "it": "AWP Flick",
+        "pt": "AWP Flick",
+        "ru": "AWP Флик",
+        "es": "AWP Flick",
+        "tr": "AWP Flick"
+      }
+    },
+    "AWP Hold": {
+      "launcherKey": "wu.type.awphold",
+      "words": {
+        "ar": "AWP Hold",
+        "zh": "AWP 架点",
+        "en": "AWP Hold",
+        "fr": "AWP Hold",
+        "de": "AWP Hold",
+        "it": "AWP Hold",
+        "pt": "AWP Hold",
+        "ru": "AWP Холд",
+        "es": "AWP Hold",
+        "tr": "AWP Hold"
+      }
+    },
+    "Jiggle Trainer": {
+      "launcherKey": "wu.type.quickscope",
+      "words": {
+        "ar": "مدرب الجيغل",
+        "zh": "晃身训练",
+        "en": "Jiggle Trainer",
+        "fr": "Entraînement Jiggle",
+        "de": "Jiggle Trainer",
+        "it": "Allenamento Jiggle",
+        "pt": "Treino de Jiggle",
+        "ru": "Тренер Джигл-пиков",
+        "es": "Entrenador de Jiggle",
+        "tr": "Jiggle Antrenmanı"
+      }
+    },
+    "Swing Practice": {
+      "launcherKey": "wu.type.repeek",
+      "words": {
+        "ar": "تدريب الالتفاف",
+        "zh": "拉枪练习",
+        "en": "Swing Practice",
+        "fr": "Entraînement au Swing",
+        "de": "Swing Training",
+        "it": "Allenamento Swing",
+        "pt": "Treino de Swing",
+        "ru": "Тренировка Выглядываний",
+        "es": "Práctica de Swing",
+        "tr": "Swing Pratiği"
+      }
+    },
+    "Target Practice": {
+      "launcherKey": "wu.type.pop",
+      "words": {
+        "ar": "تدريب الأهداف",
+        "zh": "打靶练习",
+        "en": "Target Practice",
+        "fr": "Tir sur Cibles",
+        "de": "Zielübung",
+        "it": "Tiro al Bersaglio",
+        "pt": "Prática de Alvos",
+        "ru": "Стрельба по Мишеням",
+        "es": "Práctica de Tiro",
+        "tr": "Hedef Pratiği"
+      }
+    },
+    "Site Retake": {
+      "launcherKey": "wu.type.retake",
+      "words": {
+        "ar": "استعادة الموقع",
+        "zh": "回防",
+        "en": "Site Retake",
+        "fr": "Reprise de Site",
+        "de": "Site Zurückerobern",
+        "it": "Riconquista Sito",
+        "pt": "Retomada de Bomb",
+        "ru": "Ретейк Точки",
+        "es": "Recuperar Sitio",
+        "tr": "Bölge Geri Alma"
+      }
+    },
+    "Spray Transfer": {
+      "launcherKey": "wu.type.transfer",
+      "words": {
+        "ar": "نقل الرش",
+        "zh": "扫射转移",
+        "en": "Spray Transfer",
+        "fr": "Transfert de Spray",
+        "de": "Spray-Transfer",
+        "it": "Trasferimento Spray",
+        "pt": "Transferência de Spray",
+        "ru": "Перенос Спрея",
+        "es": "Transferencia de Spray",
+        "tr": "Sprey Aktarma"
+      }
+    },
+    "Face Off": {
+      "launcherKey": "wu.type.duels",
+      "words": {
+        "ar": "المواجهة",
+        "zh": "对决",
+        "en": "Face Off",
+        "fr": "Face à Face",
+        "de": "Duell",
+        "it": "Faccia a Faccia",
+        "pt": "Cara a Cara",
+        "ru": "Лицом к Лицу",
+        "es": "Cara a Cara",
+        "tr": "Karşı Karşıya"
+      }
+    },
+    "Site Anchor": {
+      "launcherKey": "wu.type.defender",
+      "words": {
+        "ar": "مرساة الموقع",
+        "zh": "包点守卫",
+        "en": "Site Anchor",
+        "fr": "Ancre de Site",
+        "de": "Site-Anker",
+        "it": "Ancora del Sito",
+        "pt": "Âncora do Bomb",
+        "ru": "Якорь Точки",
+        "es": "Ancla del Sitio",
+        "tr": "Bölge Çapası"
+      }
+    },
+    "Utility Hold": {
+      "launcherKey": "wu.type.stoppush",
+      "words": {
+        "ar": "صد بالأدوات",
+        "zh": "道具防守",
+        "en": "Utility Hold",
+        "fr": "Tenue aux grenades",
+        "de": "Utility-Halten",
+        "it": "Difesa con Utility",
+        "pt": "Segurar com Granadas",
+        "ru": "Удержание Гранатами",
+        "es": "Defensa con Utilidad",
+        "tr": "El Bombasıyla Tutma"
+      }
+    },
+    "Recoil Trainer": {
+      "launcherKey": "wu.type.recoil",
+      "words": {
+        "ar": "مدرب الارتداد",
+        "zh": "压枪训练",
+        "en": "Recoil Trainer",
+        "fr": "Entraînement au Recul",
+        "de": "Rückstoß-Trainer",
+        "it": "Allenamento Rinculo",
+        "pt": "Treino de Recuo",
+        "ru": "Тренер Отдачи",
+        "es": "Entrenador de Retroceso",
+        "tr": "Geri Tepme Antrenmanı"
+      }
+    },
+    "Bot Deathmatch": {
+      "launcherKey": "wu.type.dm",
+      "words": {
+        "ar": "قتال حتى الموت مع البوتات",
+        "zh": "机器人死斗",
+        "en": "Bot Deathmatch",
+        "fr": "Match à mort (bots)",
+        "de": "Bot-Deathmatch",
+        "it": "Deathmatch con Bot",
+        "pt": "Mata-Mata com Bots",
+        "ru": "Бой Насмерть с Ботами",
+        "es": "Duelo a Muerte con Bots",
+        "tr": "Bot Ölüm Maçı"
+      }
+    },
+    "Movement": {
+      "launcherKey": "wu.type.bhop",
+      "words": {
+        "ar": "الحركة",
+        "zh": "身法",
+        "en": "Movement",
+        "fr": "Déplacement",
+        "de": "Bewegung",
+        "it": "Movimento",
+        "pt": "Movimentação",
+        "ru": "Передвижение",
+        "es": "Movimiento",
+        "tr": "Hareket"
+      }
+    },
+    "Find a match": {
+      "launcherKey": "steps.findMatch",
+      "words": {
+        "ar": "ابحث عن مباراة",
+        "zh": "寻找比赛",
+        "en": "Find a match",
+        "fr": "Trouve un match",
+        "de": "Match finden",
+        "it": "Trova una partita",
+        "pt": "Encontre uma partida",
+        "ru": "Найдите матч",
+        "es": "Busca una partida",
+        "tr": "Maç bul"
+      }
+    },
+    "Accept": {
+      "launcherKey": "common.accept",
+      "words": {
+        "ar": "قبول",
+        "zh": "接受",
+        "en": "Accept",
+        "fr": "Accepter",
+        "de": "Annehmen",
+        "it": "Accetta",
+        "pt": "Aceitar",
+        "ru": "Принять",
+        "es": "Aceptar",
+        "tr": "Kabul et"
+      }
+    },
+    "Open a ticket": {
+      "launcherKey": "sys.idlock.open",
+      "words": {
+        "ar": "افتح تذكرة",
+        "zh": "提交工单",
+        "en": "Open a ticket",
+        "fr": "Ouvrir un ticket",
+        "de": "Ticket eröffnen",
+        "it": "Apri un ticket",
+        "pt": "Abrir um ticket",
+        "ru": "Открыть тикет",
+        "es": "Abrir un ticket",
+        "tr": "Destek talebi aç"
+      }
+    },
+    "Connect your Discord": {
+      "launcherKey": "discord.gate.title",
+      "words": {
+        "ar": "اربط حساب Discord",
+        "zh": "连接你的 Discord",
+        "en": "Connect your Discord",
+        "fr": "Connecte ton Discord",
+        "de": "Verbinde dein Discord",
+        "it": "Collega il tuo Discord",
+        "pt": "Conecte seu Discord",
+        "ru": "Подключите Discord",
+        "es": "Conecta tu Discord",
+        "tr": "Discord hesabını bağla"
+      }
+    },
+    "Quick sell": {
+      "launcherKey": "qs.eyebrow",
+      "words": {
+        "ar": "بيع سريع",
+        "zh": "快速出售",
+        "en": "Quick sell",
+        "fr": "Vente rapide",
+        "de": "Schnellverkauf",
+        "it": "Vendita rapida",
+        "pt": "Venda rápida",
+        "ru": "Быстрая продажа",
+        "es": "Venta rápida",
+        "tr": "Hızlı satış"
+      }
+    },
+    "Commend": {
+      "launcherKey": "match.commend",
+      "words": {
+        "ar": "إشادة",
+        "zh": "赞扬",
+        "en": "Commend",
+        "fr": "Recommander",
+        "de": "Loben",
+        "it": "Elogia",
+        "pt": "Elogiar",
+        "ru": "Похвалить",
+        "es": "Elogiar",
+        "tr": "Takdir et"
+      }
+    },
+    "Playstyle": {
+      "launcherKey": "prf.stats.playstyle",
+      "words": {
+        "ar": "أسلوب اللعب",
+        "zh": "打法风格",
+        "en": "Playstyle",
+        "fr": "Style de jeu",
+        "de": "Spielstil",
+        "it": "Stile di gioco",
+        "pt": "Estilo de jogo",
+        "ru": "Стиль игры",
+        "es": "Estilo de juego",
+        "tr": "Oyun tarzı"
+      }
+    },
+    "Skill ratings": {
+      "launcherKey": "st.skill.title",
+      "words": {
+        "ar": "تقييم المهارات",
+        "zh": "技术评分",
+        "en": "Skill ratings",
+        "fr": "Notes de compétence",
+        "de": "Fähigkeitswertungen",
+        "it": "Valutazioni abilità",
+        "pt": "Avaliações de habilidade",
+        "ru": "Оценки навыков",
+        "es": "Valoraciones de habilidad",
+        "tr": "Beceri puanları"
+      }
+    },
+    "Opening duels": {
+      "launcherKey": "st.skill.opening",
+      "words": {
+        "ar": "المواجهات الافتتاحية",
+        "zh": "首杀对枪",
+        "en": "Opening duels",
+        "fr": "Duels d'ouverture",
+        "de": "Eröffnungsduelle",
+        "it": "Duelli d'apertura",
+        "pt": "Duelos de abertura",
+        "ru": "Первые дуэли",
+        "es": "Duelos de apertura",
+        "tr": "Açılış düelloları"
+      }
+    },
+    "Clutches": {
+      "launcherKey": "an.col.clutches",
+      "words": {
+        "ar": "كلتش",
+        "zh": "残局",
+        "en": "Clutches",
+        "fr": "Clutchs",
+        "de": "Clutches",
+        "it": "Clutch",
+        "pt": "Clutches",
+        "ru": "Клатчи",
+        "es": "Clutches",
+        "tr": "Clutch"
+      }
+    },
+    "Seasons": {
+      "launcherKey": "nav.admin.seasons",
+      "words": {
+        "ar": "المواسم",
+        "zh": "赛季",
+        "en": "Seasons",
+        "fr": "Saisons",
+        "de": "Saisons",
+        "it": "Stagioni",
+        "pt": "Temporadas",
+        "ru": "Сезоны",
+        "es": "Temporadas",
+        "tr": "Sezonlar"
+      }
+    },
+    "Shop": {
+      "launcherKey": "nav.shop",
+      "words": {
+        "ar": "المتجر",
+        "zh": "商店",
+        "en": "Shop",
+        "fr": "Boutique",
+        "de": "Shop",
+        "it": "Negozio",
+        "pt": "Loja",
+        "ru": "Магазин",
+        "es": "Tienda",
+        "tr": "Mağaza"
+      }
+    },
+    "Friends": {
+      "launcherKey": "nav.friends",
+      "words": {
+        "ar": "الأصدقاء",
+        "zh": "好友",
+        "en": "Friends",
+        "fr": "Amis",
+        "de": "Freunde",
+        "it": "Amici",
+        "pt": "Amigos",
+        "ru": "Друзья",
+        "es": "Amigos",
+        "tr": "Arkadaşlar"
+      }
+    },
+    "Profile": {
+      "launcherKey": "prf.title",
+      "words": {
+        "ar": "الملف الشخصي",
+        "zh": "个人资料",
+        "en": "Profile",
+        "fr": "Profil",
+        "de": "Profil",
+        "it": "Profilo",
+        "pt": "Perfil",
+        "ru": "Профиль",
+        "es": "Perfil",
+        "tr": "Profil"
+      }
+    },
+    "Coach": {
+      "launcherKey": "coach.tab",
+      "words": {
+        "ar": "المدرب",
+        "zh": "教练",
+        "en": "Coach",
+        "fr": "Coach",
+        "de": "Coach",
+        "it": "Coach",
+        "pt": "Treinador",
+        "ru": "Тренер",
+        "es": "Entrenador",
+        "tr": "Koç"
+      }
+    },
+    "Matchmaking": {
+      "launcherKey": "nav.admin.matchmaking",
+      "words": {
+        "ar": "المطابقة",
+        "zh": "匹配",
+        "en": "Matchmaking",
+        "fr": "Matchmaking",
+        "de": "Matchmaking",
+        "it": "Matchmaking",
+        "pt": "Matchmaking",
+        "ru": "Подбор игр",
+        "es": "Emparejamiento",
+        "tr": "Eşleştirme"
+      }
+    },
+    "Pick a mode": {
+      "launcherKey": "wu.chooseMode",
+      "words": {
+        "ar": "اختر وضعاً",
+        "zh": "选择一个模式",
+        "en": "Pick a mode",
+        "fr": "Choisissez un mode",
+        "de": "Wähle einen Modus",
+        "it": "Scegli una modalità",
+        "pt": "Escolha um modo",
+        "ru": "Выбери режим",
+        "es": "Elige un modo",
+        "tr": "Bir mod seç"
+      }
+    },
+    "Add friends": {
+      "launcherKey": "steps.addFriends",
+      "words": {
+        "ar": "أضف أصدقاء",
+        "zh": "添加好友",
+        "en": "Add friends",
+        "fr": "Ajoute des amis",
+        "de": "Freunde hinzufügen",
+        "it": "Aggiungi amici",
+        "pt": "Adicione amigos",
+        "ru": "Добавьте друзей",
+        "es": "Añade amigos",
+        "tr": "Arkadaş ekle"
+      }
+    },
+    "Fair play": {
+      "launcherKey": "news.fairPlay",
+      "words": {
+        "ar": "اللعب النظيف",
+        "zh": "公平竞技",
+        "en": "Fair play",
+        "fr": "Fair-play",
+        "de": "Fairplay",
+        "it": "Fair play",
+        "pt": "Jogo limpo",
+        "ru": "Честная игра",
+        "es": "Juego limpio",
+        "tr": "Adil oyun"
+      }
+    },
+    "Major": {
+      "launcherKey": "nav.major",
+      "words": {
+        "ar": "البطولة الكبرى",
+        "zh": "Major 锦标赛",
+        "en": "Major",
+        "fr": "Major",
+        "de": "Major",
+        "it": "Major",
+        "pt": "Major",
+        "ru": "Мейджор",
+        "es": "Major",
+        "tr": "Major"
+      }
+    }
+  },
+  "_not_the_name_read_me": "Lines where the English word is not the launcher's name (an ordinary word, or part of a longer name). The check skips these.",
+  "notTheName": [
+    "es help.p29 Open a ticket",
+    "pt help.p29 Open a ticket",
+    "es common.footer.matchmaking Matchmaking",
+    "es csgo-matchmaking.label Matchmaking",
+    "it csgo-matchmaking.fair.h Fair play",
+    "it features.a8 Fair play",
+    "it features.h28 Fair play",
+    "it index.h35 Fair play",
+    "zh matches.button2 Library",
+    "ar matches.button2 Library",
+    "ru matches.button2 Library",
+    "de matches.button2 Library",
+    "fr matches.button2 Library",
+    "es matches.button2 Library",
+    "pt matches.button2 Library",
+    "it matches.button2 Library",
+    "tr matches.button2 Library",
+    "tr friends.arialabel2 Friends",
+    "tr friends.arialabel3 Friends",
+    "tr friends.arialabel6 Friends",
+    "tr friends.js.activeCount Friends",
+    "ar friends.arialabel3 Friends",
+    "ar inventory.js.yourInventory Inventory",
+    "ar project.h33 Inventory",
+    "ru shop.js.chargeback Open a ticket",
+    "tr project.h32 Friends",
+    "ar project.h32 Friends"
+  ]
+}

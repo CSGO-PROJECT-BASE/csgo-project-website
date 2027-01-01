@@ -1,0 +1,20 @@
+# Settings with passwords or keys in them. Never put these on GitHub.
+.env
+.env.*
+!.env.example
+
+# Things a build or a program makes by itself
+__pycache__/
+node_modules/
+*.log
+*.bak*
+.vs/
+.vscode/
+logs/
+tmp/*
+!tmp/restart.txt
+sql/dumps/
+server/data/team-roster-cache.json
+server/data/fx-rates-cache.json
+server/data/trustpilot-last-read.json
+server/data/support-rating.json

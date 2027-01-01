@@ -1,0 +1,62 @@
+<%# Reviews page. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('partials/head', { ogCard: 'reviews', title: t('reviews.title'), description: t('reviews.description'), pageStylesheets: ['styles.css', 'reviews.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+<%- include('partials/marketing-header') %>
+
+  <main id="main">
+    <section class="reviews-page">
+      <div class="container">
+        <div class="reviews-page__top">
+          <div>
+            <p class="label reveal"><%- th('reviews.p1') %></p>
+            <h1 class="reveal"><%- th('reviews.h11') %></h1>
+            <p class="reviews-page__lead reveal"><%- th('reviews.p2') %></p>
+          </div>
+          <div data-review-page-summary aria-live="polite">
+            <p class="review-score__count"><%- th('reviews.p3') %></p>
+          </div>
+        </div>
+
+        <div class="review-actions">
+          <div class="review-action reveal">
+            <h2><%- th('reviews.h21') %></h2>
+            <p><%- th('reviews.p4') %></p>
+            <a class="btn btn--primary" href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer"><%- th('reviews.a1') %></a>
+          </div>
+          <div class="review-action reveal">
+            <h2><%- th('reviews.h22') %></h2>
+            <p><%- th('reviews.p5') %></p>
+            <a class="btn btn--secondary" data-trustpilot-write href="https://uk.trustpilot.com/evaluate/example.com" target="_blank" rel="noopener noreferrer"><%- th('reviews.a2') %></a>
+          </div>
+        </div>
+
+        <%# 17 Dec 2026: how players rate our Discord support tickets. Filled
+             in by js/reviews.js and hidden until there is a first rating. %>
+        <section class="support-rating" id="support" data-support-rating hidden aria-labelledby="support-rating-heading">
+          <div class="support-rating__text">
+            <p class="label"><%- th('reviews.p6') %></p>
+            <h2 id="support-rating-heading"><%- th('reviews.h23') %></h2>
+            <p><%- th('reviews.p7') %></p>
+          </div>
+          <div class="support-rating__score" data-support-score></div>
+        </section>
+
+        <h2 class="reviews-page__list-heading"><%- th('reviews.h24') %></h2>
+        <div class="review-grid" data-review-list></div>
+        <p class="review-status" data-review-status aria-live="polite"></p>
+        <button class="btn btn--secondary review-more" type="button" data-review-more hidden><%- th('reviews.button1') %></button>
+      </div>
+    </section>
+  </main>
+
+<%- include('partials/footer') %>
+
+<%- include('partials/scripts', { scripts: ['auth.js', 'user.js', 'reveal.js', 'script.js', 'reviews.js'] }) %>
+</body>
+</html>

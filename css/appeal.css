@@ -1,0 +1,201 @@
+/* Ban appeal page (11 Dec 2026). Built on the sign-in page's panel
+   (login.css), a little wider so the form has room. */
+
+.appeal-panel {
+  width: min(720px, 100%);
+}
+
+.appeal-panel .btn {
+  width: 100%;
+}
+
+.appeal-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+}
+.appeal-who strong {
+  color: var(--color-text);
+}
+.appeal-who__id {
+  color: var(--color-text-faint);
+}
+.appeal-link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--color-accent-hover);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.appeal-banner {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-1);
+  border: 1px solid var(--color-border);
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-300);
+}
+.appeal-banner--good {
+  border-color: var(--color-accent);
+  background: var(--color-accent-muted);
+}
+.appeal-banner--bad {
+  border-color: var(--color-danger-border);
+  color: var(--color-danger);
+}
+
+.appeal-heading {
+  font-size: var(--fs-400);
+  margin-block: var(--space-2) var(--space-3);
+}
+
+.appeal-ban {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  margin: 0 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  background: var(--color-surface-alt);
+}
+.appeal-ban > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: var(--space-3);
+}
+.appeal-ban dt {
+  color: var(--color-text-faint);
+  font-size: var(--fs-200);
+}
+.appeal-ban dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.appeal-status {
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-left-width: 4px;
+  border-radius: var(--radius-1);
+}
+.appeal-status--new,
+.appeal-status--open,
+.appeal-status--accepted {
+  border-left-color: var(--color-accent);
+}
+.appeal-status--denied {
+  border-left-color: var(--color-danger-border);
+}
+.appeal-status__line {
+  font-size: var(--fs-300);
+}
+.appeal-status__when {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+}
+
+.appeal-reply {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-1);
+  background: var(--color-surface-alt);
+}
+.appeal-reply__label {
+  color: var(--color-text-faint);
+  font-size: var(--fs-200);
+  margin-bottom: var(--space-1);
+}
+.appeal-reply__text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.appeal-form {
+  display: grid;
+  gap: var(--space-5);
+}
+.appeal-form textarea {
+  resize: vertical;
+  min-height: 90px;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.appeal-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--fs-300);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.appeal-check input {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: var(--color-accent);
+}
+
+.appeal-send {
+  margin-top: calc(var(--space-2) * -1);
+}
+
+@media (max-width: 480px) {
+  .appeal-ban > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Verify on the website (22 Dec 2026): the invite code and the steps. */
+.verify-code {
+  margin: 1rem 0;
+  text-align: center;
+}
+.verify-code code {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.15));
+  border-radius: 10px;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  user-select: all;
+}
+/* The two buttons under the code: this page doesn't load styles.css, so they touched (27 Dec 2026). */
+.verify-code + .hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.appeal-steps {
+  margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+  text-align: left;
+}
+.appeal-steps li + li {
+  margin-top: 0.4rem;
+}
+
+/* Messages page (22 Dec 2026): the player's own words, and the "new" mark. */
+.messages-mine {
+  opacity: 0.85;
+}
+.messages-new {
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--accent, #0080ff);
+  color: #fff;
+  font-size: 0.8rem;
+}

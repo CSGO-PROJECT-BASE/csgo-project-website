@@ -1,0 +1,73 @@
+<%# Chat with friends. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('../partials/head', { title: t('chat.title'), description: t('chat.description'), pageStylesheets: ['app.css', 'chat.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+  <div class="app-shell">
+<%- include('../partials/app-sidebar', { active: active }) %>
+
+    <main id="main" class="dashboard-main chat-page">
+      <h1 class="sr-only"><%- th('chat.h11') %></h1>
+
+      <section class="card chat-content">
+        <aside class="chat-sidebar">
+          <div class="chat-sidebar-header">
+            <p class="label"><%- th('chat.p1') %></p>
+            <!-- aria-label set here to match the real initial state (unmuted -
+                 js/chat.js's syncMuteBtn() keeps it in sync from then on, the
+                 same pattern the sidebar's collapse button already uses -
+                 see views/partials/app-sidebar.ejs). Previously relied on
+                 data-tooltip alone, which only feeds the site's own custom
+                 hover tooltip, not assistive tech - an SVG-only button with
+                 no accessible name at all until JS ran, caught by an
+                 automated axe-core pass (button-name, critical). -->
+            <button class="icon-btn chat-mute-btn" type="button" id="chatMuteBtn" aria-pressed="false" aria-label="<%= t('chat.arialabel1') %>" data-tooltip="<%= t('chat.datatooltip1') %>">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18 6a9 9 0 0 1 0 12" /></svg>
+            </button>
+          </div>
+          <div class="chat-list" role="listbox" aria-label="<%= t('chat.arialabel2') %>" id="chatThreadList"></div>
+          <p class="empty-state" id="chatNoFriendsState" hidden><%- th('chat.p2') %></p>
+          <div class="empty-state empty-state--error" id="chatConversationsError" hidden>
+            <span class="empty-state-title"><%- th('chat.span1') %></span>
+            <span class="empty-state-body"><%- th('chat.span2') %></span>
+            <button class="btn btn--secondary btn--sm" type="button" id="chatConversationsRetry"><%- th('chat.button1') %></button>
+          </div>
+        </aside>
+
+        <section class="chat-room">
+          <div class="chat-room-header reveal" id="chatRoomHeader" hidden>
+            <button class="icon-btn chat-back-btn" type="button" id="chatBackBtn" aria-label="<%= t('chat.arialabel3') %>">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <div class="chat-room-meta">
+              <span class="avatar avatar--md room-avatar" id="chatRoomAvatar"></span>
+              <div>
+                <p class="label"><%- th('chat.p3') %></p>
+                <h2 id="chatRoomName">–</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages" aria-live="polite">
+            <p class="empty-state" id="chatSelectState"><%- th('chat.p4') %></p>
+          </div>
+
+          <p class="chat-connection-notice" id="chatConnectionNotice" role="status" hidden><%- th('chat.p5') %></p>
+
+          <form class="chat-input-panel reveal" id="chatForm" hidden>
+            <input class="field-input chat-input" type="text" id="chatInput" placeholder="<%= t('chat.placeholder1') %>" aria-label="<%= t('chat.arialabel4') %>" autocomplete="off" maxlength="2000" />
+            <button class="btn btn--primary chat-send-btn" type="submit"><%- th('chat.button2') %></button>
+          </form>
+        </section>
+      </section>
+    </main>
+  </div>
+
+<script type="application/json" id="pageWords"><%- scriptWords('chat') %></script>
+<%- include('../partials/scripts', { scripts: ['words.js', 'auth.js', 'user.js', 'util.js', 'reveal.js', 'tabs.js', 'app.js', 'sidebar.js', 'notifySound.js', 'chat.js'] }) %>
+</body>
+</html>

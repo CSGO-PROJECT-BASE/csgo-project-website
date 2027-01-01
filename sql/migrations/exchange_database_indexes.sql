@@ -1,0 +1,79 @@
+-- Makes Item Exchange faster.
+
+USE `csgo_project`;
+
+-- Verified against the live DB on 2026-08-24 (read-only, no schema
+-- touched), the same way sql/skins_database_indexes.sql documented its own
+-- fix - EXPLAIN first, don't guess:
+--
+--   EXPLAIN SELECT ii.item_id FROM item_instances ii
+--     JOIN item_definitions id ON id.definition_id = ii.definition_id
+--    WHERE ii.deleted = 0 AND ii.origin != 'admin_spawn'
+--      AND (id.item_type != 0 OR id.display_name NOT LIKE 'Sticker | %')
+--    ORDER BY ii.item_id DESC LIMIT 36 OFFSET 0;
+--
+--   -> table ii: type=ALL, key=NULL, rows=144781
+--
+-- i.e. CSGO Exchange's default page load (server/lib/exchangeDb.js's
+-- listItems() with no filters, and every filtered variant that still leads
+-- with `ii.deleted = 0 AND ii.origin != 'admin_spawn'`) currently does a
+-- full scan of item_instances - all ~145k rows - for the same reason
+-- skins_database_indexes.sql already diagnosed for the Skins Database:
+-- `deleted`/`origin` aren't covered by any existing index. `SHOW INDEX FROM
+-- item_instances` on the live DB confirms only three indexes currently
+-- exist - PRIMARY (item_id), uq_item_instances_client_uid, and two composite
+-- indexes each leading with owner_steam_id/definition_id (which is exactly
+-- why inventoryDb.js's and exchangeDb.js's own definition_id/owner-scoped
+-- queries already come back fast - EXPLAIN on those shows ref access,
+-- ~1-26 rows examined, no full scan). None of the three cover a query that
+-- leads with `deleted`/`origin`.
+--
+-- IMPORTANT: this means `ix_item_instances_deleted_origin` from
+-- skins_database_indexes.sql has not actually been applied to this
+-- database yet - re-running that file's own EXPLAIN today reproduces the
+-- exact same full scan (rows=144781) it was written to fix. That migration
+-- is still the right fix and still pending; it just hasn't been run. This
+-- file doesn't duplicate it - it's confirmation that the SAME index, once
+-- actually applied, fixes Exchange's default listing too, not a second
+-- index to create. Exchange's query leads with the identical `ii.deleted =
+-- 0` equality as its first predicate (origin's exact comparison differs -
+-- `!=` here vs `NOT IN (...)` there - but the leading `deleted` column is
+-- what turns the scan from ALL to range either way, at the same ~86%
+-- deleted=1 selectivity already measured in that file).
+--
+-- Action needed: run the CREATE INDEX statement in
+-- sql/skins_database_indexes.sql (still pending, not yet applied) against
+-- the live database. It requires an account with index-creation privilege,
+-- which none of this app's own DB accounts (cs_website_ro, cs_website_write)
+-- have - same constraint noted there. Nothing further to run from this file;
+-- it exists purely as the Exchange-specific verification trail for that
+-- pending fix, so a future reader doesn't have to re-derive it.
+--
+-- To confirm afterward: re-run the EXPLAIN above (and skins_database_
+-- indexes.sql's own) - both should show table ii's `type` change from ALL
+-- to range/ref with `rows` dropping to roughly the non-deleted, non-
+-- excluded-origin row count instead of the full ~145k.
+--
+-- STATUS as of 2026-08-24: APPLIED and verified, with one nuance worth
+-- recording. The row-fetch query (the EXPLAIN above) now genuinely uses the
+-- index for sort orders that need it (e.g. sort=lowfloat: type=range,
+-- key=ix_item_instances_deleted_origin, rows~31181, down from ALL/144781).
+-- But Exchange's COUNT(*) query - which runs on every single page load
+-- regardless of filters, for pagination - kept getting a full table scan
+-- from MySQL's own optimizer even with the index available. Measured real
+-- execution time (not just EXPLAIN's row estimates) to confirm this was a
+-- genuine optimizer miss, not the index being the wrong choice: 8 clean
+-- runs each showed the full-scan plan at a consistent ~27-31ms and an
+-- explicitly-indexed plan at a consistent ~19-22ms - a real, repeatable
+-- ~30% difference. Also measured the one case that could have gone the
+-- other way (a single owner's items, where ix_item_instances_owner is the
+-- far better index - 0.3ms vs 20.3ms) before touching anything, specifically
+-- to make sure the fix couldn't regress that case.
+--
+-- Fixed in server/lib/exchangeDb.js's listItems(): the COUNT(*) query now
+-- adds `USE INDEX (ix_item_instances_deleted_origin)` - not FORCE INDEX -
+-- and only when `ownerSteamId` isn't part of the filter, so the
+-- owner-scoped case keeps using ix_item_instances_owner exactly as before
+-- (confirmed: an owner-filtered Exchange search still resolves in the
+-- expected sub-millisecond range). No SQL/schema change needed for this
+-- part - it's a query-shape fix, not an indexing gap.

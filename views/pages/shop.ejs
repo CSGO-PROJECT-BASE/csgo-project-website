@@ -1,0 +1,80 @@
+<%# Membership page, open to everybody. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('../partials/head', { ogCard: 'shop', title: t('shop.title'), description: t('shop.description'), pageStylesheets: ['app.css', 'shop.css'] }) %>
+<%
+  // 18 Nov 2026: memberships are sold on Patreon only. This page no longer
+  // takes any payment: it sends players to Patreon and links their Patreon
+  // account to their CS:GO Project account (routes/patreon.js).
+  const patreonUrl = typeof patreonPageUrl === 'string' && patreonPageUrl ? patreonPageUrl : 'https://www.patreon.com/c/your-page/membership';
+  // The Join buttons go through /api/patreon/join, which links the player's
+  // Patreon account first and then sends them on to patreonUrl.
+%>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+  <div class="app-shell">
+<%- include('../partials/app-sidebar', { active: active }) %>
+
+    <main id="main" class="dashboard-main donations-page">
+      <section class="card donation-intro reveal" aria-label="<%= t('shop.arialabel1') %>">
+        <div class="hero-wedge" aria-hidden="true"></div>
+        <div class="hero-lines" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="donation-hero-row">
+            <div class="donation-hero-text">
+              <p class="label"><%- th('shop.p1') %></p>
+              <h1 class="donation-hero-title"><%- th('shop.h11') %></h1>
+              <p class="donation-hero-description"><%- th('shop.p2') %></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="patreon-notice" id="patreonNotice" role="status" hidden></p>
+
+      <div class="patreon-tiers">
+        <section class="card patreon-tier reveal" aria-labelledby="tierSupporter">
+          <p class="label"><%- th('shop.p3') %></p>
+          <h2 class="patreon-tier__name" id="tierSupporter"><%- th('shop.h21') %></h2>
+          <p class="patreon-tier__price"><%- th('shop.p4') %></p>
+          <p class="patreon-tier__body"><%- th('shop.p5') %></p>
+          <a class="btn btn--primary" href="<%= localHref('/api/patreon/join') %>" target="_blank" rel="noopener"><%- th('shop.a1') %></a>
+        </section>
+        <section class="card patreon-tier patreon-tier--plus reveal" aria-labelledby="tierSupporterPlus">
+          <p class="label"><%- th('shop.p6') %></p>
+          <h2 class="patreon-tier__name" id="tierSupporterPlus"><%- th('shop.h22') %></h2>
+          <p class="patreon-tier__price"><%- th('shop.p7') %></p>
+          <p class="patreon-tier__body"><%- th('shop.p8') %></p>
+          <a class="btn btn--primary" href="<%= localHref('/api/patreon/join') %>" target="_blank" rel="noopener"><%- th('shop.a2') %></a>
+        </section>
+      </div>
+
+      <section class="card patreon-link reveal" aria-labelledby="patreonLinkTitle">
+        <p class="label"><%- th('shop.p9') %></p>
+        <h2 class="patreon-link__title" id="patreonLinkTitle"><%- th('shop.h23') %></h2>
+        <p class="patreon-link__body" id="patreonLinkBody"><%- th('shop.p10') %></p>
+        <div class="patreon-link__actions">
+          <a class="btn btn--primary" id="patreonLinkBtn" href="<%= localHref('/api/patreon/link/start') %>" hidden><%- th('shop.a3') %></a>
+          <button type="button" class="btn btn--secondary" id="patreonUnlinkBtn" hidden><%- th('shop.button1') %></button>
+        </div>
+        <p class="patreon-link__small"><%- th('shop.p11') %></p>
+      </section>
+
+      <section class="card patreon-link reveal" aria-labelledby="patreonNowTitle">
+        <p class="label"><%- th('shop.p12') %></p>
+        <h2 class="patreon-link__title" id="patreonNowTitle"><%- th('shop.h24') %></h2>
+        <p class="patreon-link__body" id="membershipNow"><%- th('shop.p13') %></p>
+        <p class="patreon-link__small">Just paid and it still says no membership? Give it a minute and refresh. If it has not switched on, check that the box above says your Patreon account is linked. Our Patreon page is <a href="<%= patreonUrl %>" target="_blank" rel="noopener noreferrer">here</a>.</p>
+        <p class="patreon-link__small"><%- th('shop.p14') %></p>
+      </section>
+    </main>
+  </div>
+
+<script type="application/json" id="pageWords"><%- scriptWords('shop') %></script>
+<%- include('../partials/scripts', { scripts: ['words.js', 'auth.js', 'user.js', 'util.js', 'reveal.js', 'app.js', 'sidebar.js', 'shop.js'] }) %>
+</body>
+</html>

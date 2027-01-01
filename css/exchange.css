@@ -1,0 +1,1306 @@
+/* CSGO Exchange - a separate page from the Skins Database (css/csdb.css).
+   Deliberately its own class namespace (exch-*, not db-*) even though most
+   of the sidebar/filter-panel component below is a direct port of csdb.css's
+   own (same tokens, same rules) - the two pages are meant to stay
+   independently editable, per the "keep them separate" requirement this
+   page was built under. The item grid/cards below are new: csdb.css has no
+   equivalent (it's a table), so that part is modeled on the Inventory
+   page's existing square-tile grid (css/inventory.css's .inventory-tile)
+   instead - the closest existing "browse items as squares" pattern already
+   on the site. */
+
+/* This stylesheet only ever loads on the Exchange page (views/pages/
+   exchange.ejs's pageStylesheets), same as csdb.css's identical rule only
+   ever loading on the Skins Database - no :has() scoping needed. */
+html {
+  height: 100vh;
+  overflow: hidden;
+}
+body {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.exch-page {
+  padding: 0;
+  min-height: 0;
+}
+
+.exch-container {
+  display: flex;
+  gap: 0;
+  height: calc(100vh - 20px);
+  min-height: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* -- Sidebar / filter panel (ported from csdb.css's .db-sidebar/.db-filter-*) */
+
+.exch-sidebar {
+  width: 320px;
+  min-height: 0;
+  background: var(--color-bg-elevated);
+  border-right: 1px solid var(--color-border-strong);
+  padding: 20px 18px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-accent-hover) 35%, transparent) transparent;
+  scrollbar-gutter: stable;
+}
+.exch-sidebar::-webkit-scrollbar { display: block; width: 8px; }
+.exch-sidebar::-webkit-scrollbar-track { background: transparent; }
+.exch-sidebar::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-accent-hover) 35%, transparent);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.exch-sidebar::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-accent-hover) 55%, transparent);
+  background-clip: padding-box;
+}
+
+.exch-sidebar-close,
+.exch-filters-toggle {
+  display: none;
+  position: absolute;
+  top: 12px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-1);
+  background: none;
+  border: none;
+  color: var(--color-text-faint);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.exch-sidebar-close { right: 12px; }
+.exch-filters-toggle { left: 12px; }
+.exch-sidebar-close svg,
+.exch-filters-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.exch-sidebar-close:hover,
+.exch-sidebar-close:focus-visible,
+.exch-filters-toggle:hover,
+.exch-filters-toggle:focus-visible {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+.exch-sidebar-close:focus-visible,
+.exch-filters-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .exch-sidebar-close,
+  .exch-filters-toggle {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.exch-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.exch-search-input-icon {
+  position: absolute;
+  left: 11px;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text-faint) 32%, transparent);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.exch-search-input {
+  width: 100%;
+  background: color-mix(in srgb, var(--color-bg) 50%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 50%, transparent);
+  color: var(--color-text);
+  padding: 10px 12px 10px 34px;
+  border-radius: var(--radius-1);
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
+}
+.exch-search-input::placeholder {
+  color: color-mix(in srgb, var(--color-text-faint) 32%, transparent);
+}
+.exch-search-input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--color-accent-hover) 36%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 75%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-hover) 8%, transparent);
+}
+
+.exch-filter-section {
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-1) 0;
+}
+.exch-filter-section:first-of-type {
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-2);
+}
+.exch-filter-section:last-of-type { border-bottom: none; }
+
+.exch-filter-header {
+  width: calc(100% + 36px);
+  margin-inline: -18px;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-1);
+  color: var(--color-text-muted);
+  padding-inline: 18px;
+  font-size: var(--fs-200);
+  font-weight: var(--fw-medium);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-wide);
+  transition: color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+}
+.exch-filter-icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--color-text-faint);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.exch-filter-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.exch-filter-header:hover .exch-filter-icon { color: var(--color-accent-hover); }
+.exch-filter-section.is-active .exch-filter-header { color: var(--color-text); }
+.exch-filter-section.is-active .exch-filter-icon { color: var(--color-accent-hover); }
+.exch-filter-section.is-active .exch-filter-header > span:nth-child(2)::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-accent-hover);
+  vertical-align: middle;
+}
+.exch-filter-header:hover { color: var(--color-text); background: var(--color-surface-hover); }
+.exch-filter-header:focus-visible {
+  outline: none;
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+.exch-filter-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--color-text-faint);
+  transition: transform var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+.exch-filter-arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.exch-filter-header:hover .exch-filter-arrow { color: var(--color-accent-hover); }
+.exch-filter-header[aria-expanded="false"] .exch-filter-arrow { transform: rotate(-90deg); }
+.exch-filter-header[aria-expanded="true"] .exch-filter-arrow { transform: rotate(0deg); }
+
+.exch-filter-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 320ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms ease, visibility 0s linear 320ms;
+}
+.exch-filter-content.show {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 320ms cubic-bezier(0.4, 0, 0.2, 1), opacity 260ms ease 60ms, visibility 0s linear 0s;
+}
+.exch-filter-content-inner {
+  box-sizing: border-box;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 0;
+  transition: padding-top 320ms cubic-bezier(0.4, 0, 0.2, 1), overflow 0s linear 0s;
+}
+.exch-filter-content.show .exch-filter-content-inner {
+  padding-top: 14px;
+  overflow: visible;
+  transition: padding-top 320ms cubic-bezier(0.4, 0, 0.2, 1), overflow 0s linear 320ms;
+}
+
+.exch-input,
+.exch-select {
+  width: 100%;
+  background: color-mix(in srgb, var(--color-surface-alt) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 50%, transparent);
+  color: var(--color-text);
+  padding: 10px 12px;
+  border-radius: var(--radius-1);
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.exch-input::placeholder { color: color-mix(in srgb, var(--color-text-faint) 35%, transparent); }
+.exch-select { cursor: pointer; }
+.exch-input:focus,
+.exch-select:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--color-accent-hover) 48%, transparent);
+  background: color-mix(in srgb, var(--color-surface-alt) 80%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent-hover) 10%, transparent);
+}
+
+.exch-field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--color-text-muted) 60%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.exch-field-label:not(:first-child) { margin-top: 12px; }
+
+.exch-wear-buttons {
+  display: flex;
+  gap: 8px;
+}
+.exch-wear-btn {
+  flex: 1;
+  min-height: 44px;
+  background: color-mix(in srgb, var(--color-surface-alt) 50%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 50%, transparent);
+  color: var(--color-text-muted);
+  padding: 10px 8px;
+  border-radius: var(--radius-1);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  text-transform: uppercase;
+  box-sizing: border-box;
+}
+.exch-wear-btn:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 36%, transparent);
+  color: var(--color-text);
+  background: rgba(45, 105, 255, 0.08);
+}
+.exch-wear-btn:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent-hover) 25%, transparent);
+}
+.exch-wear-btn.active {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+/* Draggable dual-handle float range slider - the gradient track is the
+   same --float-gradient (0=green..1=red) the tile/modal float bars already
+   use, so a picked position on this slider reads the same way a landed
+   item's own float marker does. Wired up in js/exchange.js's
+   initFloatSlider(); the plain number inputs right below stay in sync both
+   ways (typing a precise value still works, dragging is just faster). */
+.exch-float-slider {
+  position: relative;
+  height: 26px;
+  margin-top: 12px;
+  touch-action: none;
+}
+.exch-float-slider-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--float-gradient);
+  transform: translateY(-50%);
+}
+.exch-float-slider-handle {
+  position: absolute;
+  top: 2px;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: none;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 11px solid #fff;
+  background: transparent;
+  cursor: ew-resize;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+  transition: filter 150ms ease;
+}
+.exch-float-slider-handle:hover,
+.exch-float-slider-handle:focus-visible,
+.exch-float-slider-handle.is-dragging {
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7)) brightness(1.1);
+}
+.exch-float-slider-handle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.exch-float-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--color-text-muted) 65%, transparent);
+}
+
+.exch-slider-values {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  gap: 10px;
+}
+.exch-slider-input {
+  background: color-mix(in srgb, var(--color-bg) 50%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 50%, transparent);
+  color: var(--color-text);
+  padding: 9px 10px;
+  border-radius: var(--radius-1);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  flex: 1;
+  width: 0;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.exch-slider-input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--color-accent-hover) 60%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-hover) 15%, transparent);
+}
+
+.exch-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 180ms ease;
+  padding: 8px 0;
+  font-weight: 500;
+}
+.exch-checkbox-label:hover { color: var(--color-text); }
+.exch-checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--color-accent);
+  flex-shrink: 0;
+}
+.exch-checkbox-label input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Quality (StatTrak/Souvenir/Normal) lays its three checkboxes out in a
+   row, each colored to match the condition it represents - same treatment
+   as the Skins Database's "Special" filter (css/csdb.css's identical
+   [data-filter="special"] rules), so the two pages' equivalent filters
+   read as the same control. */
+.exch-filter-section[data-filter="quality"] .exch-filter-content-inner {
+  flex-direction: row !important;
+  gap: 20px;
+}
+.exch-filter-section[data-filter="quality"] .exch-checkbox-label {
+  flex: 1;
+  justify-content: center;
+}
+.exch-filter-section[data-filter="quality"] .exch-checkbox-label:nth-child(1) {
+  color: var(--color-stattrak);
+}
+.exch-filter-section[data-filter="quality"] .exch-checkbox-label:nth-child(1) input[type="checkbox"] {
+  accent-color: var(--color-stattrak);
+}
+.exch-filter-section[data-filter="quality"] .exch-checkbox-label:nth-child(2) {
+  color: var(--color-warning);
+}
+.exch-filter-section[data-filter="quality"] .exch-checkbox-label:nth-child(2) input[type="checkbox"] {
+  accent-color: var(--color-warning);
+}
+.exch-filter-section[data-filter="quality"] .exch-checkbox-label:nth-child(3) {
+  color: var(--color-text);
+}
+
+.exch-reset-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+  padding: 11px 14px;
+  border-radius: var(--radius-1);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-100);
+  cursor: pointer;
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-wide);
+  margin-top: var(--space-3);
+  transition: border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+  text-transform: uppercase;
+}
+.exch-reset-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.exch-reset-btn:hover { border-color: var(--color-accent); color: var(--color-text); }
+.exch-reset-btn:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-muted);
+}
+
+/* -- Main area / toolbar --------------------------------------------- */
+
+.exch-main {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-elevated);
+  overflow-y: auto;
+  position: relative;
+}
+
+.exch-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 20px 0;
+}
+.exch-sort-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.exch-sort-label .exch-select {
+  width: auto;
+  min-width: 150px;
+}
+/* The sort <select> is replaced at runtime by a styled .cs-select
+   (CSUtil.enhanceSelect, see css/components.css) - unlike the sidebar
+   filters, this one sits inline in the toolbar and shouldn't stretch. */
+.exch-sort-label .cs-select {
+  width: auto;
+  min-width: 170px;
+}
+
+/* -- Item grid / cards (modeled on css/inventory.css's .inventory-tile) - */
+
+.exch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  /* align-content: start (not the grid default of stretch) - without it, a
+     single short row of tiles (e.g. 4 results) stretches to fill the whole
+     flex:1 height below the toolbar, and every tile in that row stretches
+     to match, leaving each card with a huge blank gap under its float bar.
+     Rows should only ever be as tall as their own tiles need. */
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-4) 20px;
+  flex: 1;
+}
+/* No results: an empty .exch-grid (no tiles inserted) would otherwise
+   still claim the whole flex:1 space above as a blank box, leaving
+   .empty-state sitting in its own small natural-height box below that -
+   near the bottom of a tall viewport rather than centered in it. Dropping
+   it from layout and letting .empty-state itself take (and center within)
+   that flex:1 space fixes that. */
+.exch-grid:empty {
+  display: none;
+}
+.exch-main .empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.exch-tile-skeleton {
+  aspect-ratio: 0.78;
+  border-radius: var(--radius-1);
+}
+
+.exch-tile {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  transition: background-color 150ms ease, border-color 150ms ease;
+  animation: exch-tile-in var(--duration-slow) var(--ease-decelerate) var(--tile-delay, 0ms) both;
+  content-visibility: auto;
+  contain-intrinsic-size: 170px 210px;
+}
+@keyframes exch-tile-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.exch-tile:hover,
+.exch-tile:focus-visible {
+  background: var(--color-surface-hover);
+  border-color: color-mix(in srgb, var(--tile-rarity, var(--color-accent)) 40%, var(--color-border));
+  outline: none;
+}
+
+.exch-tile-image {
+  position: relative;
+  aspect-ratio: 1.15;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--tile-rarity, var(--color-accent)) 14%, transparent), transparent 70%),
+    var(--color-bg-elevated);
+  padding: var(--space-2);
+}
+.exch-tile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.exch-tile-image svg {
+  width: 34%;
+  height: 34%;
+  fill: none;
+  stroke: #e4ecfa;
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+/* Applied stickers, overlaid on the item image's own bottom edge (like
+   CS's own inventory) rather than a separate row on the card - a gun with
+   no stickers pays nothing for this. */
+.exch-tile-stickers {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+}
+.exch-tile-sticker {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-1);
+  background: rgba(4, 9, 18, 0.75);
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 60%, transparent);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+.exch-tile-sticker img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.exch-tile-sticker svg {
+  width: 60%;
+  height: 60%;
+  fill: none;
+  stroke: #e4ecfa;
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.8;
+}
+
+.exch-tile-divider {
+  height: 3px;
+  background: var(--tile-rarity, var(--color-accent));
+  flex-shrink: 0;
+}
+
+/* No fixed height: a case/sticker tile with no float row is simply
+   shorter than a weapon skin's - nothing here reserves space for a field
+   that isn't rendered (js/exchange.js only ever builds the .exch-tile-float
+   node when the item actually has a float value). */
+.exch-tile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+.exch-tile-weapon {
+  font-size: var(--fs-100);
+  color: var(--color-text-faint);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* StatTrak/Souvenir read inline in front of the weapon name now (like real
+   CS:GO's own "StatTrak™ AK-47 | Redline") instead of as a floating tag
+   over the artwork - text-transform/letter-spacing are reset off the
+   inherited uppercase .exch-tile-weapon styling so "StatTrak™"/"Souvenir"
+   keep their real casing rather than reading as "STATTRAK™". */
+.exch-tile-quality-tag {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: var(--fw-bold);
+}
+.exch-tile-quality-tag--stattrak { color: var(--color-stattrak); }
+.exch-tile-quality-tag--souvenir { color: var(--color-warning); }
+.exch-tile-name {
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-200);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* "N copies" line - sits where the per-instance float bar used to (the
+   grid is one tile per unique item now; per-copy float/wear detail lives
+   in the modal's Owners panel). */
+.exch-tile-copies {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-border);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-faint);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  white-space: nowrap;
+}
+
+/* Results bar + pagination live in components.css (.cs-resultsbar / .cs-pager),
+   shared with the Skins Database. */
+
+/* -- Item detail modal --------------------------------------------------
+   Shares .modal-backdrop/.modal-panel chrome (components.css) with every
+   other modal on the site (Skins Database, Inventory, ...) - only the
+   content inside is Exchange-specific. */
+
+.exch-modal-panel {
+  position: relative;
+  overflow: hidden;
+  width: min(480px, 100%);
+}
+.exch-modal-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--rarity-color, var(--color-accent));
+}
+.exch-modal-body {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+.exch-modal-image {
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--rarity-color, var(--color-accent)) 16%, transparent), transparent 70%),
+    var(--color-bg-elevated);
+  border-radius: var(--radius-1);
+  padding: var(--space-2);
+}
+.exch-modal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.exch-modal-image svg {
+  width: 40%;
+  height: 40%;
+  fill: none;
+  stroke: #e4ecfa;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+.exch-modal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.exch-modal-meta {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-text-faint);
+}
+.exch-modal-rarity-chip {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 7px;
+  flex-shrink: 0;
+}
+.exch-modal-badge-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+}
+.exch-modal-title {
+  margin: 4px 0 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+  font-family: var(--font-display);
+}
+.exch-modal-title-sep {
+  color: color-mix(in srgb, var(--color-text-faint) 35%, transparent);
+  font-weight: 400;
+  margin: 0 2px;
+}
+.exch-modal-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 16px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--color-border-strong) 44%, transparent);
+}
+.exch-modal-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+/* Collection/Tournament names run long often enough that truncating them
+   mid-word in a narrow 2-up cell looked broken - these two span the full
+   row instead and wrap on a word boundary rather than ellipsis. */
+.exch-modal-stat--wide {
+  grid-column: 1 / -1;
+}
+.exch-modal-stat--wide .exch-modal-stat-value {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+.exch-modal-stat-label {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.exch-modal-stat-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.exch-modal-stat-value--mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.exch-modal-float-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.exch-modal-float-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent-hover);
+}
+.exch-modal-float-bar {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  border-radius: var(--radius-full);
+  margin-top: 7px;
+  background: var(--float-gradient);
+}
+.exch-modal-float-marker {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 14px;
+  background: #fff;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+.exch-stattrak-badge,
+.exch-souvenir-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.exch-stattrak-badge { color: var(--color-stattrak); background: var(--color-stattrak-muted); }
+.exch-souvenir-badge { color: var(--color-warning); background: var(--color-warning-muted); }
+
+/* -- Sticker filter rows (ported from csdb.css's .db-sticker-row) ------ */
+
+.exch-sticker-row {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+.exch-sticker-row:last-child { margin-bottom: 0; }
+.exch-sticker-row-label {
+  flex: 0 0 56px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* -- Modal: "N Copies" bubble + current-owners panel ---------------------
+   Replaces this page's old single-Owner-line + Ownership-History design -
+   see js/exchange.js's header. Sits inline in .exch-modal-badge-row
+   alongside StatTrak/Souvenir - same pill family, accent-colored (rather
+   than neutral like those two). Purely informational now: the Owners panel
+   below it loads as soon as the modal opens (with exterior tabs as the
+   wear selector when float applies), so the badge is no longer a toggle. */
+.exch-modal-copies-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-accent-hover);
+  background: var(--color-accent-muted);
+  border: none;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+.exch-modal-owners {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--color-border-strong) 44%, transparent);
+}
+.exch-modal-owners[hidden] { display: none; }
+.exch-modal-owners-title {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+}
+.exch-owners-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.exch-owners-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: color-mix(in srgb, var(--color-surface-alt) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 50%, transparent);
+  color: var(--color-text-muted);
+  padding: 6px 8px 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+.exch-owners-tab:hover {
+  color: var(--color-text);
+  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+.exch-owners-tab.active {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  border-color: var(--color-accent);
+}
+.exch-owners-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-bg) 55%, transparent);
+  color: inherit;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.exch-owners-tab.active .exch-owners-tab-count {
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+.exch-owners-loading,
+.exch-owners-empty,
+.exch-owners-truncated {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-faint);
+}
+.exch-owners-truncated {
+  margin-top: 8px;
+  font-size: 11px;
+}
+.exch-owners-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.exch-owner-entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: var(--radius-1);
+  background: color-mix(in srgb, var(--color-surface-alt) 40%, transparent);
+}
+.exch-owner-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+  background: var(--color-surface-alt);
+}
+.exch-owner-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.exch-owner-link {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.exch-owner-link:hover,
+.exch-owner-link:focus-visible {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+.exch-owner-meta {
+  font-size: 11px;
+  color: var(--color-text-faint);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+/* "Pick an exterior..." line under the Owners heading - only rendered for
+   items that actually carry a float (js/exchange.js's openModal). */
+.exch-owners-hint {
+  margin: -4px 0 10px;
+  font-size: 12px;
+  color: var(--color-text-faint);
+}
+/* Applied stickers on a single copy, right-aligned on its owner row. */
+.exch-owner-stickers {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.exch-owner-sticker {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+}
+.exch-owner-sticker img,
+.exch-owner-sticker svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.exch-owner-sticker svg {
+  fill: none;
+  stroke: var(--color-text-faint);
+  stroke-width: 1.5;
+}
+
+.exch-modal-stickers-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.exch-modal-stickers-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.exch-modal-sticker {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-1);
+  background: color-mix(in srgb, var(--color-accent-hover) 10%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--color-accent-hover) 22%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 200ms ease;
+}
+.exch-modal-sticker:hover,
+.exch-modal-sticker:focus-visible {
+  transform: scale(1.08);
+  border-color: var(--color-accent);
+}
+.exch-modal-sticker img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.exch-modal-sticker svg {
+  width: 55%;
+  height: 55%;
+  fill: none;
+  stroke: var(--color-accent-hover);
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+.exch-modal-nametag-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: 10px;
+}
+.exch-modal-nametag-value {
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 65%;
+}
+
+
+/* -- Responsive ---------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .exch-filters-toggle { display: flex; }
+  .exch-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(320px, 85vw);
+    z-index: var(--z-modal);
+    transform: translateX(-100%);
+    transition: transform var(--duration-base) var(--ease-standard);
+    box-shadow: var(--shadow-3);
+    padding-top: 64px;
+  }
+  .exch-sidebar.is-open { transform: translateX(0); }
+  .exch-sidebar-close { display: flex; }
+  .exch-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: color-mix(in srgb, var(--color-bg) 60%, transparent);
+    z-index: calc(var(--z-modal) - 1);
+  }
+  .exch-sidebar-backdrop[hidden] { display: none; }
+  /* Clears the absolutely-positioned .exch-filters-toggle (top:12px, up to
+     44x44 on coarse pointers) that otherwise overlaps the first row of the
+     grid on mobile - was on the removed .exch-toolbar (now moved into the
+     sidebar as a Sort By section). */
+  .exch-grid { padding-top: 60px; }
+}
+
+@media (max-width: 640px) {
+  /* iOS Safari zooms the viewport on focus when the text input under focus
+     has font-size < 16px. All the Exchange text inputs (.exch-search-input,
+     .exch-input, .exch-slider-input) sit at 13px for the desktop density -
+     preserve that at wider widths, but bump to 16px on phones so tapping a
+     filter or opening the drawer doesn't trigger the zoom, which then
+     leaves the drawer's contents overflowing off-screen. Also applied to
+     the styled cs-select trigger for parity, since it replaces the native
+     select on phones too. */
+  .exch-search-input,
+  .exch-input,
+  .exch-select,
+  .exch-slider-input,
+  .exch-page .cs-select-trigger {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* The desktop pattern is html/body locked to 100vh + .exch-container at
+     calc(100vh - 20px), giving two independently-scrolling columns. On a
+     phone that math ignores both the .mobile-topbar above .dashboard-main
+     AND the fixed .bottom-nav below it (see css/app.css), so the last row
+     of .exch-grid and the .cs-resultsbar at the bottom of .exch-main sit
+     permanently hidden behind the bottom-nav. Recompute against the
+     dynamic viewport (100dvh so browser-chrome collapse works too) with
+     both bars subtracted. Values match .mobile-topbar's rendered height
+     (~var(--space-4) top + logo 22px + var(--space-2) bottom ~= 60px) and
+     .dashboard-main's own 64px + safe-area bottom-nav reservation. */
+  .exch-container {
+    height: calc(100dvh - 61px - 64px - env(safe-area-inset-bottom, 0px));
+  }
+  .exch-page {
+    padding-bottom: 0;
+  }
+  /* Left-aligned, or a long name is cut off on both sides. */
+  .exch-owners-list {
+    text-align: left;
+  }
+  .exch-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .exch-modal-body { flex-direction: column; align-items: center; text-align: center; }
+  .exch-modal-badge-row { justify-content: center; }
+  .exch-modal-stat-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exch-tile { animation: none; }
+}
+
+/* The button that opens the filters says so, with the menu hidden. */
+.exch-filters-toggle {
+  gap: var(--space-2);
+  width: auto;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+  font-weight: var(--fw-medium);
+}
+@media (pointer: coarse) {
+  .exch-filters-toggle {
+    top: 6px;
+    width: auto;
+  }
+}
+
+/* 23 Dec 2026: item names stay in English, so in Arabic they read left to right
+   while still sitting on the right of the tile. */
+[dir="rtl"] .exch-tile-weapon,
+[dir="rtl"] .exch-tile-name,
+[dir="rtl"] .exch-modal-title {
+  unicode-bidi: plaintext;
+  text-align: right;
+}

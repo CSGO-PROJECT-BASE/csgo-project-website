@@ -1,0 +1,23 @@
+{
+  "matches.title": "المباريات | CS:GO Project",
+  "matches.description": "سجل مباريات CS:GO Project.",
+  "matches.p1": "تنافس",
+  "matches.h11": "سجل المباريات",
+  "matches.arialabel1": "أقسام المباريات",
+  "matches.button1": "سجل المباريات",
+  "matches.button2": "مكتبة التسجيلات",
+  "matches.a1": "&larr; العودة إلى الملف الشخصي",
+  "matches.arialabel2": "تصفية حسب النتيجة",
+  "matches.button3": "الكل",
+  "matches.button4": "الانتصارات",
+  "matches.button5": "الخسارات",
+  "matches.mapFilter": "تصفية حسب الخريطة",
+  "matches.span1": "لا توجد تسجيلات بعد",
+  "matches.span2": "ستظهر هنا تسجيلات مبارياتك عند توفرها.",
+  "matches.js.noneTitle": "لا توجد مباريات تطابق هذه الفلاتر",
+  "matches.js.noneBody": "جرّب نتيجة أو خريطة مختلفة.",
+  "matches.js.clearFilters": "مسح الفلاتر",
+  "matches.js.showing": "عرض {from}–{to} من {total} مباراة",
+  "matches.js.anyMap": "أي خريطة",
+  "matches.js.loadFailed": "تعذّر تحميل مبارياتك - حاول مرة أخرى."
+}

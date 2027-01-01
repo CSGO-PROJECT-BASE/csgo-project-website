@@ -1,0 +1,152 @@
+<%# Your home after sign in. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('../partials/head', { title: t('app.title'), description: t('app.description'), pageStylesheets: ['app.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+  <div class="app-shell">
+<%- include('../partials/app-sidebar', { active: active }) %>
+
+    <main id="main" class="dashboard-main">
+      <section class="topline reveal">
+        <div>
+          <p class="label"><%- th('app.p1') %></p>
+          <h1><%- th('app.h11') %></h1>
+        </div>
+        <div class="topline-actions">
+          <a class="btn btn--ghost" href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" /></svg>
+            Discord
+          </a>
+          <a class="btn btn--primary" href="https://discord.com/channels/YOUR_SERVER_ID/YOUR_CHANNEL_ID" target="_blank" rel="noopener noreferrer">
+            <%- th('app.text2') %>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 3v18l15-9L5 3Z" /></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="hero id-hero reveal" aria-label="<%= t('app.arialabel1') %>">
+        <div class="hero-wedge" aria-hidden="true"></div>
+        <div class="hero-lines" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-content id-hero-content">
+          <span class="avatar id-avatar"><img data-current-user="avatar" alt="" hidden></span>
+          <div class="id-info">
+            <div class="id-name-row">
+              <h2 class="id-name" data-current-user="name"><%- th('app.h21') %></h2>
+              <span class="badge badge--success verified">
+                <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7" /></svg>
+                <%- th('app.text3') %>
+              </span>
+            </div>
+            <p class="id-sub" data-current-user="steamid-masked"></p>
+            <div class="id-tags">
+              <span class="id-tag skeleton" id="homeMatchesTag">–</span>
+              <span class="id-tag-sep" id="homeTagsSep" aria-hidden="true" hidden>&middot;</span>
+              <span class="id-tag skeleton" id="homeJoinedTag" hidden>–</span>
+            </div>
+          </div>
+          <div class="id-rank-block">
+            <div class="id-rank-chip bevel skeleton" id="homeRankChip">
+              <span class="id-rank-icon" id="homeRankIcon"></span>
+              <div class="id-rank-text">
+                <p class="id-rank-tier" id="homeRankTier">–</p>
+                <p class="id-rank-elo num" id="homeRankElo"></p>
+              </div>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="<%= localHref('/pages/profile.html') %>"><%- th('app.a1') %></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="stat-strip" aria-label="<%= t('app.arialabel2') %>">
+        <div class="stat-tile reveal">
+          <div class="stat-tile-top">
+            <span class="stat-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.25 3.5 9.86 8 11 4.5-1.14 8-5.75 8-11V5l-8-3Z" /></svg></span>
+            <span class="stat-tile-delta num" id="homeEloDelta" hidden></span>
+          </div>
+          <span class="stat-tile-value num skeleton" id="homeEloValue">–</span>
+          <span class="stat-tile-label" id="homeEloLabel"><%- th('app.span2') %></span>
+        </div>
+        <div class="stat-tile reveal">
+          <div class="stat-tile-top">
+            <span class="stat-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4" /><circle cx="12" cy="12" r="0.5" /></svg></span>
+          </div>
+          <span class="stat-tile-value num skeleton" id="homeWinRateValue">–</span>
+          <span class="stat-tile-label"><%- th('app.span3') %></span>
+        </div>
+        <div class="stat-tile reveal">
+          <div class="stat-tile-top">
+            <span class="stat-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" /></svg></span>
+          </div>
+          <span class="stat-tile-value num skeleton" id="homeKdValue">–</span>
+          <span class="stat-tile-label"><%- th('app.span4') %></span>
+        </div>
+        <div class="stat-tile reveal">
+          <div class="stat-tile-top">
+            <span class="stat-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V10M12 21V4M19 21v-7" /></svg></span>
+          </div>
+          <span class="stat-tile-value num skeleton" id="homeRankValue">–</span>
+          <span class="stat-tile-label"><%- th('app.span5') %></span>
+        </div>
+      </section>
+
+      <section class="dashboard-grid" aria-label="<%= t('app.arialabel3') %>">
+        <h2 class="sr-only"><%- th('app.h22') %></h2>
+
+        <article class="card dashboard-panel dashboard-panel--matches reveal" aria-label="<%= t('app.arialabel4') %>">
+          <div class="dashboard-panel-head">
+            <h3><%- th('app.h31') %></h3>
+            <a class="dashboard-panel-link" href="<%= localHref('/pages/matches.html') %>"><%- th('app.a2') %></a>
+          </div>
+          <div id="dashboardMatches" class="dashboard-matches dashboard-panel-body"></div>
+        </article>
+
+        <article class="card dashboard-panel dashboard-panel--leaderboard reveal" aria-label="<%= t('app.arialabel5') %>">
+          <div class="dashboard-panel-head">
+            <h3><%- th('app.h32') %></h3>
+            <a class="dashboard-panel-link" href="<%= localHref('/pages/leaderboard.html') %>"><%- th('app.a3') %></a>
+          </div>
+          <div id="dashboardRank" class="dashboard-rank dashboard-panel-body"></div>
+        </article>
+
+        <article class="card dashboard-panel dashboard-panel--news reveal" aria-label="<%= t('app.arialabel6') %>">
+          <div class="dashboard-panel-head">
+            <h3><%- th('app.h33') %></h3>
+            <a class="dashboard-panel-link" href="<%= localHref('/news.html') %>"><%- th('app.a4') %></a>
+          </div>
+          <div class="dashboard-news-grid dashboard-panel-body">
+<% const homeNews = typeof news !== 'undefined' && news ? news : []; %>
+<% homeNews.forEach(function (post) { %>
+            <a class="dashboard-news-card" href="<%= post.link %>">
+              <h4><%= post.title %></h4>
+              <p><%= post.summary %></p>
+<% if (post.title.indexOf(post.date) === -1) { %>
+              <span class="dashboard-news-date"><%= post.date %></span>
+<% } %>
+            </a>
+<% }); %>
+<% if (!homeNews.length) { %>
+            <p class="empty-state"><%- th('app.p2') %></p>
+<% } %>
+          </div>
+        </article>
+
+        <article class="card dashboard-panel dashboard-panel--friends reveal" aria-label="<%= t('app.arialabel7') %>">
+          <div class="dashboard-panel-head">
+            <h3><%- th('app.h34') %></h3>
+            <a class="dashboard-panel-link" href="<%= localHref('/pages/chat.html') %>"><%- th('app.a5') %></a>
+          </div>
+          <div id="dashboardFriends" class="dashboard-friends dashboard-panel-body"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+<script type="application/json" id="pageWords"><%- scriptWords('app') %></script>
+<%- include('../partials/scripts', { scripts: ['words.js', 'auth.js', 'user.js', 'util.js', 'reveal.js', 'tabs.js', 'app.js', 'sidebar.js', 'matchHistory.js', 'home.js'] }) %>
+</body>
+</html>

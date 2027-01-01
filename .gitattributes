@@ -1,0 +1,11 @@
+# Text gets normal line ends, except the files Windows needs with its own.
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.png binary
+*.ico binary
+*.gz binary
+*.ttf binary
+*.otf binary
+*.vtf binary

@@ -1,0 +1,10 @@
+/* Icon now reuses .login-icon (login.css) instead of its own near-identical
+   copy - see the same consolidation on access-denied.css. */
+
+.auth-panel a.btn {
+  width: 100%;
+}
+
+.auth-panel a.btn + a.btn {
+  margin-top: var(--space-3);
+}

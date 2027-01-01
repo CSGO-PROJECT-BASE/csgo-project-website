@@ -1,0 +1,413 @@
+/* The leaderboard: one compact list for every mode, the same look as the
+   launcher's Rankings page (23 Dec 2026, it used to have a podium). */
+
+.leaderboard-page {
+  gap: var(--space-4);
+}
+
+.leaderboard-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.leaderboard-subtitle {
+  margin-top: var(--space-1);
+  max-width: 62ch;
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+}
+
+.leaderboard-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.leaderboard-modes .segmented-btn {
+  min-height: 36px;
+  white-space: nowrap;
+}
+
+.leaderboard-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 240px;
+  max-width: 100%;
+}
+.leaderboard-search-wrap svg {
+  position: absolute;
+  left: var(--space-3);
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--color-text-faint);
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+.leaderboard-search-wrap .field-input {
+  width: 100%;
+  padding-left: calc(var(--space-3) * 2 + 16px);
+}
+/* The browser's own clear button is black on dark without this. */
+.leaderboard-search-wrap .field-input::-webkit-search-cancel-button {
+  filter: invert(0.6);
+}
+
+/* ---------- Your own place ---------- */
+.lb-own {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-control);
+  background: var(--color-accent-muted);
+}
+.lb-own[hidden] {
+  display: none;
+}
+.lb-own .btn {
+  flex-shrink: 0;
+}
+.lb-own-text {
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+  line-height: 1.4;
+}
+.lb-own-rank {
+  margin: 0 var(--space-2);
+  color: var(--color-text);
+  font-size: var(--fs-400);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+.lb-own-more {
+  white-space: nowrap;
+}
+
+/* ---------- The list ---------- */
+.lb-board {
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+.lb-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.lb-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 38px;
+  padding: 0 var(--space-3);
+  background: var(--color-bg-elevated);
+  border-bottom: 1px solid var(--color-border-strong);
+  color: var(--color-text-faint);
+  font-size: var(--fs-100);
+  font-weight: var(--fw-bold);
+  text-align: right;
+  white-space: nowrap;
+}
+.lb-table th:first-child {
+  border-top-left-radius: var(--radius-panel);
+}
+.lb-table th:last-child {
+  border-top-right-radius: var(--radius-panel);
+}
+.lb-table td {
+  height: 52px;
+  padding: 0 var(--space-3);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.lb-table tbody tr:first-child td {
+  border-top: none;
+}
+.lb-table tbody tr:hover td {
+  background: var(--color-surface-alt);
+}
+
+.lb-table .lb-c-rank {
+  width: 68px;
+  text-align: center;
+}
+.lb-table .lb-c-name {
+  text-align: left;
+}
+.lb-table .lb-c-tier {
+  width: 80px;
+  text-align: center;
+}
+.lb-table .lb-c-main {
+  width: 110px;
+}
+.lb-table td.lb-c-main {
+  color: var(--color-text);
+  font-size: var(--fs-300);
+  font-weight: var(--fw-bold);
+}
+.lb-table .lb-c-extra {
+  width: 130px;
+}
+.lb-table .lb-c-extra:last-child {
+  width: 150px;
+  padding-right: var(--space-5);
+}
+
+/* The launcher's three medal colours, for the number only. */
+.lb-pos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-1);
+  font-weight: var(--fw-bold);
+}
+.lb-pos--gold { background: #33280f; color: #e8b445; }
+.lb-pos--silver { background: #232a33; color: #c2ccda; }
+.lb-pos--bronze { background: #33210f; color: #cd8149; }
+
+.lb-player {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 51px;
+  color: var(--color-text);
+}
+a.lb-player:hover .lb-name,
+a.lb-player:focus-visible .lb-name {
+  color: var(--color-accent-hover);
+}
+a.lb-player:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  border-radius: var(--radius-1);
+}
+.lb-avatar {
+  --avatar-size: 32px;
+  --avatar-radius: 8px;
+}
+.lb-who {
+  flex: 1;
+  min-width: 0;
+}
+.lb-name-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.lb-name {
+  overflow: hidden;
+  font-size: 1.5rem;
+  font-weight: var(--fw-medium);
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lb-more {
+  display: none;
+}
+
+/* Your own row: the launcher outlines it in blue and says "you". */
+.lb-table .is-you td,
+.lb-table .is-you:hover td {
+  background: var(--color-accent-muted);
+}
+.lb-table .is-you td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+.lb-you-tag {
+  flex-shrink: 0;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+  font-size: 1.1rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.7;
+}
+
+.lb-team-tag {
+  flex-shrink: 0;
+  min-width: 56px;
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-1);
+  background: var(--color-accent-muted);
+  color: var(--color-accent-hover);
+  font-size: var(--fs-100);
+  font-weight: var(--fw-bold);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.lb-table .lb-empty td,
+.lb-table .lb-empty:hover td {
+  height: auto;
+  padding: var(--space-6) var(--space-4);
+  background: none;
+  text-align: center;
+}
+
+.lb-skel {
+  display: inline-block;
+  width: 3.6rem;
+  max-width: 100%;
+  height: 1.4rem;
+  vertical-align: middle;
+}
+.lb-skel--name {
+  width: 12rem;
+}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 1024px) {
+  .leaderboard-controls {
+    width: 100%;
+  }
+  .leaderboard-search-wrap {
+    flex: 1;
+  }
+  .lb-table .lb-c-extra {
+    width: 100px;
+  }
+  .lb-table .lb-c-extra:last-child {
+    width: 110px;
+    padding-right: var(--space-4);
+  }
+}
+
+@media (max-width: 768px) {
+  /* The last two or three columns move under the name. */
+  .lb-table .lb-c-extra {
+    display: none;
+  }
+  .lb-more {
+    display: block;
+    overflow: hidden;
+    color: var(--color-text-faint);
+    font-size: var(--fs-100);
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .leaderboard-page {
+    gap: var(--space-3);
+    padding-inline: var(--space-3);
+  }
+  .leaderboard-title .label {
+    display: none;
+  }
+  .leaderboard-title h1 {
+    font-size: 2.4rem;
+  }
+  .leaderboard-subtitle {
+    font-size: 1.3rem;
+    line-height: 1.4;
+  }
+  .leaderboard-controls {
+    gap: var(--space-2);
+  }
+  .leaderboard-modes {
+    display: flex;
+    width: 100%;
+  }
+  .leaderboard-modes .segmented-btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+    padding-inline: var(--space-2);
+  }
+  .leaderboard-search-wrap {
+    flex: 1 1 100%;
+  }
+  .leaderboard-search-wrap .field-input {
+    min-height: 44px;
+    padding-block: var(--space-2);
+  }
+  .lb-own {
+    min-height: 44px;
+    padding-block: 0;
+    padding-right: 0;
+  }
+  .lb-own .btn {
+    border-color: transparent;
+    color: var(--color-accent-hover);
+  }
+  .lb-table td {
+    height: 48px;
+  }
+  .lb-player {
+    height: 47px;
+  }
+  /* Under 16px an iPhone zooms the page in when the box is tapped. */
+  .leaderboard-search-wrap .field-input {
+    font-size: 16px;
+  }
+
+  .lb-table th {
+    height: 32px;
+  }
+  .lb-table th,
+  .lb-table td {
+    padding-inline: var(--space-1);
+  }
+  .lb-table .lb-c-rank {
+    width: 42px;
+  }
+  .lb-table .lb-c-tier {
+    width: 46px;
+  }
+  .lb-table .lb-c-main {
+    width: 68px;
+    padding-right: var(--space-3);
+  }
+  .lb-player {
+    gap: 10px;
+  }
+  .lb-team-tag {
+    min-width: 50px;
+    padding-inline: var(--space-1);
+  }
+}
+
+@media (max-width: 380px) {
+  .lb-own-more {
+    display: none;
+  }
+  .lb-player {
+    gap: var(--space-2);
+  }
+  .lb-avatar {
+    --avatar-size: 30px;
+  }
+  .lb-more {
+    font-size: 1.15rem;
+  }
+}
+
+/* With nobody to list at all (not just no match for a search), column headings over an empty space say nothing. */
+.lb-table:has(.lb-empty:first-child) thead {
+  display: none;
+}
+
+/* On a phone Rating is the last heading showing, so it takes the corner. */
+@media (max-width: 768px) {
+  .lb-table thead .lb-c-main {
+    border-top-right-radius: var(--radius-panel);
+  }
+}

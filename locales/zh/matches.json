@@ -1,0 +1,23 @@
+{
+  "matches.title": "比赛 | CS:GO Project",
+  "matches.description": "CS:GO Project 比赛记录。",
+  "matches.p1": "竞技",
+  "matches.h11": "比赛记录",
+  "matches.arialabel1": "比赛分区",
+  "matches.button1": "比赛记录",
+  "matches.button2": "录像库",
+  "matches.a1": "&larr; 返回个人资料",
+  "matches.arialabel2": "按结果筛选",
+  "matches.button3": "全部",
+  "matches.button4": "胜场",
+  "matches.button5": "负场",
+  "matches.mapFilter": "按地图筛选",
+  "matches.span1": "暂无录像",
+  "matches.span2": "你的比赛录像生成后会显示在这里。",
+  "matches.js.noneTitle": "没有符合筛选条件的比赛",
+  "matches.js.noneBody": "试试其他结果或地图。",
+  "matches.js.clearFilters": "清除筛选",
+  "matches.js.showing": "第 {from}–{to} 场，共 {total} 场比赛",
+  "matches.js.anyMap": "任意地图",
+  "matches.js.loadFailed": "无法加载你的比赛 - 请重试。"
+}

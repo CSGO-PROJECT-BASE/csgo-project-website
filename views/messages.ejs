@@ -1,0 +1,94 @@
+<%# Tickets and staff answers for players without Discord. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('partials/head', { title: 'Messages | CS:GO Project', description: 'Your messages and support tickets with CS:GO Project staff.', pageStylesheets: ['login.css', 'appeal.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<%- include('partials/auth-header') %>
+
+<%
+  const kindWord = { ticket: 'Ticket', notice: 'Message from staff' };
+  const statusWord = { new: 'Sent, waiting for staff', open: 'Open', closed: 'Closed' };
+%>
+
+  <main id="main" class="auth-main">
+    <section class="auth-panel appeal-panel" aria-labelledby="messages-title">
+      <p class="label reveal">Support</p>
+      <h1 id="messages-title" class="reveal">Messages</h1>
+
+<% if (mode === 'signin') { %>
+      <p class="subtext reveal">Your support tickets and messages from staff, for players who don't use Discord. Sign in with the Steam account you play on.</p>
+      <a class="btn btn--primary steam-login reveal" href="<%= signInUrl %>" role="button">Sign In With Steam</a>
+
+<% } else if (mode === 'error') { %>
+      <p class="subtext reveal">We couldn't load your messages right now. Please try again in a few minutes.</p>
+      <a class="btn btn--secondary reveal" href="/messages.html">Try again</a>
+
+<% } else if (mode === 'closed') { %>
+      <p class="subtext reveal">Messages aren't open yet. Please try again later.</p>
+
+<% } else { %>
+<% if (error) { %>
+      <p class="appeal-banner appeal-banner--bad reveal" role="alert"><%= error %></p>
+<% } %>
+
+<% if (!state.threads.length) { %>
+      <p class="subtext reveal">Nothing here yet. If you need help, open a ticket below and staff will answer here.</p>
+<% } %>
+
+<% state.threads.forEach(function (t) { %>
+      <article class="appeal-status reveal" id="thread-<%= t.id %>">
+        <p class="appeal-status__line"><strong><%= kindWord[t.kind] || 'Ticket' %><% if (t.topic) { %>: <%= t.topic %><% } %></strong><% if (t.kind === 'ticket') { %> (<%= statusWord[t.status] || 'Open' %>)<% } %><% if (t.unread) { %> <span class="messages-new"><%= t.unread %> new</span><% } %></p>
+<% t.posts.forEach(function (p) { %>
+        <div class="appeal-reply<%= p.fromStaff ? '' : ' messages-mine' %>">
+          <p class="appeal-reply__label"><%= p.fromStaff ? 'Staff' : 'You' %>, <%= when(p.at) %></p>
+          <p class="appeal-reply__text"><%= p.text %></p>
+        </div>
+<% }) %>
+<% if (t.kind === 'ticket' && t.status !== 'closed') { %>
+        <form class="appeal-form" method="post" action="/messages/reply" novalidate>
+          <input type="hidden" name="token" value="<%= token %>" />
+          <input type="hidden" name="threadId" value="<%= t.id %>" />
+          <div class="field">
+            <label class="field-label" for="reply-<%= t.id %>">Write a reply</label>
+            <textarea id="reply-<%= t.id %>" name="reply" rows="3" maxlength="<%= maxBody %>" required><%= String(values.threadId) === String(t.id) ? values.reply : '' %></textarea>
+          </div>
+          <button type="submit" class="btn btn--secondary">Send reply</button>
+        </form>
+<% } %>
+      </article>
+<% }) %>
+
+<% if (state.canOpen && busyNow && !values.text) { %>
+      <h2 class="appeal-heading reveal">Open a ticket</h2>
+      <p class="note reveal">Staff have a lot of tickets open right now, so new ones can't be opened. Please come back in an hour.</p>
+<% } else if (state.canOpen) { %>
+      <h2 class="appeal-heading reveal">Open a ticket</h2>
+      <form class="appeal-form reveal" method="post" action="/messages/ticket" novalidate>
+        <input type="hidden" name="token" value="<%= token %>" />
+        <div class="field">
+          <label class="field-label" for="ticket-topic">What is it about?</label>
+          <select class="field-input" id="ticket-topic" name="topic">
+<% topics.forEach(function (topic) { %>
+            <option value="<%= topic %>"<%= values.topic === topic ? ' selected' : '' %>><%= topic %></option>
+<% }) %>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="ticket-text">Tell us what happened</label>
+          <textarea id="ticket-text" name="text" rows="5" maxlength="<%= maxBody %>" required><%= values.text %></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary appeal-send">Send to staff</button>
+        <p class="note">Staff answer here. Come back to this page, or look for the count on the Messages button in the launcher.</p>
+      </form>
+<% } %>
+<% } %>
+    </section>
+  </main>
+
+<%- include('partials/scripts', { scripts: ['reveal.js', 'script.js'] }) %>
+</body>
+</html>

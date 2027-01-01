@@ -1,0 +1,19 @@
+{
+  "reviews.title": "评价 | CS:GO Project",
+  "reviews.description": "玩家对 CS:GO Project 的评价：来自我们 Discord 和 Trustpilot 的评价，满分 5 星。",
+  "reviews.p1": "评价",
+  "reviews.h11": "玩家怎么说",
+  "reviews.p2": "每条评价都是满分 5 星。总分统计玩家在我们 Discord 里留下的评价和 Trustpilot 上的评价，每条只算一次。",
+  "reviews.p3": "正在加载评分...",
+  "reviews.h21": "在 Discord 留下评价",
+  "reviews.p4": "去我们 Discord 的 leave-feedback 频道，点击 Leave a review。选好星级，写几句话，评价就会出现在这里。",
+  "reviews.a1": "打开我们的 Discord",
+  "reviews.h22": "在 Trustpilot 给我们评价",
+  "reviews.p5": "有 Trustpilot 账号吗？在那里留评价能帮新玩家找到我们，也会计入本页的总分。",
+  "reviews.a2": "写一条 Trustpilot 评价",
+  "reviews.p6": "支持",
+  "reviews.h23": "我们的客服有多给力",
+  "reviews.p7": "我们 Discord 里的客服工单关闭后，开单的玩家会给收到的帮助打分，满分 5 星。管理员不能给自己的工单打分。这些评分单独显示在这里，不计入上面的评价总分。",
+  "reviews.h24": "来自我们 Discord 的评价",
+  "reviews.button1": "显示更多评价"
+}

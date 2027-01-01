@@ -1,0 +1,97 @@
+<%# Friends and requests. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('../partials/head', { title: t('friends.title'), description: t('friends.description'), pageStylesheets: ['app.css', 'friends.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+  <div class="app-shell">
+<%- include('../partials/app-sidebar', { active: active }) %>
+
+    <main id="main" class="dashboard-main friends-page">
+      <section class="friends-header" aria-label="<%= t('friends.arialabel1') %>">
+        <div class="reveal">
+          <p class="label"><%- th('friends.p1') %></p>
+          <h1><%- th('friends.h11') %></h1>
+          <h2 class="sr-only"><%- th('friends.h21') %></h2>
+          <p class="friends-intro"><%- th('friends.p2') %></p>
+        </div>
+        <div class="tabs tabs--pill" role="tablist" aria-label="<%= t('friends.arialabel2') %>">
+          <button role="tab" id="friend-tab-online" aria-selected="true" aria-controls="friend-panel-online" type="button"><%- th('friends.button1') %></button>
+          <button role="tab" id="friend-tab-requests" aria-selected="false" aria-controls="friend-panel-requests" type="button"><%- th('friends.button2') %></button>
+        </div>
+      </section>
+
+      <section class="friends-search-section" aria-label="<%= t('friends.arialabel3') %>">
+        <div class="card friends-search-card reveal">
+          <div class="friends-search-row">
+            <div class="friends-search-input-wrap">
+              <input id="friendSearch" class="field-input search-input" type="search" placeholder="<%= t('friends.placeholder1') %>" aria-label="<%= t('friends.arialabel4') %>" autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="friendSearchDropdown" />
+              <div class="friends-search-dropdown" id="friendSearchDropdown" role="listbox" aria-label="<%= t('friends.arialabel5') %>" hidden></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="friend-panel-online" role="tabpanel" aria-labelledby="friend-tab-online" tabindex="0">
+        <section class="friends-body" aria-label="<%= t('friends.arialabel6') %>">
+          <article class="card friends-list-panel">
+            <div class="friend-panel-section" id="friendsList">
+              <div class="friend-panel-title">
+                <div>
+                  <p class="label"><%- th('friends.p3') %></p>
+                  <span id="friendsCountLabel"><%- th('friends.span1') %></span>
+                </div>
+              </div>
+              <div id="friendsListItems" role="list"></div>
+            </div>
+
+            <p class="empty-state" id="friendsEmptyState" hidden><%- th('friends.p4') %></p>
+          </article>
+
+          <aside class="friends-summary-panel">
+            <article class="card summary-card reveal">
+              <span class="summary-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0" /><circle cx="10" cy="8" r="5" /><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg></span>
+              <p class="label"><%- th('friends.p5') %></p>
+              <h3 id="summaryOnlineTitle">–</h3>
+              <p><%- th('friends.p6') %></p>
+            </article>
+
+            <article class="card summary-card reveal">
+              <span class="summary-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg></span>
+              <p class="label"><%- th('friends.p7') %></p>
+              <h3 id="summaryRequestsTitle">–</h3>
+              <div class="summary-meta">
+                <div class="summary-pill"><%- th('friends.div1') %></div>
+                <div class="summary-pill"><%- th('friends.div2') %></div>
+              </div>
+            </article>
+          </aside>
+        </section>
+      </div>
+
+      <div id="friend-panel-requests" role="tabpanel" aria-labelledby="friend-tab-requests" tabindex="0" hidden>
+        <div class="card friends-list-panel">
+          <div class="friend-panel-section">
+            <div class="friend-panel-title"><%- th('friends.div3') %></div>
+            <div id="incomingRequestItems" role="list"></div>
+            <p class="empty-state" id="incomingEmptyState" hidden><%- th('friends.p8') %></p>
+          </div>
+          <div class="friend-panel-section">
+            <div class="friend-panel-title"><%- th('friends.div4') %></div>
+            <div id="outgoingRequestItems" role="list"></div>
+            <p class="empty-state" id="outgoingEmptyState" hidden><%- th('friends.p9') %></p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="friendToast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="pageWords"><%- scriptWords('friends') %></script>
+<%- include('../partials/scripts', { scripts: ['words.js', 'auth.js', 'user.js', 'util.js', 'reveal.js', 'tabs.js', 'app.js', 'sidebar.js', 'friends.js'] }) %>
+</body>
+</html>

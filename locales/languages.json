@@ -1,0 +1,390 @@
+{
+  "_read_me": "The website's languages (22 Dec 2026), the same 10 as the launcher. Every word is in locales/<code>.json. A page is offered in a language only when that language has every line the page needs, and test/i18n.test.js fails if a language listed under 'pages' misses a line. English is at the addresses people already link to; the others at /<code>/... 'ar' is the one language written right to left.",
+  "default": "en",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "flag": "en",
+      "ogLocale": "en_GB",
+      "dir": "ltr"
+    },
+    {
+      "code": "ru",
+      "name": "Русский",
+      "flag": "ru",
+      "ogLocale": "ru_RU",
+      "dir": "ltr"
+    },
+    {
+      "code": "de",
+      "name": "Deutsch",
+      "flag": "de",
+      "ogLocale": "de_DE",
+      "dir": "ltr"
+    },
+    {
+      "code": "fr",
+      "name": "Français",
+      "flag": "fr",
+      "ogLocale": "fr_FR",
+      "dir": "ltr"
+    },
+    {
+      "code": "es",
+      "name": "Español",
+      "flag": "es",
+      "ogLocale": "es_ES",
+      "dir": "ltr"
+    },
+    {
+      "code": "pt",
+      "name": "Português",
+      "flag": "pt",
+      "ogLocale": "pt_BR",
+      "dir": "ltr"
+    },
+    {
+      "code": "it",
+      "name": "Italiano",
+      "flag": "it",
+      "ogLocale": "it_IT",
+      "dir": "ltr"
+    },
+    {
+      "code": "tr",
+      "name": "Türkçe",
+      "flag": "tr",
+      "ogLocale": "tr_TR",
+      "dir": "ltr"
+    },
+    {
+      "code": "zh",
+      "name": "中文",
+      "flag": "zh",
+      "ogLocale": "zh_CN",
+      "dir": "ltr"
+    },
+    {
+      "code": "ar",
+      "name": "العربية",
+      "flag": "ar",
+      "ogLocale": "ar_AR",
+      "dir": "rtl"
+    }
+  ],
+  "pages": {
+    "csgo-matchmaking": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "how-to-play-csgo": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "csgo-revival-project": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "index": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "features": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "guides": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "help": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "reviews": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "news": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ]
+  },
+  "countries": {
+    "RU": "ru",
+    "BY": "ru",
+    "KZ": "ru",
+    "KG": "ru",
+    "UA": "ru",
+    "DE": "de",
+    "AT": "de",
+    "CH": "de",
+    "FR": "fr",
+    "BE": "fr",
+    "ES": "es",
+    "MX": "es",
+    "AR": "es",
+    "CL": "es",
+    "CO": "es",
+    "PE": "es",
+    "BR": "pt",
+    "PT": "pt",
+    "IT": "it",
+    "TR": "tr",
+    "CN": "zh",
+    "TW": "zh",
+    "HK": "zh",
+    "SA": "ar",
+    "AE": "ar",
+    "EG": "ar",
+    "QA": "ar",
+    "KW": "ar",
+    "JO": "ar",
+    "MA": "ar",
+    "DZ": "ar",
+    "IQ": "ar"
+  },
+  "_screens_read_me": "23 Dec 2026: 'screens' are shown in the visitor's language (saved choice, else browser) at their one English address, with no /<code>/ address and no site map line: the sign-in page, the missing-page page, and the signed-in Home, Ranks, Profile, Match History, Friends, Chat, Inventory, Skins Database, Item Exchange, Shop and Project. The ban appeal page has only its two accepted-appeal status lines in other languages (23 Dec 2026); the rest of that page is English.",
+  "screens": {
+    "login": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "not-found": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "app": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "leaderboard": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "profile": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "matches": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "friends": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "chat": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "inventory": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "csdb": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "exchange": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "shop": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "project": [
+      "en",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ],
+    "appeal": [
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "tr",
+      "zh",
+      "ar"
+    ]
+  }
+}

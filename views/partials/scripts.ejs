@@ -1,0 +1,5 @@
+<%# The shared script tags. -%>
+<% var v = typeof assetVersion !== 'undefined' && assetVersion ? '?v=' + assetVersion : ''; %>
+<% (scripts || []).forEach(function (name) { %>
+  <script defer src="/js/<%= name %><%= v %>"></script>
+<% }) %>

@@ -1,0 +1,138 @@
+<%# Ban appeal page, made by hand: what shows depends on the ban. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('partials/head', { title: 'Ban Appeals | CS:GO Project', description: 'Appeal a CS:GO Project ban. Sign in with the banned Steam account and tell staff why the ban should be lifted.', pageStylesheets: ['login.css', 'appeal.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<%- include('partials/auth-header') %>
+
+<%
+  const statusWord = { new: 'Waiting for staff', open: 'Waiting for staff', accepted: 'Accepted', denied: 'Turned down' };
+  const who = steamName || 'this Steam account';
+%>
+
+  <main id="main" class="auth-main">
+    <section class="auth-panel appeal-panel" aria-labelledby="appeal-title">
+      <div class="login-icon reveal" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5z" /><path d="M9 11h6M9 14.5h4" /></svg>
+      </div>
+      <p class="label reveal">Ban Appeals</p>
+      <h1 id="appeal-title" class="reveal">Appeal a Ban</h1>
+
+<% if (mode === 'signin') { %>
+      <p class="subtext reveal">If your CS:GO Project account is banned and you think it shouldn't be, you can tell staff here. Sign in with the Steam account that is banned. We only use it to show you your ban and to send your appeal to staff.</p>
+      <a class="btn btn--primary steam-login reveal" href="<%= signInUrl %>" role="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z" />
+        </svg>
+        Sign In With Steam to Appeal
+      </a>
+      <p class="note reveal">Staff read every appeal in our Discord. Their answer shows on this page, so you don't need to be in the Discord to appeal.</p>
+
+<% } else { %>
+      <div class="appeal-who reveal">
+        <p>Signed in as <strong><%= who %></strong><% if (steamId) { %> <span class="appeal-who__id">(Steam ID <%= steamId %>)</span><% } %></p>
+<% if (appealSignIn) { %>
+        <form method="post" action="/appeal/sign-out" class="appeal-who__out">
+          <input type="hidden" name="token" value="<%= token %>" />
+          <button type="submit" class="appeal-link-button">Not you? Use another Steam account</button>
+        </form>
+<% } %>
+      </div>
+
+<% if (sent) { %>
+      <p class="appeal-banner appeal-banner--good reveal" role="status">Your appeal has been sent to staff.</p>
+<% } %>
+<% if (error) { %>
+      <p class="appeal-banner appeal-banner--bad reveal" role="alert"><%= error %></p>
+<% } %>
+
+<% if (mode === 'error') { %>
+      <p class="subtext reveal">We couldn't load your ban right now. Please try again in a few minutes.</p>
+      <a class="btn btn--secondary reveal" href="/appeal.html">Try again</a>
+
+<% } else if (mode === 'closed') { %>
+      <p class="subtext reveal">Ban appeals are not open yet. Please try again later.</p>
+
+<% } else if (mode === 'notbanned') { %>
+<% if (latest && latest.status === 'accepted') { %>
+      <p class="subtext reveal">Your appeal was accepted and your ban has been lifted. Welcome back.</p>
+<% if (latest.staffReply) { %>
+      <div class="appeal-reply reveal"><p class="appeal-reply__label">Message from staff</p><p class="appeal-reply__text"><%= latest.staffReply %></p></div>
+<% } %>
+<% } else { %>
+      <p class="subtext reveal">This Steam account has no active ban, so there is nothing to appeal.</p>
+<% } %>
+      <a class="btn btn--primary reveal" href="/auth/steam">Sign in to the website</a>
+
+<% } else { %>
+      <h2 class="appeal-heading reveal"><%= bans.length > 1 ? 'Your bans' : 'Your ban' %></h2>
+<% bans.forEach(function (ban) { %>
+      <dl class="appeal-ban reveal">
+        <div><dt>Reason</dt><dd><%= ban.reason %></dd></div>
+        <div><dt>Banned on</dt><dd><%= ban.since %></dd></div>
+        <div><dt>Ends</dt><dd><%= ban.ends %></dd></div>
+        <div><dt>Covers</dt><dd><%= ban.scope %></dd></div>
+      </dl>
+<% }) %>
+
+<% if (latest) { %>
+      <div class="appeal-status appeal-status--<%= latest.status %> reveal">
+        <p class="appeal-status__line"><%= mode === 'form' ? 'Your last appeal' : 'Your appeal' %>: <strong><%= statusWord[latest.status] || 'Waiting for staff' %></strong></p>
+        <p class="appeal-status__when">Sent on <%= latest.sentOn %><% if (latest.decidedOn) { %>, answered on <%= latest.decidedOn %><% } %>.</p>
+<% if (mode === 'waiting') { %>
+        <p class="appeal-status__when">Staff have it in our Discord. There's nothing else you need to do: their answer will show here. Please don't send the same appeal again in a ticket.</p>
+<% } else if (latest.status === 'accepted') { %>
+        <p class="appeal-status__when" lang="<%= statusLang %>" dir="<%= statusDir %>"><%= latest.newerBan ? statusT('appeal.acceptedNewerBan') : statusT('appeal.acceptedLiftSoon') %></p>
+<% } %>
+<% if (latest.staffReply) { %>
+        <div class="appeal-reply"><p class="appeal-reply__label">Message from staff</p><p class="appeal-reply__text"><%= latest.staffReply %></p></div>
+<% } %>
+<% if (mode === 'decided' && nextAllowed) { %>
+        <p class="appeal-status__when">You can send a new appeal from <strong><%= nextAllowed %></strong>.</p>
+<% } %>
+      </div>
+<% } %>
+
+<% if (mode === 'form') { %>
+      <form class="appeal-form reveal" method="post" action="/appeal.html" novalidate>
+        <input type="hidden" name="token" value="<%= token %>" />
+
+        <div class="field">
+          <label class="field-label" for="appeal-answer">Why should your ban be lifted?</label>
+          <p class="field-hint" id="appeal-answer-hint">Say what happened in your own words. Be honest: staff can check your matches and recordings.</p>
+          <textarea id="appeal-answer" name="answer" rows="7" maxlength="<%= maxAnswer %>" required aria-describedby="appeal-answer-hint"><%= values.answer %></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="appeal-extra">Anything else staff should see? (optional)</label>
+          <p class="field-hint" id="appeal-extra-hint">For example links to clips or screenshots.</p>
+          <textarea id="appeal-extra" name="extra" rows="3" maxlength="<%= maxExtra %>" aria-describedby="appeal-extra-hint"><%= values.extra %></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="appeal-discord">Your Discord username (optional)</label>
+          <p class="field-hint" id="appeal-discord-hint">So staff can talk to you if they need to. If you connected Discord in the launcher, staff can already see it.</p>
+          <input class="field-input" id="appeal-discord" name="discordName" type="text" maxlength="<%= maxDiscord %>" autocomplete="off" value="<%= values.discordName %>" aria-describedby="appeal-discord-hint" />
+        </div>
+
+        <label class="appeal-check">
+          <input type="checkbox" name="truthful" value="yes" required />
+          <span>What I have written is true. I understand that an appeal with lies in it will be turned down.</span>
+        </label>
+
+        <button type="submit" class="btn btn--primary appeal-send">Send appeal</button>
+        <p class="note">One appeal can wait at a time. If it is turned down, you can appeal again after 30 days.</p>
+      </form>
+<% } %>
+<% } %>
+<% } %>
+    </section>
+  </main>
+
+<%- include('partials/scripts', { scripts: ['reveal.js', 'script.js'] }) %>
+</body>
+</html>

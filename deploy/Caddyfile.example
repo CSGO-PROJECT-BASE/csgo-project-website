@@ -1,0 +1,44 @@
+# Caddy reverse proxy for the internal DB API on the WINDOWS VPS - the
+# Windows equivalent of the second server{} block in nginx.conf.example
+# (that file is for a Linux VPS; on Windows, Caddy is used instead because
+# it obtains and renews the Let's Encrypt certificate by itself - no
+# Certbot/win-acme, no IIS).
+#
+# Install: copy to C:\caddy\Caddyfile, then follow
+# deploy/DEPLOYMENT-MANUAL.md Part A (A8/A9) - Caddy runs as a Windows
+# service via NSSM (deploy/windows/install-services.ps1).
+#
+# Validate after editing:   C:\caddy\caddy.exe validate --config C:\caddy\Caddyfile
+# Reload without downtime:  C:\caddy\caddy.exe reload   --config C:\caddy\Caddyfile
+
+{
+    # Let's Encrypt sends expiry warnings here if renewal ever fails.
+    # Optional, but fill it in.
+    email you@example.com
+}
+
+# Pick whatever subdomain you actually want - this is just the
+# placeholder. It must match the DNS A record (manual step A3) and the
+# DB_API_URL set on the website side (step B5).
+db-api.example.com {
+    # server/db-api/index.js listens on 127.0.0.1:3001 (DB_API_PORT). Caddy
+    # adds X-Forwarded-For / X-Forwarded-Proto automatically, which is what
+    # the app's `trust proxy` setting expects.
+    reverse_proxy 127.0.0.1:3001
+
+    # RPC bodies are tiny (steamId strings, chat messages capped at 2000
+    # chars) - the app itself caps JSON at 16kb; this just stops anything
+    # large from reaching Node at all. Same reasoning as nginx.conf.example.
+    request_body {
+        max_size 64KB
+    }
+
+    # Nothing here is a browser page - no need for compression or
+    # caching headers. Access log to a rotating file for troubleshooting.
+    log {
+        output file C:\caddy\logs\db-api-access.log {
+            roll_size 10MiB
+            roll_keep 5
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "login.title": "Iniciar sesión | CS:GO Project",
+  "login.description": "Inicia sesión en CS:GO Project con tu cuenta de Steam.",
+  "login.p1": "Acceso a la cuenta",
+  "login.h11": "Inicia sesión con Steam",
+  "login.p2": "Inicia sesión con Steam para ver tu perfil, tu inventario y tu historial de partidas de CS:GO Project.",
+  "login.text1": "Continuar con Steam",
+  "login.p3": "Te enviaremos a Steam para iniciar sesión. Solo recibimos tu Steam ID, tu nombre visible y tu foto de perfil."
+}

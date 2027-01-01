@@ -1,0 +1,75 @@
+<%# Your items (or another player's). -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('../partials/head', { title: t('inventory.title'), description: t('inventory.description'), pageStylesheets: ['app.css', 'inventory.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+  <div class="app-shell">
+<%- include('../partials/app-sidebar', { active: active }) %>
+
+    <main id="main" class="dashboard-main inventory-page">
+      <section class="inventory-header reveal">
+        <div class="inventory-owner">
+          <a class="avatar avatar--lg inventory-owner-avatar" id="inventoryOwnerAvatarLink" href="<%= localHref('/pages/profile.html') %>" aria-label="<%= t('inventory.arialabel1') %>"><img alt="" hidden></a>
+          <div>
+            <p class="label" id="inventoryLabel"><%- th('inventory.p1') %></p>
+            <h1 id="inventoryOwnerName"><%- th('inventory.h11') %></h1>
+          </div>
+        </div>
+        <div class="inventory-summary">
+          <div class="inventory-summary-stat">
+            <span class="inventory-summary-value num" id="inventoryCount">–</span>
+            <span class="inventory-summary-label"><%- th('inventory.span1') %></span>
+          </div>
+          <div class="inventory-summary-stat inventory-currency-wrap">
+            <button type="button" class="inventory-currency-trigger" id="inventoryCurrencyTrigger" aria-haspopup="listbox" aria-expanded="false"><%- th('inventory.button1') %></button>
+            <ul class="db-custom-select-list inventory-currency-list" id="inventoryCurrencyList" role="listbox" hidden></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="inventory-toolbar reveal">
+        <div class="inventory-toolbar-row">
+          <div class="inventory-search-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
+            <input type="search" id="inventorySearch" class="field-input" placeholder="<%= t('inventory.placeholder1') %>" aria-label="<%= t('inventory.arialabel2') %>">
+          </div>
+          <select id="inventoryCategory" class="field-input inventory-select inventory-category-select" aria-label="<%= t('inventory.arialabel3') %>">
+            <option value="all"><%- th('inventory.option1') %></option>
+            <option value="container"><%- th('inventory.option2') %></option>
+            <option value="weapon"><%- th('inventory.option3') %></option>
+            <option value="sticker"><%- th('inventory.option4') %></option>
+            <option value="knife"><%- th('inventory.option5') %></option>
+          </select>
+          <select id="inventorySort" class="field-input inventory-select inventory-sort-select" aria-label="<%= t('inventory.arialabel4') %>">
+            <option value="newid"><%- th('inventory.option6') %></option>
+            <option value="oldid"><%- th('inventory.option7') %></option>
+            <option value="lowfloat"><%- th('inventory.option8') %></option>
+            <option value="highfloat"><%- th('inventory.option9') %></option>
+            <option value="priceHigh"><%- th('inventory.option10') %></option>
+            <option value="priceLow"><%- th('inventory.option11') %></option>
+          </select>
+        </div>
+      </section>
+
+      <section class="inventory-grid" id="inventoryGrid" aria-label="<%= t('inventory.arialabel5') %>"></section>
+      <div id="inventoryLoadMoreSentinel" aria-hidden="true"></div>
+
+      <p class="empty-state" id="inventoryEmptyState" hidden><%- th('inventory.p2') %></p>
+    </main>
+  </div>
+
+  <div id="inventoryDetail" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-panel inventory-detail-panel" role="dialog" aria-modal="true" aria-labelledby="inventoryDetailTitle">
+      <button id="inventoryDetailClose" class="modal-close" type="button" aria-label="Close dialog">×</button>
+      <div id="inventoryDetailContent"></div>
+    </div>
+  </div>
+
+<script type="application/json" id="pageWords"><%- scriptWords('inventory') %></script>
+<%- include('../partials/scripts', { scripts: ['words.js', 'auth.js', 'user.js', 'util.js', 'reveal.js', 'tabs.js', 'app.js', 'sidebar.js', 'inventory.js'] }) %>
+</body>
+</html>

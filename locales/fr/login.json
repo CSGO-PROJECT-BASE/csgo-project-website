@@ -1,0 +1,9 @@
+{
+  "login.title": "Connexion | CS:GO Project",
+  "login.description": "Connectez-vous à CS:GO Project avec votre compte Steam.",
+  "login.p1": "Accès au compte",
+  "login.h11": "Se connecter avec Steam",
+  "login.p2": "Connectez-vous avec Steam pour accéder à votre profil CS:GO Project, votre inventaire et votre historique de matchs.",
+  "login.text1": "Continuer avec Steam",
+  "login.p3": "Vous allez être redirigé vers Steam pour vous connecter. Nous recevons uniquement votre Steam ID, votre pseudo et votre photo de profil."
+}

@@ -1,0 +1,57 @@
+<%# A page for people who search how to play CS:GO. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('partials/head', { title: t('how-to-play-csgo.title'), description: t('how-to-play-csgo.description'), pageStylesheet: 'styles.css', ogCard: 'how-to-play-csgo' }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+<%- include('partials/marketing-header') %>
+
+  <%# Words from Marketing, 20 Dec 2026. Only change them for true ones. %>
+  <main id="main">
+    <section class="legal">
+      <div class="container legal-layout">
+        <div class="legal-content">
+          <p class="label reveal"><%- th('how-to-play-csgo.p1') %></p>
+          <h1 class="reveal"><%- th('how-to-play-csgo.h11') %></h1>
+          <p class="reveal"><%- th('how-to-play-csgo.p2') %></p>
+          <p class="hero-actions reveal"><%- th('how-to-play-csgo.p3') %></p>
+          <h2 class="reveal"><%- th('how-to-play-csgo.h21') %></h2>
+          <ul class="reveal">
+            <li><%- th('how-to-play-csgo.li1') %></li>
+            <li><%- th('how-to-play-csgo.li2') %></li>
+            <li><%- th('how-to-play-csgo.li3') %></li>
+          </ul>
+          <h2 class="reveal"><%- th('how-to-play-csgo.h22') %></h2>
+          <p class="reveal"><%- th('how-to-play-csgo.p4') %></p>
+          <h2 class="reveal"><%- th('how-to-play-csgo.h23') %></h2>
+          <ul class="reveal">
+            <li><%- th('how-to-play-csgo.li4') %></li>
+            <li><%- th('how-to-play-csgo.li5') %></li>
+            <li><%- th('how-to-play-csgo.li6') %></li>
+          </ul>
+          <h2 class="reveal"><%- th('how-to-play-csgo.h24') %></h2>
+          <ol class="reveal">
+            <li><%- th('how-to-play-csgo.li7') %></li>
+            <li><%- th('how-to-play-csgo.li8') %></li>
+            <li><%- th('how-to-play-csgo.li9') %></li>
+            <li><%- th('how-to-play-csgo.li10') %></li>
+            <li><%- th('how-to-play-csgo.li11') %></li>
+          </ol>
+          <h2 class="reveal"><%- th('how-to-play-csgo.h25') %></h2>
+          <p class="reveal"><%- th('how-to-play-csgo.p5') %></p>
+          <h2 class="reveal"><%- th('how-to-play-csgo.h26') %></h2>
+          <p class="reveal"><%- th('how-to-play-csgo.p6') %></p>
+          <p class="hero-actions reveal"><%- th('how-to-play-csgo.p7') %></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<%- include('partials/footer') %>
+
+<%- include('partials/scripts', { scripts: ['auth.js', 'user.js', 'reveal.js', 'script.js'] }) %>
+</body>
+</html>

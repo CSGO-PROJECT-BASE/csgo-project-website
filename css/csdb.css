@@ -1,0 +1,2048 @@
+/* The looks of the Skins pages: the filter column, the list of skins, one skin
+   with its owners and price history. */
+
+html {
+  height: 100vh;
+  overflow: hidden;
+}
+body {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.db-page {
+  padding: 0;
+  min-height: 0;
+}
+
+.db-container {
+  display: flex;
+  gap: 0;
+  height: calc(100vh - 20px);
+  min-height: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.db-sidebar {
+  width: 360px;
+  min-height: 0;
+  background: var(--color-bg-elevated);
+  border-right: 1px solid var(--color-border-strong);
+  padding: 20px 18px;
+  overflow-y: auto;
+
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-accent-hover) 35%, transparent) transparent;
+  /* Toggling a wear button changes the sidebar's content height enough to
+     show/hide its own scrollbar - since "auto" scrollbars take their width
+     out of the content box, that appearing/disappearing shifted everything
+     a few pixels sideways. Reserving the gutter permanently stops that. */
+  scrollbar-gutter: stable;
+}
+.db-sidebar::-webkit-scrollbar {
+  display: block;
+  width: 8px;
+}
+.db-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.db-sidebar::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-accent-hover) 35%, transparent);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.db-sidebar::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-accent-hover) 55%, transparent);
+  background-clip: padding-box;
+}
+
+.db-sidebar-close {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-1);
+  background: none;
+  border: none;
+  color: var(--color-text-faint);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.db-sidebar-close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.db-sidebar-close:hover,
+.db-sidebar-close:focus-visible {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+.db-sidebar-close:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .db-sidebar-close {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.db-filters-toggle {
+  display: none;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-1);
+  background: none;
+  border: none;
+  color: var(--color-text-faint);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.db-filters-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.db-filters-toggle:hover,
+.db-filters-toggle:focus-visible {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+.db-filters-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .db-filters-toggle {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.db-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.db-search-input-icon {
+  position: absolute;
+  left: 11px;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text-faint) 32%, transparent);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.db-search-input {
+  width: 100%;
+  background: color-mix(in srgb, var(--color-bg) 50%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 50%, transparent);
+  color: var(--color-text);
+  padding: 10px 34px 10px 34px;
+  border-radius: var(--radius-1);
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
+}
+
+.db-search-input::placeholder {
+  color: color-mix(in srgb, var(--color-text-faint) 32%, transparent);
+}
+
+.db-search-input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--color-accent-hover) 36%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 75%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-hover) 8%, transparent);
+}
+
+.db-search-hint {
+  position: absolute;
+  right: 11px;
+  color: color-mix(in srgb, var(--color-text-faint) 24%, transparent);
+  font-size: 12px;
+  pointer-events: none;
+  font-weight: 600;
+}
+
+.db-filter-section {
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-1) 0;
+}
+
+.db-filter-section:first-of-type {
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-2);
+}
+
+.db-filter-section:last-of-type {
+  border-bottom: none;
+}
+
+.db-filter-header {
+  width: calc(100% + 36px);
+  margin-inline: -18px;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-1);
+  color: var(--color-text-muted);
+  padding-inline: 18px;
+  font-size: var(--fs-200);
+  font-weight: var(--fw-medium);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-wide);
+  transition: color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+}
+
+.db-filter-icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--color-text-faint);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.db-filter-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.db-filter-header:hover .db-filter-icon {
+  color: var(--color-accent-hover);
+}
+
+/* Shows which categories are actually filtering the results, at a glance,
+   without opening each section to check. */
+.db-filter-section.is-active .db-filter-header {
+  color: var(--color-text);
+}
+.db-filter-section.is-active .db-filter-icon {
+  color: var(--color-accent-hover);
+}
+.db-filter-section.is-active .db-filter-header > span:nth-child(2)::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-accent-hover);
+  vertical-align: middle;
+}
+
+.db-filter-header:hover {
+  color: var(--color-text);
+  background: var(--color-surface-hover);
+}
+
+.db-filter-header:focus-visible {
+  outline: none;
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+
+.db-filter-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--color-text-faint);
+  transition: transform var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+.db-filter-arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.db-filter-header:hover .db-filter-arrow {
+  color: var(--color-accent-hover);
+}
+
+.db-filter-header[aria-expanded="false"] .db-filter-arrow {
+  transform: rotate(-90deg);
+}
+
+.db-filter-header[aria-expanded="true"] .db-filter-arrow {
+  transform: rotate(0deg);
+}
+
+.db-filter-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 200ms ease,
+    visibility 0s linear 320ms;
+}
+
+.db-filter-content.show {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 260ms ease 60ms,
+    visibility 0s linear 0s;
+}
+
+.db-filter-content-inner {
+  box-sizing: border-box;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 0;
+  transition:
+    padding-top 320ms cubic-bezier(0.4, 0, 0.2, 1),
+    overflow 0s linear 0s;
+}
+
+.db-filter-content.show .db-filter-content-inner {
+  padding-top: 14px;
+  overflow: visible;
+  transition:
+    padding-top 320ms cubic-bezier(0.4, 0, 0.2, 1),
+    overflow 0s linear 320ms;
+}
+
+.db-input,
+.db-select {
+  width: 100%;
+  background: color-mix(in srgb, var(--color-surface-alt) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 50%, transparent);
+  color: var(--color-text);
+  padding: 10px 12px;
+  border-radius: var(--radius-1);
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease, opacity 180ms ease;
+}
+
+.db-input::placeholder {
+  color: color-mix(in srgb, var(--color-text-faint) 35%, transparent);
+}
+
+.db-select {
+  cursor: pointer;
+}
+
+.db-input:focus,
+.db-select:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--color-accent-hover) 48%, transparent);
+  background: color-mix(in srgb, var(--color-surface-alt) 80%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent-hover) 10%, transparent);
+}
+
+.db-slider-wrap {
+  position: relative;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  height: 40px;
+}
+
+.db-slider {
+  width: 100%;
+  height: 8px;
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  border-radius: var(--radius-1);
+  outline: none;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.db-slider-min {
+  z-index: 3;
+  pointer-events: auto;
+  background: var(--float-gradient);
+}
+
+.db-slider-max {
+  z-index: 5;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.db-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: var(--radius-1);
+  border: none;
+}
+
+.db-slider-min::-webkit-slider-runnable-track {
+  background: var(--float-gradient);
+}
+
+.db-slider-max::-webkit-slider-runnable-track {
+  background: transparent;
+}
+
+.db-slider-max::-webkit-slider-runnable-track {
+  background: transparent;
+  box-shadow: none;
+}
+
+.db-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 14px solid white;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease, opacity 150ms ease;
+  filter: drop-shadow(0 0 0 2px var(--color-accent-strong));
+  pointer-events: auto;
+}
+
+.db-slider::-webkit-slider-thumb:hover {
+  filter: drop-shadow(0 0 0 2px var(--color-accent-strong)) drop-shadow(0 3px 8px color-mix(in srgb, var(--color-accent-hover) 50%, transparent));
+}
+
+.db-slider::-moz-range-track {
+  border: none;
+  background: transparent;
+}
+
+.db-slider-min::-moz-range-track {
+  background: var(--float-gradient);
+}
+
+.db-slider-max::-moz-range-track {
+  background: transparent;
+  box-shadow: none;
+}
+
+.db-slider::-moz-range-thumb {
+  width: 0;
+  height: 0;
+  background: transparent;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 14px solid white;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease, opacity 150ms ease;
+  filter: drop-shadow(0 0 0 2px var(--color-accent-strong));
+  border-radius: 0;
+  pointer-events: auto;
+}
+
+.db-slider::-moz-range-thumb:hover {
+  filter: drop-shadow(0 0 0 2px var(--color-accent-strong)) drop-shadow(0 3px 8px color-mix(in srgb, var(--color-accent-hover) 50%, transparent));
+}
+
+.db-slider:focus-visible::-webkit-slider-thumb {
+  filter: drop-shadow(0 0 0 2px var(--color-accent)) drop-shadow(0 0 0 4px var(--color-accent-muted));
+}
+.db-slider:focus-visible::-moz-range-thumb {
+  filter: drop-shadow(0 0 0 2px var(--color-accent)) drop-shadow(0 0 0 4px var(--color-accent-muted));
+}
+
+.db-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: color-mix(in srgb, var(--color-text-faint) 70%, transparent);
+  margin-top: 12px;
+  text-transform: capitalize;
+  letter-spacing: 0.03em;
+  font-weight: 700;
+}
+
+.db-slider-values {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+  gap: 10px;
+}
+
+.db-slider-input {
+  background: color-mix(in srgb, var(--color-bg) 50%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 50%, transparent);
+  color: var(--color-text);
+  padding: 9px 10px;
+  border-radius: var(--radius-1);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  text-align: left;
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease, opacity 200ms ease;
+  flex: 1;
+  width: 0;
+}
+
+.db-slider-input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--color-accent-hover) 60%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 80%, transparent);
+  color: var(--color-accent-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-hover) 15%, transparent);
+}
+
+.db-slider-input::placeholder {
+  color: rgba(96,217,255,0.3);
+}
+
+.db-slider-values.field--error .db-slider-input {
+  border-color: var(--color-danger-border);
+}
+
+.db-wear-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.db-wear-btn {
+  flex: 1;
+  min-height: 44px;
+  background: color-mix(in srgb, var(--color-surface-alt) 50%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 50%, transparent);
+  color: var(--color-text-muted);
+  padding: 10px 8px;
+  border-radius: var(--radius-1);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease, opacity 150ms ease;
+  text-transform: uppercase;
+  box-sizing: border-box;
+}
+
+.db-wear-btn:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 36%, transparent);
+  color: var(--color-text);
+  background: rgba(45,105,255,0.08);
+}
+
+.db-wear-btn:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent-hover) 25%, transparent);
+}
+
+.db-wear-btn:active,
+.db-wear-btn.active {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+.db-wear-btn:first-child.active {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+.db-sticker-row {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.db-sticker-row:last-child {
+  margin-bottom: 0;
+}
+
+.db-sticker-row-label {
+  flex: 0 0 56px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.db-sticker-slot-select {
+  flex: 1;
+}
+
+.db-field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--color-text-muted) 60%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.db-field-label:not(:first-child) {
+  margin-top: 12px;
+}
+
+.db-field-with-icon {
+  position: relative;
+}
+.db-field-with-icon .db-input {
+  padding-right: 32px;
+}
+.db-field-info-icon {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  transform: translateY(-50%);
+  color: color-mix(in srgb, var(--color-text-faint) 40%, transparent);
+  font-size: 14px;
+  cursor: help;
+}
+
+.db-th-info-icon {
+  display: inline-flex;
+  vertical-align: -2px;
+  margin-left: 2px;
+  color: color-mix(in srgb, var(--color-text-faint) 40%, transparent);
+  cursor: help;
+  transition: color 150ms ease;
+}
+.db-th-info-icon svg {
+  width: 13px;
+  height: 13px;
+}
+.db-th-info-icon:hover,
+.db-th-info-icon:focus-visible {
+  color: var(--color-accent-hover);
+}
+.db-th-info-icon:focus-visible {
+  outline: none;
+  border-radius: var(--radius-1);
+  box-shadow: 0 0 0 2px var(--color-accent-muted);
+}
+
+.db-age-row {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.db-filter-content#age .db-filter-content-inner {
+  flex-direction: row !important;
+  gap: 12px;
+}
+
+.db-reset-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+  padding: 11px 14px;
+  border-radius: var(--radius-1);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-100);
+  cursor: pointer;
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-wide);
+  margin-top: var(--space-3);
+  transition: border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+  text-transform: uppercase;
+}
+
+.db-reset-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.db-reset-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.db-reset-btn:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-muted);
+}
+
+.db-reset-btn:active {
+  opacity: 0.9;
+}
+
+.db-main {
+  flex: 1;
+  min-height: 0;
+
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-elevated);
+  padding: 0;
+  overflow-y: auto;
+  position: relative;
+}
+
+.db-main > .db-table-wrap,
+.db-main > .cs-resultsbar {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1024px) {
+  .db-main {
+    padding-top: 0;
+  }
+
+  .db-filters-toggle {
+    display: flex;
+  }
+
+  .db-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(360px, 85vw);
+    z-index: var(--z-modal);
+    transform: translateX(-100%);
+    transition: transform var(--duration-base) var(--ease-standard);
+    box-shadow: var(--shadow-3);
+    overflow-y: auto;
+  }
+  .db-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .db-sidebar {
+
+    padding-top: 64px;
+  }
+
+  .db-sidebar-close {
+
+    display: flex;
+  }
+
+  .db-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: color-mix(in srgb, var(--color-bg) 60%, transparent);
+    z-index: calc(var(--z-modal) - 1);
+  }
+  .db-sidebar-backdrop[hidden] {
+    display: none;
+  }
+}
+
+.db-table-wrap {
+
+  animation-delay: 90ms;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 25%, transparent);
+  border-radius: 0;
+  /* Was 40% opaque, letting .db-main's own background (and, before this
+     page's wedge div got removed, its diagonal glow) bleed through the
+     whole table in a way no other table on the site does - solid like
+     .table-card everywhere else. */
+  background: var(--color-surface);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-accent-hover) 20%, transparent) transparent;
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 1024px) {
+  .db-table-wrap {
+
+    margin-top: 52px;
+  }
+}
+
+.db-table-wrap::-webkit-scrollbar {
+  width: 8px;
+}
+
+.db-table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.db-table-wrap::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-accent-hover) 15%, transparent);
+  border-radius: var(--radius-1);
+}
+
+.db-table-wrap::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-accent-hover) 25%, transparent);
+}
+
+@media (pointer: coarse) {
+  .db-search-input {
+    padding-top: 13px;
+    padding-bottom: 13px;
+  }
+}
+
+
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: auto;
+  min-width: 100%;
+}
+
+.db-table thead {
+  position: sticky;
+  top: 0;
+  /* Solid, like the shared .table th elsewhere (components.css) - was 90%
+     opaque, letting the same background-bleed show through the header row
+     specifically while scrolling. */
+  background: var(--color-bg-elevated);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border-strong) 38%, transparent);
+  z-index: var(--z-sticky);
+}
+
+.db-table th {
+  padding: 14px 12px;
+  text-align: left;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.db-table th:nth-child(1) { width: 50px; text-align: center; }
+.db-table th:nth-child(2) { width: 280px; padding-left: 32px; }
+.db-table th:nth-child(3) { width: 170px; text-align: left; }
+.db-table th:nth-child(4) { width: 70px; text-align: center; }
+.db-table th:nth-child(5) { width: 90px; text-align: center; }
+.db-table th:nth-child(6) { width: 200px; text-align: center; }
+.db-table th:nth-child(7) { width: 70px; text-align: center; }
+.db-table th:nth-child(8) { width: 100px; text-align: center; }
+
+/* Flat hairline-divider rows, same convention as every other table on the
+   site (Leaderboard, Matches, Profile) - no per-row rarity gradient/zebra
+   banding. The item's rarity color still shows up right where the artifact
+   puts it: as a glow behind the item image in .db-item-swatch below, not
+   painted across the whole row. */
+.db-table tbody tr {
+  border-top: 1px solid var(--color-border);
+  transition: background-color 200ms ease;
+}
+.db-table tbody tr:first-child {
+  border-top: none;
+}
+
+.db-table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--color-accent-hover) 6%, transparent);
+}
+
+/* #1 on the board gets a slow, breathing accent glow - unlike every other
+   "this one's special" row on the site (Leaderboard's flat .is-current-user
+   tint), the very top item earns something louder. Kept deliberately slow
+   (2.6s) and low-amplitude so it reads as a glow, not a flashing distraction,
+   while scanning the rest of the table - and fully disabled under reduced
+   motion below, where it falls back to the same flat tint every other
+   special row uses. */
+.db-table tbody tr.db-row-top {
+  background-color: var(--color-accent-muted);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+  animation: db-top-glow 2.6s ease-in-out infinite;
+}
+.db-table tbody tr.db-row-top:hover {
+  background-color: color-mix(in srgb, var(--color-accent-hover) 14%, transparent);
+}
+.db-row-top .db-rank-num {
+  display: inline-block;
+  font-weight: var(--fw-black, 800);
+  font-size: 1.08em;
+  animation: db-top-rank-pulse 2.6s ease-in-out infinite;
+}
+@keyframes db-top-glow {
+  0%, 100% {
+    background-color: var(--color-accent-muted);
+    box-shadow: inset 3px 0 0 var(--color-accent);
+  }
+  50% {
+    background-color: color-mix(in srgb, var(--color-accent-muted) 55%, var(--color-accent) 20%);
+    box-shadow: inset 3px 0 0 var(--color-accent), 0 0 16px -3px color-mix(in srgb, var(--color-accent) 60%, transparent);
+  }
+}
+@keyframes db-top-rank-pulse {
+  0%, 100% {
+    text-shadow: none;
+    transform: scale(1);
+  }
+  50% {
+    text-shadow: 0 0 10px color-mix(in srgb, var(--color-accent) 70%, transparent);
+    transform: scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .db-table tbody tr.db-row-top,
+  .db-row-top .db-rank-num {
+    animation: none;
+  }
+}
+
+.db-table td {
+  padding: 8px 12px;
+  color: var(--color-text);
+  vertical-align: middle;
+  font-weight: 500;
+  overflow: hidden;
+}
+
+.db-table td:nth-child(1) {
+  width: 50px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 12px 10px;
+}
+
+.db-table td:nth-child(2) {
+  width: 250px;
+  padding: 12px;
+}
+
+.db-table td:nth-child(3) {
+  width: 170px;
+  text-align: left;
+  padding: 12px;
+}
+
+.db-table td:nth-child(4) {
+  width: 70px;
+  text-align: center;
+  padding: 12px;
+}
+
+.db-table td:nth-child(5) {
+  width: 90px;
+  text-align: center;
+  padding: 12px;
+}
+
+.db-table td:nth-child(6) {
+  width: 200px;
+  text-align: center;
+  padding: 12px;
+}
+
+.db-table td:nth-child(7) {
+  width: 70px;
+  text-align: center;
+  padding: 12px;
+}
+
+.db-table td:nth-child(8) {
+  width: 100px;
+  text-align: center;
+  padding: 12px;
+}
+
+/* td.db-table-price (not just .db-table-price) - ".db-table td"'s own color
+   rule above is one class + one element (0,0,1,1), which otherwise beats a
+   single class selector (0,0,1,0) regardless of source order and silently
+   wins back to the default text color. This was quietly never actually
+   rendering green. */
+td.db-table-price {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--color-success);
+}
+
+/* Shown in #tableBody while the initial catalog fetch is in flight (see
+   renderSkeletonRows in js/csdb.js) - one row of shimmering placeholders
+   roughly matching each real cell's shape/width, instead of a blank table
+   with no indication anything is loading. */
+.db-skeleton-row td {
+  padding: 12px;
+  vertical-align: middle;
+}
+.db-skeleton-bar {
+  display: block;
+  height: 13px;
+  border-radius: var(--radius-1);
+}
+.db-skeleton-bar--rank { width: 24px; margin: 0 auto; }
+.db-skeleton-bar--weapon { width: 88px; height: 11px; margin-bottom: 6px; }
+.db-skeleton-bar--name { width: 130px; height: 13px; }
+.db-skeleton-bar--float { width: 90px; }
+.db-skeleton-bar--seed { width: 40px; margin: 0 auto; }
+.db-skeleton-bar--price { width: 56px; margin: 0 auto; }
+.db-skeleton-bar--applied { width: 100px; margin: 0 auto; }
+.db-skeleton-bar--action { width: 44px; height: 32px; margin: 0 auto; border-radius: var(--radius-1); }
+.db-skeleton-swatch {
+  display: block;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-1);
+  flex-shrink: 0;
+}
+.db-skeleton-avatar {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 3px;
+  margin: 0 auto;
+}
+
+.db-table-rank {
+  font-size: 11px;
+  color: color-mix(in srgb, var(--color-text-faint) 45%, transparent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.db-table-skin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Rarity glow lives here (a radial tint behind the image, matching the
+   artifact's item-card treatment) rather than swept across the whole row -
+   --rarity-color is set per-row by js/csdb.js and inherits down to this. */
+.db-item-swatch {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-1);
+  cursor: pointer;
+  background-image: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--rarity-color, var(--color-accent)) 24%, transparent), transparent 65%);
+  transition: background-color 150ms ease;
+}
+.db-item-swatch:hover,
+.db-item-swatch:focus-visible {
+  background-color: color-mix(in srgb, var(--color-accent-hover) 10%, transparent);
+}
+
+.db-item-popup {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  padding: 10px;
+  background: var(--color-bg-elevated);
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+  border-radius: 6px;
+  box-shadow: var(--shadow-2);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+.db-item-popup.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.db-item-popup::after {
+  content: "";
+  position: absolute;
+  left: var(--arrow-left, 50%);
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  background: var(--color-bg-elevated);
+  border-right: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+  transform: translateX(-50%) rotate(45deg);
+}
+.db-item-popup.is-below::after {
+  top: -6px;
+  bottom: auto;
+  border-right: none;
+  border-bottom: none;
+  border-left: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+}
+.db-item-popup img {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  background: color-mix(in srgb, var(--color-bg) 50%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .db-item-popup {
+    transition: none;
+  }
+}
+.db-item-swatch svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+
+.db-item-swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.db-item-swatch--lg {
+  width: 136px;
+  height: 136px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.db-item-swatch--lg svg {
+  width: 40px;
+  height: 40px;
+}
+
+@media (max-width: 640px) {
+  /* iOS Safari zooms the viewport on focus when the input's font-size is
+     under 16px. All the sidebar text inputs (.db-search-input, .db-input,
+     .db-slider-input) sit at 13-14px for the desktop density - bump to
+     16px on phones so tapping a filter doesn't trigger the zoom that
+     leaves the drawer overflowing off-screen. Also applies to the styled
+     .cs-select trigger for parity. */
+  .db-search-input,
+  .db-input,
+  .db-select,
+  .db-slider-input,
+  .db-page .cs-select-trigger {
+    font-size: 16px;
+  }
+
+  /* Same fix as css/exchange.css's identical block - see its comment for the
+     full reasoning. The desktop pattern of html/body locked at 100vh plus
+     .db-container at calc(100vh - 20px) hides the last table rows and the
+     .cs-resultsbar behind the fixed .bottom-nav on phones because both bar
+     heights are unaccounted for. Recompute against 100dvh, subtract the
+     .mobile-topbar (~60px) and the .bottom-nav (64px + safe-area, matching
+     .dashboard-main's own reservation). */
+  .db-container {
+    height: calc(100dvh - 61px - 64px - env(safe-area-inset-bottom, 0px));
+  }
+  .db-page {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .db-modal-body {
+    flex-direction: column;
+    align-items: center;
+  }
+  .db-modal-info {
+    width: 100%;
+  }
+}
+
+.db-table-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.db-table-weapon {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-table-collection {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-table-float {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--color-accent-hover);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.db-table-float-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.db-float-bar {
+  position: relative;
+  width: 100px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  margin-top: 4px;
+  background: var(--float-gradient);
+}
+.db-float-bar-marker {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 10px;
+  background: #fff;
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.5);
+}
+
+.db-float-bar--lg {
+  width: 100%;
+  height: 5px;
+  margin: 7px 0 0;
+}
+.db-float-bar--lg .db-float-bar-marker {
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+/* Bare colored text, no pill background - StatTrak/Souvenir read as part
+   of the item's name (same "inline with the name" treatment as the
+   Exchange and Inventory pages), not a separate status chip stuck next to
+   it. */
+.db-stattrak-badge,
+.db-souvenir-badge {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.db-stattrak-badge { color: var(--color-stattrak); }
+.db-souvenir-badge { color: var(--color-warning); }
+
+.db-rarity-chip {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 7px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* Same rarity-strip signal every item-card carries elsewhere on the site,
+   relocated to the top edge of this wider panel instead of the bottom of a
+   square card. --rarity-color is set on this element by js/csdb.js's
+   openModal(), same custom property .db-item-swatch's glow below reads. */
+#detailModal .modal-panel {
+  position: relative;
+  overflow: hidden;
+}
+#detailModal .modal-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--rarity-color, var(--color-accent));
+}
+
+.db-modal-body {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+.db-modal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.db-modal-collection {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-text-faint);
+}
+
+.db-modal-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.db-modal-title {
+  margin: 4px 0 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+  font-family: var(--font-display);
+}
+.db-modal-title-sep {
+  color: color-mix(in srgb, var(--color-text-faint) 35%, transparent);
+  font-weight: 400;
+  margin: 0 2px;
+}
+
+.db-modal-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 16px;
+  margin-top: 14px;
+  padding: 12px 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-border-strong) 44%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border-strong) 44%, transparent);
+}
+.db-modal-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.db-modal-stat-label {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.db-modal-stat-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.db-modal-stat-value--price {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-success);
+}
+
+.db-modal-float-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.db-modal-float-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent-hover);
+}
+
+.db-modal-stickers-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+.db-modal-stickers-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.db-modal-stickers-list .db-table-applied-badge {
+  width: 40px;
+  height: 40px;
+}
+
+/* Wear-band ticks under the float bar - proportional to the real wear
+   boundaries (0/.07/.15/.38/.45/1), not five equal fifths, so the labels
+   line up with where the gradient itself actually changes color. */
+.db-float-band-row {
+  display: flex;
+  margin-top: 5px;
+}
+.db-float-band {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--color-text-faint);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.db-float-band--active {
+  color: var(--color-text);
+}
+/* Fixed widths matching the real wear boundaries (0/.07/.15/.38/.45/1) -
+   set via a class per band rather than an inline style="width:...%", which
+   the site's CSP (style-src with no 'unsafe-inline') blocks when rendered
+   through innerHTML. */
+.db-float-band--w-fn { width: 7%; }
+.db-float-band--w-mw { width: 8%; }
+.db-float-band--w-ft { width: 23%; }
+.db-float-band--w-ww { width: 7%; overflow: visible; }
+.db-float-band--w-bs { width: 55%; }
+
+.db-modal-owner-link {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.db-modal-owner-link:hover,
+.db-modal-owner-link:focus-visible {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+.db-modal-id-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.db-table-float-label {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.db-table-seed {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.db-table-applied {
+  display: flex;
+  gap: 4px;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.db-table-applied-badge {
+  width: 32px;
+  height: 32px;
+  background: color-mix(in srgb, var(--color-accent-hover) 10%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--color-accent-hover) 22%, transparent);
+  border-radius: var(--radius-1);
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-hover);
+  overflow: hidden;
+  transition: color 200ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-weight: 600;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.db-table-applied-badge:hover,
+.db-table-applied-badge:focus-visible {
+  transform: scale(1.1);
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent-hover) 18%, transparent);
+  position: relative;
+  z-index: 1;
+}
+
+.db-table-applied-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* .db-table-applied-badge is already display:flex; centered; color:
+   var(--color-accent-hover) - the fallback just needs to size itself into that, same as
+   .db-item-swatch's own no-image fallback does at a bigger size. */
+.db-table-applied-badge-fallback {
+  width: 60%;
+  height: 60%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.7;
+}
+
+.db-table-applied-badge--empty {
+  background: color-mix(in srgb, var(--color-surface-alt) 35%, transparent);
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--color-border-strong) 50%, transparent);
+  cursor: default;
+}
+.db-table-applied-badge--empty:hover {
+  transform: none;
+  border-color: color-mix(in srgb, var(--color-border-strong) 50%, transparent);
+  background: color-mix(in srgb, var(--color-surface-alt) 35%, transparent);
+}
+
+.db-sticker-tooltip {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 240px;
+  padding: 10px;
+  background: var(--color-bg-elevated);
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+  border-radius: 6px;
+  box-shadow: var(--shadow-2);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+.db-sticker-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.db-sticker-tooltip::after {
+  content: "";
+  position: absolute;
+  left: var(--arrow-left, 50%);
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  background: var(--color-bg-elevated);
+  border-right: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+  transform: translateX(-50%) rotate(45deg);
+}
+.db-sticker-tooltip.is-below::after {
+  top: -6px;
+  bottom: auto;
+  border-right: none;
+  border-bottom: none;
+  border-left: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+}
+
+.db-sticker-tooltip-img {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-1);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--color-bg) 50%, transparent);
+}
+
+.db-sticker-tooltip-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.db-sticker-tooltip-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.db-sticker-tooltip-meta {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-bottom: 2px;
+}
+
+.db-sticker-tooltip-price {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-success);
+}
+
+.db-sticker-tooltip-slot {
+  align-self: flex-start;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--color-accent-hover) 14%, transparent);
+  color: var(--color-accent-hover);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 3px 7px;
+  border-radius: var(--radius-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .db-sticker-tooltip {
+    transition: none;
+  }
+}
+
+.db-table-owner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.db-owner-avatar {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 94%, transparent);
+  overflow: hidden;
+  transition: border-color 200ms ease;
+  flex-shrink: 0;
+}
+.db-owner-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.db-table tbody tr:hover .db-owner-avatar {
+  border-color: var(--color-accent);
+}
+
+.db-owner-tooltip {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  width: 150px;
+  padding: 10px 12px;
+  background: var(--color-bg-elevated);
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+  border-radius: 6px;
+  box-shadow: var(--shadow-2);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+.db-owner-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.db-owner-tooltip::after {
+  content: "";
+  position: absolute;
+  left: var(--arrow-left, 50%);
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  background: var(--color-bg-elevated);
+  border-right: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+  transform: translateX(-50%) rotate(45deg);
+}
+.db-owner-tooltip.is-below::after {
+  top: -6px;
+  bottom: auto;
+  border-right: none;
+  border-bottom: none;
+  border-left: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+}
+.db-owner-tooltip-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.25;
+  margin-bottom: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.db-owner-tooltip-source-badge {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+@media (prefers-reduced-motion: reduce) {
+  .db-owner-tooltip {
+    transition: none;
+  }
+}
+
+.db-table-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.db-table-icon-btn {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1.5px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+  color: var(--color-accent-hover);
+  border-radius: var(--radius-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+  flex-shrink: 0;
+}
+
+.db-table-icon-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.db-table-icon-btn:hover {
+  background: color-mix(in srgb, var(--color-accent-hover) 22%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent-hover) 55%, transparent);
+  color: var(--color-accent-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-hover) 12%, transparent);
+}
+
+.db-table-icon-btn:focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--color-accent-hover) 50%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent-hover) 25%, transparent);
+}
+
+.db-table-icon-btn:active {
+  background: color-mix(in srgb, var(--color-accent-hover) 25%, transparent);
+}
+
+.db-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 180ms ease;
+  padding: 8px 0;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.db-checkbox-label:hover {
+  color: var(--color-text);
+}
+
+.db-checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--color-accent);
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease, opacity 150ms ease;
+  flex-shrink: 0;
+}
+
+.db-checkbox-label input[type="checkbox"]:hover {
+  accent-color: var(--color-accent-hover);
+}
+
+.db-checkbox-label input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.db-checkbox-label input[type="checkbox"]:checked {
+  accent-color: var(--color-accent);
+}
+
+.db-filter-section[data-filter="special"] .db-checkbox-label {
+  flex: 1;
+  justify-content: center;
+}
+
+.db-filter-section[data-filter="special"] .db-filter-content-inner {
+  flex-direction: row !important;
+  gap: 20px;
+}
+
+.db-filter-section[data-filter="special"] .db-checkbox-label:nth-child(1) {
+  color: var(--color-stattrak);
+}
+
+.db-filter-section[data-filter="special"] .db-checkbox-label:nth-child(1) input[type="checkbox"] {
+  accent-color: var(--color-stattrak);
+}
+
+.db-filter-section[data-filter="special"] .db-checkbox-label:nth-child(1) input[type="checkbox"]:checked {
+  accent-color: var(--color-stattrak);
+}
+
+.db-filter-section[data-filter="special"] .db-checkbox-label:nth-child(2) {
+  color: var(--color-warning);
+}
+
+.db-filter-section[data-filter="special"] .db-checkbox-label:nth-child(2) input[type="checkbox"] {
+  accent-color: var(--color-warning);
+}
+
+.db-filter-section[data-filter="special"] .db-checkbox-label:nth-child(2) input[type="checkbox"]:checked {
+  accent-color: var(--color-warning);
+}
+
+.db-filter-section[data-filter="special"] .db-checkbox-label:nth-child(3) {
+  color: var(--color-text);
+}
+
+.db-filter-section[data-filter="special"] .db-checkbox-label:nth-child(3) input[type="checkbox"] {
+  accent-color: var(--color-accent);
+}
+
+.db-filter-section[data-filter="special"] .db-checkbox-label:nth-child(3) input[type="checkbox"]:checked {
+  accent-color: var(--color-accent-strong);
+}
+
+/* Why a price sort was not done (js/csdb.js showSortNote). */
+.db-sort-note {
+  margin: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: 8px;
+  background: var(--color-accent-muted);
+  color: var(--color-text);
+}
+/* Below the Filters button, which sits over this corner on small screens. */
+@media (max-width: 1024px) {
+  .db-sort-note {
+    margin-top: 60px;
+  }
+  .db-sort-note:not([hidden]) + .db-table-wrap {
+    margin-top: 0;
+    padding-top: 0;
+  }
+}
+
+#resultsLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+/* Small icon-chip prefix, same accent-tinted-box language as the
+   dashboard's stat tiles - a bit of visual weight on the one number this
+   toolbar exists to report, instead of a bare text label. */
+#resultsLabel::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: var(--color-accent-muted);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236394ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 13px 13px;
+}
+
+/* The button that opens the filters says so, with the menu hidden. */
+.db-filters-toggle {
+  gap: var(--space-2);
+  width: auto;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+  font-weight: var(--fw-medium);
+}
+@media (pointer: coarse) {
+  .db-filters-toggle {
+    top: 6px;
+    width: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  /* The price and the condition are shown whole, never cut short. */
+  .db-modal-stat-value {
+    overflow: visible;
+    font-size: 13px;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Rank, item, float and price fit a phone. Pattern, stickers and owner are
+     one tap away, in the item's own window. */
+  .db-table th:nth-child(4),
+  .db-table th:nth-child(6),
+  .db-table th:nth-child(7),
+  .db-table th:nth-child(8),
+  .db-table td:nth-child(4),
+  .db-table td:nth-child(6),
+  .db-table td:nth-child(7),
+  .db-table td:nth-child(8),
+  .db-float-rest {
+    display: none;
+  }
+  .db-table {
+    table-layout: fixed;
+  }
+  .db-table th:nth-child(n),
+  .db-table td:nth-child(n) {
+    padding-inline: 6px;
+  }
+  .db-table th:nth-child(1),
+  .db-table td:nth-child(1) {
+    width: 46px;
+  }
+  .db-table th {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .db-table th:nth-child(2),
+  .db-table td:nth-child(2) {
+    width: auto;
+  }
+  .db-table th:nth-child(3),
+  .db-table td:nth-child(3) {
+    width: 74px;
+  }
+  .db-table th:nth-child(5),
+  .db-table td:nth-child(5) {
+    width: 94px;
+    padding-right: 10px;
+    text-align: right;
+  }
+  .db-table-float-wrap {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .db-float-bar {
+    width: 64px;
+  }
+  .db-item-swatch {
+    width: 46px;
+    height: 46px;
+  }
+  .db-table-skin {
+    gap: 8px;
+  }
+  .db-table th:nth-child(3) {
+    font-size: 0;
+  }
+  /* "Float Value" does not fit over this column. */
+  .db-table th:nth-child(3)::before {
+    content: "Float";
+    font-size: 11px;
+  }
+}
+
+/* 23 Dec 2026: item names stay in English, so in Arabic they read left to right
+   (StatTrak and the weapon first) while still sitting on the right of the cell. */
+[dir="rtl"] .db-table-weapon,
+[dir="rtl"] .db-modal-title,
+[dir="rtl"] .db-sticker-tooltip-name {
+  unicode-bidi: plaintext;
+  text-align: right;
+}

@@ -1,0 +1,69 @@
+-- Makes Skins faster.
+
+USE `csgo_project`;
+
+-- Index for the Skins Database's core query (server/lib/skinsDb.js's
+-- listItems() and listCollections()) - both filter item_instances on
+-- `deleted = 0 AND ... AND origin NOT IN ('admin_spawn', 'launcher')` before
+-- ever reaching item_definitions, and that filter currently has no usable
+-- index. Verified with EXPLAIN against the live DB (read-only, no schema
+-- touched) before writing this file, not guessed at:
+--
+--   EXPLAIN SELECT ii.item_id FROM item_instances ii
+--     JOIN item_definitions id ON id.definition_id = ii.definition_id
+--    WHERE ii.deleted = 0 AND id.item_type = 0
+--      AND ii.origin NOT IN ('admin_spawn', 'launcher')
+--    ORDER BY ii.float_value ASC LIMIT 50;
+--
+--   -> table ii: type=ALL, key=NULL, rows=144781, Extra="Using where; Using filesort"
+--
+-- i.e. every single Skins Database page load (and every page's own COUNT(*)
+-- query) currently does a full scan of item_instances - all ~145k rows,
+-- not just the ~5k that qualify - because `deleted`/`origin` aren't
+-- indexed. listCollections() showed the identical full scan.
+--
+-- Checked real selectivity before proposing this (not assumed): of 145,628
+-- total rows, 125,456 are deleted=1 (86%) - `deleted` alone is a strong
+-- filter here, the opposite of the usual "boolean columns don't index well"
+-- assumption, because the real data is this skewed. `origin` narrows the
+-- surviving ~20k further. This is exactly the shape a composite index on
+-- (deleted, origin) is for: MySQL can range-scan straight to the deleted=0
+-- rows instead of examining the 86% majority it currently has to filter out
+-- row-by-row after a full scan.
+--
+-- Does NOT include float_value or item_type - once this index gets the
+-- query down to the ~5k qualifying rows, sorting or joining that many rows
+-- is cheap (in-memory), and item_type lives on item_definitions (a separate,
+-- already-small table with its own PRIMARY KEY join), not item_instances.
+-- Adding those anyway "to be safe" would just be index-maintenance cost on
+-- every future item write with no query this app makes to justify it - see
+-- this file's own header elsewhere in the repo for the same "don't guess"
+-- principle.
+--
+-- Safe to run against the live table: CREATE INDEX takes a metadata lock
+-- and builds online in modern MySQL/MariaDB (no query is blocked from
+-- reading item_instances while this runs), and an index add is purely
+-- additive - nothing reads or writes differently until the optimizer starts
+-- choosing to use it, which just means faster, not different, results.
+--
+-- Has to be run by an account with index-creation privilege - none of this
+-- app's own DB accounts (cs_website_ro, cs_website_write) have it, same
+-- constraint as every GRANT-requiring file in this directory.
+CREATE INDEX `ix_item_instances_deleted_origin` ON `item_instances` (`deleted`, `origin`);
+
+-- To confirm it's actually being used afterward, re-run the EXPLAIN above -
+-- table ii's `type` should change from ALL to range/ref and `rows` should
+-- drop from ~144781 to roughly the number of non-deleted, non-excluded-
+-- origin rows (~20k at the time this was written), with "Using filesort"
+-- possibly gone too now that far fewer rows reach the sort step.
+--
+-- STATUS as of 2026-08-24: APPLIED. Confirmed via SHOW INDEX FROM
+-- item_instances and by re-running the EXPLAIN above - table ii now shows
+-- type=range, key=ix_item_instances_deleted_origin, rows=5957 (down from
+-- type=ALL, rows=144781). Skins Database's listItems()/COUNT(*) both use it
+-- automatically with no code change needed on this page. See
+-- sql/exchange_database_indexes.sql for CSGO Exchange's own follow-up -
+-- Exchange needed one additional, narrowly-scoped code change
+-- (server/lib/exchangeDb.js) because MySQL's optimizer chose not to use
+-- this index for Exchange's own COUNT(*) query shape on its own, even
+-- though it measurably helps - see that file for the real numbers.

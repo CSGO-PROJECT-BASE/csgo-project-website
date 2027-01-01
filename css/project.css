@@ -1,0 +1,413 @@
+/* The looks of the Project and team page. */
+
+.project-hero {
+
+  min-height: auto;
+  display: block;
+  padding: var(--space-6);
+}
+.project-top {
+  max-width: none;
+}
+.project-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.project-hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  /* No margin-top here on purpose - .dashboard-main (app.css) already puts
+     a var(--space-5) grid gap between every tab panel and the shared hero
+     above it. This used to add a second var(--space-5) on top of that,
+     doubling the gap for About/Team specifically while Roadmap/Community
+     (no such margin) got the plain single gap - which is what made Team's
+     gap look bigger than Roadmap's despite both using the same page. */
+}
+.project-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-600);
+  margin-bottom: var(--space-3);
+}
+.project-description {
+  color: var(--color-text-muted);
+  max-width: 60ch;
+}
+
+.project-features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.project-features .reveal:nth-child(2) {
+  animation-delay: 70ms;
+}
+.project-features .reveal:nth-child(3) {
+  animation-delay: 140ms;
+}
+.project-features .reveal:nth-child(4) {
+  animation-delay: 210ms;
+}
+.feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-2);
+  background: var(--color-accent-muted);
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--space-3);
+}
+.feature-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--color-accent-hover);
+  color: var(--color-accent-hover);
+}
+.feature-card h3 {
+  font-size: var(--fs-400);
+  margin-bottom: var(--space-2);
+}
+.feature-card p {
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+}
+
+.team-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.team-group-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+/* Exactly .feature-icon's own values (see above) rather than a one-off
+   shape/treatment invented just for this section - a hexagon with a
+   gradient and a glow doesn't appear anywhere else on the site. */
+.team-group-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-2);
+  background: var(--color-accent-muted);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.team-group-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--color-accent-hover);
+}
+.team-group-header h3 {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-400);
+}
+/* A plain trailing rule, not a gradient/accent-tipped one - the "give the
+   heading somewhere to go" version of a divider rather than a decoration
+   in its own right. */
+.team-group-header h3::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.team-member-list {
+  display: grid;
+  /* Was `auto-fill, 170px` + `justify-content: flex-start`, which fixed
+     each column at a hard 170px and left the row justified to the left -
+     on ~375px viewports that meant one card hugging the left edge with
+     the rest of the row blank. minmax lets cards grow to fill the row
+     once they're the only column that fits. */
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: var(--space-3);
+}
+/* Same background/border tokens as .card - kept as an actual bordered card
+   this time (not the borderless-until-hover version from before) so it
+   matches every other card on this page instead of being the one exception. */
+.team-member-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-3) var(--space-4);
+  border-radius: var(--radius-2);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  color: inherit;
+  overflow: hidden;
+  transition:
+    border-color var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+}
+.team-member-card:hover,
+.team-member-card:focus-visible {
+  border-color: var(--color-accent-border);
+  transform: translateY(-2px);
+}
+
+/* One status signal on the avatar (a plain colored ring), not a ring plus
+   a blurred glow plus a second gradient line elsewhere on the card - a
+   design either commits to a single accent or it starts looking like
+   every available effect got turned on at once. */
+.team-member-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  margin-bottom: var(--space-2);
+  border-radius: 12px;
+  box-shadow: 0 0 0 3px var(--color-bg-elevated), 0 0 0 5px var(--color-border);
+  transition: box-shadow var(--duration-base) var(--ease-standard);
+}
+/* A soft, low-opacity halo on top of the ring (not the wide, full-opacity
+   blur from before) - present enough that online actually looks lit up
+   next to offline, without turning into a neon glow. */
+.team-member-avatar-wrap--online {
+  box-shadow: 0 0 0 3px var(--color-bg-elevated), 0 0 0 5px var(--color-success), 0 0 12px 1px var(--color-success-muted);
+}
+.team-member-presence {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-text-faint);
+  border: 3px solid var(--color-bg-elevated);
+}
+.team-member-presence--online {
+  background: var(--color-success);
+}
+
+.team-member-name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-300);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.team-member-role {
+  font-size: var(--fs-100);
+  color: var(--color-text-faint);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: var(--space-1);
+}
+.team-member-status {
+  margin-top: 2px;
+}
+
+/* Placeholder cards shown in #teamGroups while GET /api/team is in flight
+   (js/project.js) - same card shell as the real thing so nothing reflows
+   when the fetch resolves, just shimmering blocks instead of an avatar,
+   name and role. Not a link (no href to a real Discord user yet), so
+   plain divs rather than .team-member-card's usual <a>. */
+.team-member-card--skeleton {
+  cursor: default;
+}
+.team-member-card--skeleton:hover,
+.team-member-card--skeleton:focus-visible {
+  border-color: var(--color-border);
+  transform: none;
+}
+.team-member-name.skeleton,
+.team-member-role.skeleton {
+  display: block;
+  width: 70%;
+  height: 0.85em;
+  margin-inline: auto;
+}
+.team-member-role.skeleton {
+  width: 50%;
+  height: 0.7em;
+}
+.team-group-skeleton-title {
+  display: inline-block;
+  width: 140px;
+  height: 1em;
+}
+
+.project-page .ticker {
+  margin-top: var(--space-5);
+}
+
+.roadmap-list {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+/* Explicit 0ms for the first item too, not just 2-4 - without it, reveal.js's
+   document-order fallback counts every .reveal already processed earlier in
+   the document (About tab's cards, still mid-IntersectionObserver at this
+   point) before it gets to this list, inflating this item's index-based
+   delay past items 2-4's hand-tuned lower values below. Same fix as
+   css/app.css's ".lower-grid .reveal:nth-child(1)". */
+.roadmap-list .reveal:nth-child(1) {
+  animation-delay: 0ms;
+}
+.roadmap-list .reveal:nth-child(2) {
+  animation-delay: 60ms;
+}
+.roadmap-list .reveal:nth-child(3) {
+  animation-delay: 120ms;
+}
+.roadmap-list .reveal:nth-child(4) {
+  animation-delay: 180ms;
+}
+.roadmap-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-border);
+}
+.roadmap-list li:has(.badge--success) {
+  border-left-color: var(--color-success);
+}
+.roadmap-list li:has(.badge--warning) {
+  border-left-color: var(--color-warning);
+}
+.roadmap-list strong {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+.roadmap-list p {
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+}
+
+.roadmap-progress {
+  flex-shrink: 0;
+  margin-left: auto;
+  text-align: right;
+}
+.roadmap-progress-pct {
+  display: block;
+  font-size: var(--fs-200);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-2);
+}
+.roadmap-progress-pct--success {
+  color: var(--color-success);
+}
+.roadmap-progress-pct--warning {
+  color: var(--color-warning);
+}
+.roadmap-progress-pct--neutral {
+  color: var(--color-text-faint);
+}
+.roadmap-progress-bar {
+  display: block;
+  width: 120px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-alt);
+  overflow: hidden;
+}
+/* Width used to be a per-item inline style="width:X%" in project.ejs, which
+   the site's CSP (style-src 'self', no unsafe-inline) silently blocks -
+   every bar was rendering as a full, uncolored fill regardless of actual
+   status (a block-level element with no explicit width defaults to 100% of
+   its parent). Baked into these modifier classes instead, matching the
+   fixed, static (not data-driven) set of roadmap items this renders. */
+.roadmap-progress-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-text-faint);
+  width: 0%;
+}
+.roadmap-progress-bar-fill--success {
+  background: var(--color-success);
+  width: 100%;
+}
+.roadmap-progress-bar-fill--warning {
+  background: var(--color-warning);
+  width: 65%;
+}
+
+.community-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-1);
+  padding: var(--space-9) var(--space-6);
+}
+/* Same 44px/accent-muted icon-box as .feature-icon/.team-group-icon rather
+   than a bigger one-off treatment - this page commits to one icon-chip
+   size everywhere it needs an icon-in-a-box. */
+.community-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-2);
+  background: var(--color-accent-muted);
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--space-3);
+}
+.community-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--color-accent-hover);
+}
+.community-card h3 {
+  font-size: var(--fs-500);
+  margin-block: var(--space-2);
+}
+.community-card > p.muted {
+  max-width: 46ch;
+  margin-bottom: var(--space-5);
+}
+.community-links {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .project-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .project-hero-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .project-features {
+    grid-template-columns: 1fr;
+  }
+  .roadmap-list li {
+    flex-direction: column;
+  }
+  .roadmap-progress {
+    margin-left: 0;
+    text-align: left;
+  }
+}

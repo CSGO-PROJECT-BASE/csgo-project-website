@@ -1,0 +1,125 @@
+<%# List of guides. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('partials/head', { ogCard: 'guides', title: t('guides.title'), description: t('guides.description'), pageStylesheet: 'styles.css' }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+<%- include('partials/marketing-header') %>
+
+  <main id="main">
+    <section class="legal">
+      <div class="container legal-layout">
+        <div class="legal-content">
+          <p class="label reveal"><%- th('guides.p1') %></p>
+          <h1 class="reveal"><%- th('guides.h11') %></h1>
+          <p class="legal-updated reveal"><%- th('guides.p2') %></p>
+
+          <p class="reveal"><%- th('guides.p3') %></p>
+
+          <h2 id="getting-in" class="reveal"><%- th('guides.h21') %></h2>
+          <p class="reveal"><%- th('guides.p4') %></p>
+
+          <h2 id="install" class="reveal"><%- th('guides.h22') %></h2>
+          <p class="reveal"><%- th('guides.p5') %></p>
+          <p class="reveal"><%- th('guides.p6') %></p>
+
+          <h2 id="setting-up-your-account" class="reveal"><%- th('guides.h23') %></h2>
+          <p class="reveal"><%- th('guides.p7') %></p>
+          <p class="reveal"><%- th('guides.p8') %></p>
+
+          <h2 id="rank-skill-rating-distribution" class="reveal"><%- th('guides.h24') %></h2>
+          <p class="reveal"><%- th('guides.p9') %></p>
+          <div class="table-wrap reveal">
+            <table class="table">
+              <caption class="sr-only"><%- th('guides.caption1') %></caption>
+              <thead>
+                <tr>
+                  <th scope="col"><%- th('guides.th1') %></th>
+                  <th scope="col"><%- th('guides.th2') %></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><%- th('guides.td1') %></td><td class="num"><%- th('guides.td2') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--a" aria-hidden="true"></span>A1</td><td class="num"><%- th('guides.td3') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--a" aria-hidden="true"></span>A2</td><td class="num"><%- th('guides.td4') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--a" aria-hidden="true"></span>A3</td><td class="num"><%- th('guides.td5') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--b" aria-hidden="true"></span>B1</td><td class="num"><%- th('guides.td6') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--b" aria-hidden="true"></span>B2</td><td class="num"><%- th('guides.td7') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--b" aria-hidden="true"></span>B3</td><td class="num"><%- th('guides.td8') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--c" aria-hidden="true"></span>C1</td><td class="num"><%- th('guides.td9') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--c" aria-hidden="true"></span>C2</td><td class="num"><%- th('guides.td10') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--c" aria-hidden="true"></span>C3</td><td class="num"><%- th('guides.td11') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--d" aria-hidden="true"></span>D1</td><td class="num"><%- th('guides.td12') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--d" aria-hidden="true"></span>D2</td><td class="num"><%- th('guides.td13') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--d" aria-hidden="true"></span>D3</td><td class="num"><%- th('guides.td14') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--e" aria-hidden="true"></span>E1</td><td class="num"><%- th('guides.td15') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--e" aria-hidden="true"></span>E2</td><td class="num"><%- th('guides.td16') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--e" aria-hidden="true"></span>E3</td><td class="num"><%- th('guides.td17') %></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="game-modes" class="reveal"><%- th('guides.h25') %></h2>
+          <p class="reveal"><%- th('guides.p10') %></p>
+          <p class="reveal"><%- th('guides.p11') %></p>
+          <p class="reveal"><%- th('guides.p12') %></p>
+
+          <h2 id="installer-errors" class="reveal"><%- th('guides.h26') %></h2>
+          <p class="reveal"><%- th('guides.p13') %></p>
+          <p class="reveal"><%- th('guides.p14') %></p>
+          <p class="reveal"><%- th('guides.p15') %></p>
+          <p class="reveal"><%- th('guides.p16') %></p>
+          <h2 id="getting-started" class="reveal"><%- th('guides.h27') %></h2>
+          <p class="reveal"><%- th('guides.p17') %></p>
+          <p class="reveal"><%- th('guides.p18') %></p>
+
+          <h2 id="understanding-ranked-and-elo" class="reveal"><%- th('guides.h28') %></h2>
+          <p class="reveal"><%- th('guides.p19') %></p>
+          <p class="reveal"><%- th('guides.p20') %></p>
+
+          <h2 id="stats-and-clips" class="reveal"><%- th('guides.h29') %></h2>
+          <p class="reveal"><%- th('guides.p21') %></p>
+          <p class="reveal"><%- th('guides.p22') %></p>
+
+          <h2 id="memberships" class="reveal"><%- th('guides.h210') %></h2>
+          <p class="reveal"><%- th('guides.p23') %></p>
+          <p class="reveal"><%- th('guides.p24') %></p>
+
+
+          <h2 id="skins-database-and-inventory" class="reveal"><%- th('guides.h211') %></h2>
+          <p class="reveal"><%- th('guides.p25') %></p>
+          <p class="reveal"><%- th('guides.p26') %></p>
+
+          <h2 id="friends-and-live-chat" class="reveal"><%- th('guides.h212') %></h2>
+          <p class="reveal"><%- th('guides.p27') %></p>
+        </div>
+
+        <div class="legal-toc-col">
+          <nav class="legal-toc" aria-label="<%= t('guides.arialabel1') %>">
+            <p class="legal-toc-label"><%- th('guides.p28') %></p>
+            <a href="#getting-in"><%- th('guides.a1') %></a>
+            <a href="#install"><%- th('guides.a2') %></a>
+            <a href="#setting-up-your-account"><%- th('guides.a3') %></a>
+            <a href="#rank-skill-rating-distribution"><%- th('guides.a4') %></a>
+            <a href="#game-modes"><%- th('guides.a5') %></a>
+            <a href="#installer-errors"><%- th('guides.a6') %></a>
+            <a href="#getting-started"><%- th('guides.a7') %></a>
+            <a href="#understanding-ranked-and-elo"><%- th('guides.a8') %></a>
+            <a href="#stats-and-clips"><%- th('guides.a9') %></a>
+            <a href="#memberships"><%- th('guides.a10') %></a>
+            <a href="#skins-database-and-inventory"><%- th('guides.a11') %></a>
+            <a href="#friends-and-live-chat"><%- th('guides.a12') %></a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<%- include('partials/footer') %>
+
+<%- include('partials/scripts', { scripts: ['auth.js', 'user.js', 'reveal.js', 'script.js'] }) %>
+</body>
+</html>

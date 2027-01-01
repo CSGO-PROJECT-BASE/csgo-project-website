@@ -1,0 +1,23 @@
+{
+  "matches.title": "Maçlar | CS:GO Project",
+  "matches.description": "CS:GO Project maç geçmişi.",
+  "matches.p1": "Rekabet",
+  "matches.h11": "Maç geçmişi",
+  "matches.arialabel1": "Maç bölümleri",
+  "matches.button1": "Maç geçmişi",
+  "matches.button2": "Demo kütüphanesi",
+  "matches.a1": "&larr; Profile dön",
+  "matches.arialabel2": "Sonuca göre filtrele",
+  "matches.button3": "Tümü",
+  "matches.button4": "Galibiyetler",
+  "matches.button5": "Mağlubiyetler",
+  "matches.mapFilter": "Haritaya göre filtrele",
+  "matches.span1": "Henüz demo yok",
+  "matches.span2": "Maçlarının demo kayıtları hazır olduğunda burada görünecek.",
+  "matches.js.noneTitle": "Bu filtrelere uyan maç yok",
+  "matches.js.noneBody": "Farklı bir sonuç ya da harita dene.",
+  "matches.js.clearFilters": "Filtreleri temizle",
+  "matches.js.showing": "{total} maçtan {from}–{to} arası gösteriliyor",
+  "matches.js.anyMap": "Tüm haritalar",
+  "matches.js.loadFailed": "Maçların yüklenemedi - lütfen tekrar dene."
+}

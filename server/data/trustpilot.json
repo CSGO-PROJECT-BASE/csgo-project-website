@@ -1,0 +1,12 @@
+{
+  "_note": "Our Trustpilot reviews, used only when neither the website nor the VPS can read the Trustpilot page. When a new Trustpilot review comes in: change how many reviews gave each number of stars, the TrustScore Trustpilot shows, and the checked date (year-month-day). A checked date newer than the last live read makes the website use these numbers. These are example numbers: put your own in.",
+  "checked": "2026-12-02",
+  "stars": {
+    "five": 3,
+    "four": 1,
+    "three": 0,
+    "two": 0,
+    "one": 0
+  },
+  "trustScore": 4.0
+}

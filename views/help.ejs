@@ -1,0 +1,294 @@
+<%# Help and known problems, with a search. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('partials/head', { ogCard: 'help', title: t('help.title'), description: t('help.description'), pageStylesheets: ['styles.css', 'help.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+<%- include('partials/marketing-header') %>
+
+  <main id="main">
+    <section class="legal">
+      <div class="container legal-layout">
+        <div class="legal-content">
+          <p class="label reveal"><%- th('help.p1') %></p>
+          <h1 class="reveal"><%- th('help.h11') %></h1>
+          <p class="legal-updated reveal"><%- th('help.p2') %></p>
+
+          <div class="help-warning reveal" role="note">
+            <p class="help-warning__title"><%- th('help.p3') %></p>
+            <p><%- th('help.p4') %></p>
+            <p><%- th('help.p5') %></p>
+          </div>
+
+          <h2 id="install" class="reveal"><%- th('help.h21') %></h2>
+          <ol class="help-steps reveal">
+            <li><%- th('help.li1') %></li>
+            <li><%- th('help.li2') %></li>
+            <li><%- th('help.li3') %></li>
+            <li><%- th('help.li4') %></li>
+            <li><%- th('help.li5') %></li>
+          </ol>
+          <p class="reveal"><%- th('help.p6') %></p>
+
+          <h2 id="setting-up-your-account" class="reveal"><%- th('help.h22') %></h2>
+          <p class="reveal"><%- th('help.p7') %></p>
+          <p class="reveal"><%- th('help.p8') %></p>
+
+          <h2 id="start-up-guide" class="reveal"><%- th('help.h23') %></h2>
+          <p class="reveal"><%- th('help.p9') %></p>
+          <ol class="help-steps reveal">
+            <li><%- th('help.li6') %></li>
+            <li><%- th('help.li7') %></li>
+            <li><%- th('help.li8') %></li>
+            <li><%- th('help.li9') %></li>
+            <li><%- th('help.li10') %></li>
+            <li><%- th('help.li11') %></li>
+          </ol>
+          <p class="reveal"><%- th('help.p10') %></p>
+
+          <h2 id="commands" class="reveal"><%- th('help.h24') %></h2>
+          <p class="reveal"><%- th('help.p11') %></p>
+
+          <h3 class="reveal"><%- th('help.h31') %></h3>
+          <div class="table-wrap reveal">
+            <table class="table help-commands">
+              <caption class="sr-only"><%- th('help.caption1') %></caption>
+              <thead>
+                <tr><th scope="col"><%- th('help.th1') %></th><th scope="col"><%- th('help.th2') %></th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>!cs</code></td><td><%- th('help.td1') %></td></tr>
+                <tr><td><code>!ready</code> <%= t('common.or') %> <code>!r</code></td><td><%- th('help.td2') %></td></tr>
+                <tr><td><code>!unready</code></td><td><%- th('help.td3') %></td></tr>
+                <tr><td><code>!coach</code></td><td><%- th('help.td4') %></td></tr>
+                <tr><td><code>!tech</code></td><td><%- th('help.td5') %></td></tr>
+                <tr><td><code>!unpause</code></td><td><%- th('help.td6') %></td></tr>
+                <tr><td><code>!stop</code></td><td><%- th('help.td7') %></td></tr>
+                <tr><td><code>!surrender</code> <%= t('common.or') %> <code>!gg</code></td><td><%- th('help.td8') %></td></tr>
+                <tr><td><code>!ffw</code></td><td><%- th('help.td9') %></td></tr>
+                <tr><td><code>!cancelffw</code></td><td><%- th('help.td10') %></td></tr>
+                <tr><td><code>!report NAME REASON</code></td><td><%- th('help.td11') %></td></tr>
+                <tr><td><code>!badreg</code></td><td><%- th('help.td12') %></td></tr>
+                <tr><td><code>!drops</code></td><td><%- th('help.td13') %></td></tr>
+                <tr><td><code>!bank</code></td><td><%- th('help.td14') %></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="reveal"><%- th('help.h32') %></h3>
+          <div class="table-wrap reveal">
+            <table class="table help-commands">
+              <caption class="sr-only"><%- th('help.caption2') %></caption>
+              <thead>
+                <tr><th scope="col"><%- th('help.th3') %></th><th scope="col"><%- th('help.th4') %></th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>!pause</code>, <code>!tac</code> <%= t('common.or') %> <code>!timeout</code></td><td><%- th('help.td15') %></td></tr>
+                <tr><td><code>!ban MAP</code></td><td><%- th('help.td16') %></td></tr>
+                <tr><td><code>!stay</code> <%= t('common.or') %> <code>!swap</code></td><td><%- th('help.td17') %></td></tr>
+                <tr><td><code>!ct</code> <%= t('common.or') %> <code>!t</code></td><td><%- th('help.td18') %></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="reveal"><%- th('help.h33') %></h3>
+          <div class="table-wrap reveal">
+            <table class="table help-commands">
+              <caption class="sr-only"><%- th('help.caption3') %></caption>
+              <thead>
+                <tr><th scope="col"><%- th('help.th5') %></th><th scope="col"><%- th('help.th6') %></th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>!rtv</code></td><td><%- th('help.td19') %></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="reveal"><%- th('help.h34') %></h3>
+          <p class="reveal"><%- th('help.p12') %></p>
+          <div class="table-wrap reveal">
+            <table class="table help-commands">
+              <caption class="sr-only"><%- th('help.caption4') %></caption>
+              <thead>
+                <tr><th scope="col"><%- th('help.th7') %></th><th scope="col"><%- th('help.th8') %></th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>wu_next</code></td><td><%- th('help.td20') %></td></tr>
+                <tr><td><code>wu_again</code></td><td><%- th('help.td21') %></td></tr>
+                <tr><td><code>wu_restart</code></td><td><%- th('help.td22') %></td></tr>
+                <tr><td><code>wu_quit</code></td><td><%- th('help.td23') %></td></tr>
+                <tr><td><code>wu_spot</code></td><td><%- th('help.td24') %></td></tr>
+                <tr><td><code>wu_show</code></td><td><%- th('help.td25') %></td></tr>
+                <tr><td><code>wu_watch</code></td><td><%- th('help.td26') %></td></tr>
+                <tr><td><code>wu_rethrow</code></td><td><%- th('help.td27') %></td></tr>
+                <tr><td><code>wu_clear</code></td><td><%- th('help.td28') %></td></tr>
+                <tr><td><code>wu_nadecam</code></td><td><%- th('help.td29') %></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="known-issues" class="reveal"><%- th('help.h25') %></h2>
+          <p class="reveal"><%- th('help.p13') %></p>
+          <label class="help-filter reveal" for="issue-filter"><span class="sr-only"><%= t('help.searchLabel') %></span> <input id="issue-filter" type="search" placeholder="<%= t('help.searchPlaceholder') %>" autocomplete="off" /></label>
+          <p class="help-filter__none" id="issue-none" hidden><%- th('help.p14') %></p>
+
+          <div class="help-issues" id="issue-list">
+            <details class="help-issue" id="issue-csgo">
+              <summary><%- th('help.summary1') %></summary>
+              <div class="help-issue__body">
+                <p><%- th('help.p15') %></p>
+                <p><%- th('help.p16') %></p>
+              </div>
+            </details>
+
+            <details class="help-issue" id="issue-antivirus">
+              <summary><%- th('help.summary2') %></summary>
+              <div class="help-issue__body">
+                <p><%- th('help.p17') %></p>
+                <p><%- th('help.p18') %></p>
+              </div>
+            </details>
+
+            <details class="help-issue" id="issue-accept">
+              <summary><%- th('help.summary3') %></summary>
+              <div class="help-issue__body">
+                <p><%- th('help.p19') %></p>
+                <ol>
+                  <li><%- th('help.li12') %></li>
+                  <li><%- th('help.li13') %></li>
+                  <li><%- th('help.li14') %></li>
+                </ol>
+              </div>
+            </details>
+
+            <details class="help-issue" id="issue-4551">
+              <summary><%- th('help.summary4') %></summary>
+              <div class="help-issue__body">
+                <p><%- th('help.p20') %></p>
+                <ol>
+                  <li><%- th('help.li15') %></li>
+                  <li><%- th('help.li16') %></li>
+                  <li><%- th('help.li17') %></li>
+                </ol>
+                <p><%- th('help.p21') %></p>
+              </div>
+            </details>
+
+            <details class="help-issue" id="issue-not-loading">
+              <summary><%- th('help.summary5') %></summary>
+              <div class="help-issue__body">
+                <p><%- th('help.p22') %></p>
+                <ol>
+                  <li><%- th('help.li18') %></li>
+                  <li><%- th('help.li19') %></li>
+                  <li><%- th('help.li20') %></li>
+                  <li><%- th('help.li21') %></li>
+                  <li><%- th('help.li22') %></li>
+                </ol>
+              </div>
+            </details>
+
+            <details class="help-issue" id="issue-discord">
+              <summary><%- th('help.summary6') %></summary>
+              <div class="help-issue__body">
+                <p><%- th('help.p23') %></p>
+                <ol>
+                  <li><%- th('help.li23') %></li>
+                  <li><%- th('help.li24') %></li>
+                  <li><%- th('help.li25') %></li>
+                  <li><%- th('help.li26') %></li>
+                  <li><%- th('help.li27') %></li>
+                </ol>
+                <p><%- th('help.p24') %></p>
+              </div>
+            </details>
+
+            <details class="help-issue" id="issue-banned">
+              <summary><%- th('help.summary7') %></summary>
+              <div class="help-issue__body">
+                <p><%- th('help.p25') %></p>
+                <ul>
+                  <li><%- th('help.li28') %></li>
+                  <li><%- th('help.li29') %></li>
+                </ul>
+                <p><%- th('help.p26') %></p>
+                <ol>
+                  <li><%- th('help.li30') %></li>
+                  <li><%- th('help.li31') %></li>
+                  <li><%- th('help.li32') %></li>
+                  <li><%- th('help.li33') %></li>
+                </ol>
+              </div>
+            </details>
+
+            <details class="help-issue" id="issue-no-steam-logon">
+              <summary><%- th('help.summary8') %></summary>
+              <div class="help-issue__body">
+                <p><%- th('help.p27') %></p>
+                <ol>
+                  <li><%- th('help.li34') %></li>
+                  <li><%- th('help.li35') %></li>
+                  <li><%- th('help.li36') %></li>
+                  <li><%- th('help.li37') %></li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <h2 id="ranks" class="reveal"><%- th('help.h26') %></h2>
+          <p class="reveal"><%- th('help.p28') %></p>
+          <div class="table-wrap reveal">
+            <table class="table">
+              <caption class="sr-only"><%- th('help.caption5') %></caption>
+              <thead>
+                <tr><th scope="col"><%- th('help.th9') %></th><th scope="col"><%- th('help.th10') %></th></tr>
+              </thead>
+              <tbody>
+                <tr><td><%- th('help.td30') %></td><td class="num"><%- th('help.td31') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--a" aria-hidden="true"></span>A1</td><td class="num"><%- th('help.td32') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--a" aria-hidden="true"></span>A2</td><td class="num"><%- th('help.td33') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--a" aria-hidden="true"></span>A3</td><td class="num"><%- th('help.td34') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--b" aria-hidden="true"></span>B1</td><td class="num"><%- th('help.td35') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--b" aria-hidden="true"></span>B2</td><td class="num"><%- th('help.td36') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--b" aria-hidden="true"></span>B3</td><td class="num"><%- th('help.td37') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--c" aria-hidden="true"></span>C1</td><td class="num"><%- th('help.td38') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--c" aria-hidden="true"></span>C2</td><td class="num"><%- th('help.td39') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--c" aria-hidden="true"></span>C3</td><td class="num"><%- th('help.td40') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--d" aria-hidden="true"></span>D1</td><td class="num"><%- th('help.td41') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--d" aria-hidden="true"></span>D2</td><td class="num"><%- th('help.td42') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--d" aria-hidden="true"></span>D3</td><td class="num"><%- th('help.td43') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--e" aria-hidden="true"></span>E1</td><td class="num"><%- th('help.td44') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--e" aria-hidden="true"></span>E2</td><td class="num"><%- th('help.td45') %></td></tr>
+                <tr><td><span class="rank-dot rank-dot--e" aria-hidden="true"></span>E3</td><td class="num"><%- th('help.td46') %></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="still-stuck" class="reveal"><%- th('help.h27') %></h2>
+          <p class="reveal"><%- th('help.p29') %></p>
+        </div>
+
+        <div class="legal-toc-col">
+          <nav class="legal-toc" aria-label="<%= t('help.arialabel1') %>">
+            <p class="legal-toc-label"><%- th('help.p30') %></p>
+            <a href="#install"><%- th('help.a1') %></a>
+            <a href="#setting-up-your-account"><%- th('help.a2') %></a>
+            <a href="#start-up-guide"><%- th('help.a3') %></a>
+            <a href="#commands"><%- th('help.a4') %></a>
+            <a href="#known-issues"><%- th('help.a5') %></a>
+            <a href="#ranks"><%- th('help.a6') %></a>
+            <a href="#still-stuck"><%- th('help.a7') %></a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<%- include('partials/footer') %>
+
+<%- include('partials/scripts', { scripts: ['auth.js', 'user.js', 'reveal.js', 'script.js', 'help.js'] }) %>
+</body>
+</html>

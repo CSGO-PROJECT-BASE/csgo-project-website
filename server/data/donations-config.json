@@ -1,0 +1,37 @@
+{
+  "currency": "GBP",
+  "monthlyGoal": 75,
+  "tiers": [
+    {
+      "id": "donator",
+      "name": "Supporter",
+      "monthlyPrice": 4,
+      "lifetimePrice": 50,
+      "perks": [
+        "Access to the highlight clip feature in the CS:GO Project app",
+        "More in-application rewards when you play",
+        "Supporter role on our Discord"
+      ]
+    },
+    {
+      "id": "supporter",
+      "name": "Supporter+",
+      "tag": "Most rewards",
+      "monthlyPrice": 8,
+      "lifetimePrice": 80,
+      "perks": [
+        "Access to the highlight clip feature in the CS:GO Project app",
+        "More in-application rewards when you play than Supporter",
+        "Supporter+ role on our Discord"
+      ]
+    }
+  ],
+  "dailyDropLimit": 40,
+  "discordMessageTemplate": "{donorName} just became a lifetime {role} ({amount}). Thank you for supporting CS:GO Project!",
+  "discordMessageTemplateNoAmount": "{donorName} just became a lifetime {role}. Thank you for supporting CS:GO Project!",
+  "discordUpgradeTemplate": "{donorName} just upgraded to lifetime {role} ({amount}). Thank you for supporting CS:GO Project!",
+  "discordUpgradeTemplateNoAmount": "{donorName} just upgraded to lifetime {role}. Thank you for supporting CS:GO Project!",
+  "discordSubscriptionTemplate": "{donorName} just became a monthly {role} at {amount}/month. Thank you!",
+  "discordSubscriptionTemplateNoAmount": "{donorName} just became a monthly {role}. Thank you!",
+  "discordAnonymousName": "A member"
+}

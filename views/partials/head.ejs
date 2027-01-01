@@ -1,0 +1,68 @@
+<%# Top of every page's code: title, preview picture, style files, language
+    addresses. -%>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <% var v = typeof assetVersion !== 'undefined' && assetVersion ? '?v=' + assetVersion : ''; %>
+  <script src="/js/no-fouc.js<%= v %>"></script>
+
+  <meta name="description" content="<%= description %>" />
+  <title><%= title %></title>
+  <% var canonical = typeof canonicalUrl !== 'undefined' ? canonicalUrl : ''; %>
+  <%# Link preview picture (2 Nov 2026): one per page in assets/og, made by
+      scripts/make_preview_cards.py. A page picks its own with ogCard: '<name>';
+      any other page gets the home card. %>
+  <% var ogCardName = typeof ogCard !== 'undefined' && /^[a-z-]+$/.test(ogCard) ? ogCard : 'home'; %>
+  <% var ogPath = '/assets/og/' + ogCardName + '.jpg' + (typeof assetVersion !== 'undefined' && assetVersion ? '?v=' + assetVersion : ''); %>
+  <% var ogImage = typeof siteOrigin !== 'undefined' ? siteOrigin + ogPath : ogPath; %>
+  <% if (canonical) { %>
+  <link rel="canonical" href="<%= canonical %>" />
+  <% } %>
+  <% if (typeof noindex !== 'undefined' && noindex) { %>
+  <meta name="robots" content="noindex, nofollow" />
+  <% } %>
+  <% if (typeof languageLinks !== 'undefined' && languageLinks && languageLinks.length) { %>
+  <%# The same page in other languages (22 Dec 2026), as Google asks. %>
+  <% languageLinks.forEach(function (alt) { %>
+  <link rel="alternate" hreflang="<%= alt.lang %>" href="<%= alt.href %>" />
+  <% }) %>
+  <% } %>
+  <% if (typeof siteFacts !== 'undefined' && siteFacts) { %>
+  <%# Facts for search engines, not a script that runs (server/lib/searchEngines.js). %>
+  <script type="application/ld+json"><%- siteFacts %></script>
+  <% } %>
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="<%= typeof ogLocale !== 'undefined' && ogLocale ? ogLocale : 'en_GB' %>" />
+  <meta property="og:site_name" content="CS:GO Project" />
+  <meta property="og:title" content="<%= title %>" />
+  <meta property="og:description" content="<%= description %>" />
+  <% if (canonical) { %>
+  <meta property="og:url" content="<%= canonical %>" />
+  <% } %>
+  <meta property="og:image" content="<%= ogImage %>" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="<%= title %>" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="<%= title %>" />
+  <meta name="twitter:description" content="<%= description %>" />
+  <meta name="twitter:image" content="<%= ogImage %>" />
+  <meta name="twitter:image:alt" content="<%= title %>" />
+  <meta name="theme-color" content="#0b0e13" />
+  <%# Site icons (2 Nov 2026): the logo on a dark square, so it shows properly on
+      Google's white search results and in browser tabs. %>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/assets/site.webmanifest" />
+  <link rel="preload" href="/assets/fonts/FrauncesSoft-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/tokens.css<%= v %>" />
+  <link rel="stylesheet" href="/css/base.css<%= v %>" />
+  <link rel="stylesheet" href="/css/components.css<%= v %>" />
+  <% var sheets = typeof pageStylesheets !== 'undefined' ? pageStylesheets : (typeof pageStylesheet !== 'undefined' && pageStylesheet ? [pageStylesheet] : []); %>
+  <% sheets.forEach(function (sheet) { %>
+  <link rel="stylesheet" href="/css/<%= sheet %><%= v %>" />
+  <% }) %>

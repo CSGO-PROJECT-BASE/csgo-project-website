@@ -1,0 +1,19 @@
+{
+  "reviews.title": "Avis | CS:GO Project",
+  "reviews.description": "Ce que les joueurs pensent de CS:GO Project : avis laissés sur notre Discord et sur Trustpilot, tous notés sur 5 étoiles.",
+  "reviews.p1": "Avis",
+  "reviews.h11": "Ce qu'en disent les joueurs",
+  "reviews.p2": "Chaque avis est noté sur 5 étoiles. La note compte les avis que les joueurs laissent sur notre Discord et ceux de Trustpilot, chaque avis comptant une seule fois.",
+  "reviews.p3": "Chargement de la note...",
+  "reviews.h21": "Laissez un avis sur Discord",
+  "reviews.p4": "Allez dans le salon leave-feedback de notre Discord et cliquez sur Leave a review. Choisissez vos étoiles, écrivez quelques mots et votre avis apparaît ici.",
+  "reviews.a1": "Ouvrir notre Discord",
+  "reviews.h22": "Notez-nous sur Trustpilot",
+  "reviews.p5": "Vous avez un compte Trustpilot ? Un avis là-bas aide les nouveaux joueurs à nous trouver, et il compte aussi dans la note de cette page.",
+  "reviews.a2": "Écrire un avis sur Trustpilot",
+  "reviews.p6": "Support",
+  "reviews.h23": "Notre support est-il utile ?",
+  "reviews.p7": "Quand un ticket de support est fermé sur notre Discord, le joueur qui l'a ouvert note l'aide reçue sur 5 étoiles. L'équipe ne peut pas noter ses propres tickets. Ces notes sont affichées ici à part et ne comptent pas dans la note des avis ci-dessus.",
+  "reviews.h24": "Avis de notre Discord",
+  "reviews.button1": "Voir plus d'avis"
+}

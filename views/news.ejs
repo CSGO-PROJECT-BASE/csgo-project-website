@@ -1,0 +1,44 @@
+<%# The list of updates. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('partials/head', { ogCard: 'news', title: t('news.title'), description: t('news.description'), pageStylesheet: 'styles.css' }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+<%- include('partials/marketing-header') %>
+
+  <main id="main">
+    <section class="legal">
+      <div class="container legal-layout">
+        <div class="legal-content">
+          <p class="label reveal">Updates</p>
+          <h1 class="reveal">News</h1>
+          <p class="legal-updated reveal">Every update, newest first.</p>
+
+          <h2 id="example-update" class="reveal">Example update</h2>
+          <p class="reveal">One short line about what this update brings.</p>
+          <h3 class="reveal">Something new</h3>
+          <ul class="reveal">
+            <li>One change, in plain words.</li>
+            <li>Another change.</li>
+          </ul>
+
+          <h2 id="example-update-1" class="reveal">An older example update</h2>
+          <p class="reveal">One short line about what this update brings.</p>
+          <h3 class="reveal">Something new</h3>
+          <ul class="reveal">
+            <li>One change, in plain words.</li>
+            <li>Another change.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<%- include('partials/footer') %>
+
+<%- include('partials/scripts', { scripts: ['auth.js', 'user.js', 'reveal.js', 'script.js'] }) %>
+</body>
+</html>

@@ -1,0 +1,1390 @@
+/* The frame of the signed-in pages: the menu on the left, the top bar and the
+   space the page itself sits in. */
+
+body {
+  background: radial-gradient(120% 130% at 0% 0%, var(--color-bg-elevated) 0%, var(--color-bg) 60%, var(--color-bg) 100%);
+}
+
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  transition: grid-template-columns var(--duration-base) var(--ease-standard);
+}
+
+.app-shell.is-sidebar-collapsed {
+  grid-template-columns: var(--sidebar-width-collapsed) 1fr;
+}
+
+.sidebar {
+
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: visible;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 68px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  overflow: hidden;
+  flex: 1;
+}
+.sidebar-logo img {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+.sidebar-logo-text {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  /* Was 17px, which was a few pixels too wide for the menu, so the end of
+     STRIKE was cut off (5 Oct 2026). */
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--color-text);
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.sidebar-logo-text-accent {
+  color: var(--color-brand-strike);
+}
+
+.sidebar-collapse-btn {
+  /* Sits on the sidebar's top-right border, like a handle attached to the
+     edge - a bare icon with no background or border, so it doesn't read
+     as a boxed-in control. */
+  position: absolute;
+  top: 34px;
+  right: -14px;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-1);
+  background: transparent;
+  border: none;
+  color: var(--color-text-faint);
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+}
+.sidebar-collapse-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sidebar-collapse-btn:hover,
+.sidebar-collapse-btn:focus-visible {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+.sidebar.is-collapsed .sidebar-collapse-btn {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.sidebar-nav {
+  position: relative;
+  flex: 1;
+  /* Without this, a flex child with overflow-y:auto can't actually shrink
+     below its content's natural height (min-height defaults to auto) - it
+     just grows past .sidebar's 100vh instead of scrolling, pushing
+     .sidebar-footer out of view. Bit more nav items than fit on a short
+     viewport is exactly when this bites. */
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-4) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.sidebar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sidebar-group-label {
+  padding: 0 var(--space-2) var(--space-1);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-text-faint);
+  white-space: nowrap;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.nav-item {
+  position: relative;
+  min-height: 44px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 9px 12px;
+  border-radius: var(--radius-1);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--fs-200);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+
+.nav-item .icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.nav-item .icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nav-item-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Real unread-message count (js/app.js sums it from /api/chat/conversations
+   on every app page, not just Chat itself) - same accent-pill treatment the
+   artifact uses on its Chat nav item. */
+.nav-badge {
+  margin-left: auto;
+  flex-shrink: 0;
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  font-weight: var(--fw-bold);
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+}
+
+.sidebar-hover-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 40px;
+  border-radius: var(--radius-1);
+  background: var(--color-surface-hover);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0);
+  /* Moves on every nav-item hover, so it's worth hinting the browser to
+     promote this to its own compositor layer up front instead of paying
+     that cost on the first hover. */
+  will-change: transform;
+  transition:
+    transform var(--duration-base) var(--ease-decelerate),
+    width var(--duration-base) var(--ease-decelerate),
+    height var(--duration-base) var(--ease-decelerate),
+    opacity var(--duration-fast) var(--ease-standard);
+  z-index: 0;
+}
+.sidebar-nav.is-hovering .sidebar-hover-indicator {
+  opacity: 1;
+}
+.nav-item .icon,
+.nav-item-label {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-item:hover,
+.nav-item:focus-visible {
+  color: var(--color-text);
+}
+/* Flat accent-tinted row plus a left accent bar bleeding into the sidebar's
+   own side padding - not a filled chip around the icon. The bar sits in
+   the gutter .sidebar-nav's padding already reserves, so it doesn't need
+   its own extra inset on the row. */
+.nav-item.is-active {
+  background: var(--color-accent-muted);
+  color: var(--color-text);
+}
+.nav-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-3));
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: var(--color-accent-hover);
+  border-radius: 0 3px 3px 0;
+}
+
+.sidebar-tooltip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-tooltip);
+  transform: translateY(-50%) translateX(-6px);
+}
+.sidebar-tooltip.is-visible {
+  transform: translateY(-50%) translateX(0);
+}
+
+/* The collapse-to-icon-rail toggle is desktop-only (its trigger button is
+   hidden below 1024px - see the media query below), but the "collapsed"
+   class itself comes from localStorage and isn't width-aware, so without
+   this guard a visitor who'd collapsed the sidebar on a wide window would
+   silently get these icon-only styles on mobile too, fighting the mobile
+   nav's own (deliberately label-visible) layout instead of leaving it alone. */
+@media (min-width: 1025px) {
+  .sidebar.is-collapsed .sidebar-logo-text,
+  .sidebar.is-collapsed .sidebar-group-label,
+  .sidebar.is-collapsed .nav-item-label,
+  .sidebar.is-collapsed .nav-badge,
+  .sidebar.is-collapsed .sidebar-user-name {
+    opacity: 0;
+    width: 0;
+
+    height: 0;
+    overflow: hidden;
+  }
+
+  .sidebar.is-collapsed .sidebar-header {
+    justify-content: center;
+    padding: 0 var(--space-2);
+  }
+  .sidebar.is-collapsed .sidebar-logo {
+
+    gap: 0;
+    flex: none;
+  }
+  .sidebar.is-collapsed .nav-item {
+    justify-content: center;
+
+    gap: 0;
+    padding: 0;
+  }
+
+  .sidebar.is-collapsed .sidebar-group-label {
+    padding: 0;
+    height: 0;
+    margin: 0;
+  }
+
+  /* With the group labels gone, the groups themselves need some other way
+     to read as groups - otherwise it's just one undifferentiated column of
+     icons with no visible structure. A plain hairline rule above every
+     group but the first (matching the divider already used elsewhere,
+     e.g. .team-group-header's trailing rule) does that without needing
+     the labels back. */
+  .sidebar.is-collapsed .sidebar-group + .sidebar-group {
+    /* .sidebar-nav's own flex gap (var(--space-5), 20px) already provides
+       the spacing around this - just the rule itself, not more padding on
+       top of that gap. */
+    padding-top: var(--space-3);
+    margin-top: calc(-1 * var(--space-3));
+    border-top: 1px solid var(--color-border);
+  }
+
+  .sidebar.is-collapsed .sidebar-footer {
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-1);
+  }
+  .sidebar.is-collapsed .sidebar-user {
+    justify-content: center;
+
+    gap: 0;
+    width: 100%;
+    padding: 0;
+  }
+}
+
+.sidebar-footer {
+  margin-top: 0;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+}
+
+.sidebar-user {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-1);
+  color: var(--color-text);
+  overflow: hidden;
+  transition: background var(--duration-base) var(--ease-standard);
+}
+.sidebar-user:hover,
+.sidebar-user:focus-visible {
+  background: var(--color-surface-hover);
+}
+.sidebar-user-avatar {
+  position: relative;
+  border: none;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px var(--color-border-strong);
+  transition: box-shadow var(--duration-fast) var(--ease-standard);
+}
+.sidebar-user:hover .sidebar-user-avatar,
+.sidebar-user:focus-visible .sidebar-user-avatar {
+  box-shadow: 0 0 0 2px var(--color-accent-hover);
+}
+.sidebar-user-status {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-success);
+  border: 2px solid var(--color-bg-elevated);
+}
+.sidebar-user-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-200);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity var(--duration-fast) var(--ease-standard), width var(--duration-fast) var(--ease-standard);
+}
+
+.sidebar-logout {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-1);
+  color: var(--color-text-faint);
+  transition: background var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard);
+}
+.sidebar-logout svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.sidebar-logout:hover,
+.sidebar-logout:focus-visible {
+  background: var(--color-danger-muted);
+  color: var(--color-danger);
+}
+
+.dashboard-main {
+
+  min-width: 0;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.dashboard-main > * {
+  min-width: 0;
+}
+
+.dashboard-main * {
+  min-width: 0;
+}
+
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.topline h1 {
+  margin-top: var(--space-1);
+  overflow-wrap: anywhere;
+}
+.topline-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.muted {
+  color: var(--color-text-faint);
+  font-size: var(--fs-200);
+}
+
+/* ---------- Identity hero ---------- */
+.id-hero.hero {
+  padding: var(--space-5);
+}
+/* .hero-lines / .hero-glow (the wedge's texture + corner light) now live in
+   components.css, shared with the Profile/Project hero panels. */
+.id-hero-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.id-avatar {
+  --avatar-size: 76px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-500);
+  color: var(--color-text-on-accent);
+}
+.id-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.id-name-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.id-name {
+  max-width: 100%;
+  font-size: var(--fs-500);
+  overflow-wrap: anywhere;
+}
+.verified svg {
+  width: 11px;
+  height: 11px;
+}
+.id-sub {
+  color: var(--color-text-faint);
+  font-size: var(--fs-100);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.id-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+/* Plain caption text, same treatment as .id-sub right above it (masked
+   SteamID) - not a pill/badge. These are quiet supporting metadata, not
+   their own UI element, and boxing them made them compete for attention
+   against the id-rank-chip's actual bevel/gradient/icon treatment instead
+   of reading as part of the same identity block. */
+.id-tag {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-100);
+  color: var(--color-text-faint);
+}
+/* Visibility driven by js/home.js's renderHeroTags(), not CSS - see its
+   comment for why (a CSS-only adjacency selector can't tell "hidden" apart
+   from "not yet rendered" the way JS can). */
+.id-tag-sep {
+  color: var(--color-border-strong);
+  font-size: var(--fs-100);
+}
+.id-rank-block {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  flex-shrink: 0;
+}
+.id-rank-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-4);
+  background: var(--color-bg);
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-1);
+  box-shadow: inset 0 0 0 1px rgba(78, 130, 255, 0.06);
+}
+.id-rank-chip.skeleton {
+  min-width: 160px;
+  min-height: 38px;
+}
+.id-rank-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-1);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-200);
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+}
+.id-rank-tier {
+  font-size: var(--fs-200);
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+}
+.id-rank-elo {
+  font-size: var(--fs-100);
+  color: var(--color-text-faint);
+}
+
+/* ---------- Stat strip ----------
+   Hairline-divider grid: a 1px background shows through the 1px gaps
+   between flat tiles, instead of each tile drawing its own border. */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2);
+  overflow: hidden;
+}
+.stat-tile {
+  background: var(--color-surface);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.stat-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.stat-tile-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--color-accent-muted);
+}
+.stat-tile-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--color-accent-hover);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Real ELO change from the player's most recent match (js/home.js reads
+   recentMatches[0].eloDelta) - the only stat here with a truthful "since
+   last time" figure to show; the other three tiles have no comparable
+   period-over-period data, so they get an icon only, no delta pill. */
+.stat-tile-delta {
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+}
+.stat-tile-delta.is-up { color: var(--color-success); }
+.stat-tile-delta.is-down { color: var(--color-danger); }
+.stat-tile-value {
+  font-size: var(--fs-500);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+.stat-tile-label {
+  font-size: var(--fs-100);
+  color: var(--color-text-faint);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+@media (max-width: 768px) {
+  .stat-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* "Command centre" grid - recent matches + news on the left, leaderboard
+   position + friends online on the right. Matches wider than friends/rank
+   since match rows carry more information per line. */
+/* A real 2x2 grid rather than two independently-stacking columns, so the
+   left/right panels share row height - Recent Matches lines up with
+   Leaderboard, and the news panel lines up with Friends Online, instead of
+   the taller side dictating its own uncoordinated stack height. */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-areas:
+    "matches leaderboard"
+    "news friends";
+  gap: var(--space-5);
+}
+.dashboard-panel--matches { grid-area: matches; }
+.dashboard-panel--leaderboard { grid-area: leaderboard; }
+.dashboard-panel--news { grid-area: news; }
+.dashboard-panel--friends { grid-area: friends; }
+.dashboard-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dashboard-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  flex-shrink: 0;
+}
+/* When a panel's row is taller than its own content (e.g. Recent Matches
+   next to a taller Leaderboard card), center that content in the leftover
+   space instead of leaving it pinned to the top with dead air below it. */
+.dashboard-panel-body {
+  margin-top: auto;
+  margin-bottom: auto;
+  width: 100%;
+}
+.dashboard-panel-head h3 {
+  font-size: var(--fs-300);
+}
+.dashboard-panel-link {
+  flex-shrink: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-100);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-hover);
+}
+.dashboard-panel-link:hover {
+  color: var(--color-text);
+}
+.dashboard-panel .empty-state {
+  padding: var(--space-6) var(--space-3);
+}
+
+.dashboard-matches {
+  display: flex;
+  flex-direction: column;
+}
+.match-row {
+  display: grid;
+  grid-template-columns: 3px 44px 1fr auto auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+}
+.match-row + .match-row {
+  border-top: 1px solid var(--color-border);
+}
+.match-row-bar {
+  align-self: stretch;
+  border-radius: var(--radius-full);
+  background: var(--color-danger);
+}
+.match-row-bar--win {
+  background: var(--color-success);
+}
+.match-row-bar--tie {
+  background: var(--color-warning);
+}
+/* Map monogram - first letter(s) of the map name (js/home.js's mapAbbrev),
+   a neutral tile rather than a per-map color scheme the design system
+   doesn't otherwise define. */
+.match-row-mapicon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-1);
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border-strong);
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-200);
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+.match-row-map {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.match-row-map-name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-300);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.match-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-100);
+  color: var(--color-text-faint);
+}
+.match-row-result {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+.match-row-result.is-win {
+  color: var(--color-success);
+}
+.match-row-result.is-loss {
+  color: var(--color-danger);
+}
+.match-row-result.is-tie {
+  color: var(--color-warning);
+}
+.match-row-score,
+.match-row-kd {
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+  text-align: center;
+}
+.match-row-elo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  font-weight: var(--fw-bold);
+  text-align: right;
+}
+.match-row-elo--placement,
+.match-placement {
+  color: var(--color-text-faint);
+  font-size: var(--fs-100);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+.match-mode-tag {
+  margin-left: var(--space-2);
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-1);
+  background: var(--color-accent-muted);
+  color: var(--color-accent-hover);
+  font-size: var(--fs-100);
+  font-weight: var(--fw-bold);
+}
+.match-row-elo svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.match-row-elo.is-up {
+  color: var(--color-success);
+}
+.match-row-elo.is-down {
+  color: var(--color-danger);
+}
+
+.match-row--skeleton {
+  grid-template-columns: 3px 44px 1fr;
+  gap: var(--space-3);
+}
+.match-row-skel {
+  display: block;
+  border-radius: var(--radius-1);
+}
+.match-row-skel--bar {
+  align-self: stretch;
+  border-radius: var(--radius-full);
+}
+.match-row-skel--mapicon {
+  width: 44px;
+  height: 44px;
+}
+.match-row-skel--map {
+  height: 14px;
+  width: 60%;
+}
+.match-row-skel--score,
+.match-row-skel--elo {
+  display: none;
+}
+
+/* Compact "nearby standings" preview - a couple of rows above the player
+   plus their own highlighted rank/ELO, not a bare number. */
+.dashboard-rank {
+  display: flex;
+  flex-direction: column;
+}
+.lb-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+.lb-rank {
+  width: 22px;
+  flex-shrink: 0;
+  color: var(--color-text-faint);
+  font-size: var(--fs-200);
+}
+.lb-row-name {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-200);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lb-row-elo {
+  color: var(--color-text-muted);
+  font-size: var(--fs-100);
+}
+.lb-you {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-accent-muted);
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-1);
+  padding: var(--space-3) var(--space-4) var(--space-3) calc(var(--space-4) + 3px);
+  margin-top: var(--space-2);
+  overflow: hidden;
+}
+/* Same left accent-bar language as the sidebar's active nav item - marks
+   this row as "you" among the neighboring standings at a glance, not just
+   by its tinted background. */
+.lb-you::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--color-accent-hover);
+}
+.lb-you-label {
+  font-size: var(--fs-100);
+  color: var(--color-text-faint);
+}
+.lb-you-value {
+  font-size: var(--fs-400);
+  font-weight: var(--fw-bold);
+}
+.lb-you-elo {
+  font-size: var(--fs-100);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-hover);
+}
+.dashboard-rank-skel {
+  display: block;
+  margin: 0 auto;
+  border-radius: var(--radius-1);
+}
+.dashboard-rank-skel--value {
+  width: 90px;
+  height: 36px;
+}
+.dashboard-rank-skel--meta {
+  width: 140px;
+  height: 14px;
+  margin-top: var(--space-3);
+}
+
+.dashboard-friends-count {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-faint);
+  font-size: var(--fs-200);
+}
+.dashboard-friends-more {
+  display: inline-block;
+  padding-top: var(--space-3);
+}
+.friend-row-skel {
+  width: 12rem;
+  height: 1.4rem;
+}
+.friend-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+.friend-row + .friend-row {
+  border-top: 1px solid var(--color-border);
+}
+.friend-row-avatar {
+  position: relative;
+  flex-shrink: 0;
+}
+.friend-row-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+  border: 2px solid var(--color-surface);
+}
+.friend-row-name {
+  min-width: 0;
+  font-size: var(--fs-200);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.friend-row-status {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: var(--fs-100);
+  color: var(--color-success);
+}
+
+.dashboard-news-grid {
+  display: grid;
+  align-content: start;
+  margin-top: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.dashboard-news-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  transition: border-color var(--duration-base) var(--ease-standard);
+}
+.dashboard-news-card:hover,
+.dashboard-news-card:focus-visible {
+  border-color: var(--color-accent-border);
+}
+.dashboard-news-card h4 {
+  font-size: var(--fs-300);
+  line-height: 1.3;
+}
+.dashboard-news-card p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+  line-height: 1.5;
+}
+.dashboard-news-date {
+  color: var(--color-text-faint);
+  font-size: var(--fs-100);
+}
+@media (max-width: 640px) {
+  .dashboard-news-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .app-shell,
+  .app-shell.is-sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    /* The top bar keeps its own height on every page, the page gets the rest. */
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .sidebar {
+
+    height: auto;
+    flex-direction: row;
+    align-items: stretch;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    /* The logo and logout button are fixed flex-shrink:0 siblings of
+       .sidebar-nav below, not part of this row's own scroll area - only
+       the nav items themselves scroll horizontally, so they never scroll
+       out of view along with the destinations. */
+    overflow: visible;
+  }
+  .sidebar-logo-text {
+    display: none;
+  }
+  .sidebar-header {
+    justify-content: center;
+    padding: 0 var(--space-2);
+    border-bottom: none;
+    border-right: 1px solid var(--color-border);
+    flex-shrink: 0;
+  }
+  .sidebar-logo {
+
+    flex: none;
+  }
+  .sidebar-collapse-btn {
+    display: none;
+  }
+  .sidebar-nav {
+    flex: 1;
+    min-width: 0;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 2px;
+    padding: 0 var(--space-1);
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    /* Scroll-shadow affordance: two edge gradients tinted to match the
+       existing border color sit fixed to the viewport (background-attachment:
+       scroll), and two solid cover gradients the same color as the sidebar
+       scroll with the content (background-attachment: local) sitting exactly
+       over them at rest. Scrolling moves the covers away from whichever edge
+       still has hidden nav items, revealing the tint there - and hides it
+       again once that edge is reached. No JS/scroll-listener needed. */
+    background-image:
+      linear-gradient(to right, var(--color-bg-elevated) 40%, rgba(10, 18, 32, 0)),
+      linear-gradient(to left, var(--color-bg-elevated) 40%, rgba(10, 18, 32, 0)),
+      linear-gradient(to right, rgba(140, 170, 220, 0.28), rgba(140, 170, 220, 0)),
+      linear-gradient(to left, rgba(140, 170, 220, 0.28), rgba(140, 170, 220, 0));
+    background-repeat: no-repeat;
+    background-color: var(--color-bg-elevated);
+    background-size: 20px 100%, 20px 100%, 10px 100%, 10px 100%;
+    background-position: 0 0, 100% 0, 0 0, 100% 0;
+    background-attachment: local, local, scroll, scroll;
+  }
+  .sidebar-group {
+    flex-direction: row;
+    gap: 2px;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  .sidebar-group-label {
+    display: none;
+  }
+  .nav-item {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    position: relative;
+    min-height: 58px;
+    min-width: 62px;
+    padding: var(--space-1) 6px;
+    flex-shrink: 0;
+    border-radius: 0;
+    border-bottom: 3px solid transparent;
+  }
+  .nav-item .nav-badge {
+    position: absolute;
+    top: 4px;
+    left: calc(50% + 6px);
+    margin: 0;
+  }
+  .nav-item-label {
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 1;
+    width: auto;
+  }
+  .nav-item.is-active {
+    border-bottom-color: var(--color-accent);
+  }
+  .nav-item.is-active::before {
+    content: none;
+  }
+  .sidebar-footer {
+    flex-shrink: 0;
+    margin-top: 0;
+    border-top: none;
+    border-left: 1px solid var(--color-border);
+  }
+  .sidebar-user {
+    display: none;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "matches"
+      "leaderboard"
+      "news"
+      "friends";
+  }
+}
+
+/* ---------- Mobile top bar + bottom nav ----------
+   Hidden by default (the 1024px tablet breakpoint above already turns the
+   sidebar into a horizontal icon-rail, which is fine down to phone width) -
+   shown only below 640px, where the artifact replaces the sidebar entirely
+   with these two instead of shrinking it further. */
+.mobile-topbar,
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .sidebar {
+    display: none;
+  }
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-4) var(--space-2);
+    background: var(--color-bg-elevated);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .mobile-topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-display);
+    font-weight: var(--fw-bold);
+    font-size: 14.5px;
+    color: var(--color-text);
+  }
+  .mobile-topbar-brand img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-sticky);
+    align-items: center;
+    justify-content: space-around;
+    padding: var(--space-2) var(--space-1) calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+    background: var(--color-bg-elevated);
+    border-top: 1px solid var(--color-border);
+  }
+  .bottom-nav-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 60px;
+    padding: var(--space-1) 0;
+    color: var(--color-text-faint);
+  }
+  .bottom-nav-item svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 1.8px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .bottom-nav-item span:not(.bottom-nav-badge) {
+    font-size: 11.5px;
+    font-weight: var(--fw-bold);
+  }
+  .bottom-nav-item.is-active {
+    color: var(--color-accent-hover);
+  }
+  /* Real unread-message dot, same data as .nav-badge above - just a plain
+     dot here (no count) since there's no room for a number on a 60px tab. */
+  .bottom-nav-badge {
+    position: absolute;
+    top: -1px;
+    right: 12px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-accent-hover);
+  }
+
+  /* Room for the fixed bottom nav so the last card in any page isn't
+     hidden behind it. */
+  .dashboard-main {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .bottom-nav-more-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--color-bg-scrim, rgba(3, 6, 12, 0.6));
+    z-index: var(--z-modal-backdrop);
+  }
+  .bottom-nav-more-sheet {
+    position: fixed;
+    right: var(--space-3);
+    bottom: calc(64px + var(--space-2) + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-modal);
+    width: 200px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-2);
+    box-shadow: var(--shadow-3);
+    padding: var(--space-2);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .bottom-nav-more-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-2);
+    border-radius: var(--radius-1);
+    color: var(--color-text-muted);
+    font-size: var(--fs-200);
+    font-weight: var(--fw-medium);
+  }
+  .bottom-nav-more-item .icon {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .bottom-nav-more-item .icon svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .bottom-nav-more-item:hover,
+  .bottom-nav-more-item:focus-visible {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+  }
+  .bottom-nav-more-item.is-active {
+    background: var(--color-accent-muted);
+    color: var(--color-text);
+  }
+}
+
+/* The profile card on a phone: picture and name on top, tier and the button
+   on their own line below, so nothing sits on top of anything else. */
+@media (max-width: 640px) {
+  .topline {
+    gap: var(--space-3);
+  }
+  .topline h1 {
+    font-size: 2.6rem;
+    line-height: 1.2;
+  }
+  .topline-actions {
+    width: 100%;
+  }
+  .topline-actions .btn {
+    flex: 1;
+  }
+  .id-hero.hero {
+    padding: var(--space-4);
+  }
+  .id-hero-content {
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    max-width: none;
+    padding: 0;
+  }
+  .id-avatar {
+    --avatar-size: 64px;
+    align-self: flex-start;
+  }
+  .id-name-row {
+    gap: var(--space-1) var(--space-2);
+  }
+  .id-name {
+    line-height: 1.2;
+  }
+  .id-rank-block {
+    width: 100%;
+    margin-left: 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-strong);
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .id-rank-chip {
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+  }
+  .id-rank-block .btn {
+    flex-shrink: 0;
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+  }
+  /* 23 Dec 2026: longer words (Russian, German) must still fit at 360 wide:
+     the chip gives up room first, then the button wraps. */
+  .id-rank-chip,
+  .id-rank-chip.skeleton {
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .id-rank-block .btn {
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .match-row {
+    grid-template-columns: 3px 1fr auto;
+  }
+  .match-row-mapicon {
+    display: none;
+  }
+  .match-row-score,
+  .match-row-kd {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .nav-item {
+    min-height: 44px;
+  }
+  .sidebar-collapse-btn {
+    width: 44px;
+    height: 44px;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "reviews.title": "Yorumlar | CS:GO Project",
+  "reviews.description": "Oyuncular CS:GO Project hakkında ne diyor: Discord'umuzda ve Trustpilot'ta bırakılan yorumlar, hepsi 5 yıldız üzerinden.",
+  "reviews.p1": "Yorumlar",
+  "reviews.h11": "Oyuncular ne diyor",
+  "reviews.p2": "Her yorum 5 yıldız üzerindendir. Puan, oyuncuların Discord'umuzda bıraktığı yorumları ve Trustpilot'takileri sayar; her yorum bir kez sayılır.",
+  "reviews.p3": "Puan yükleniyor...",
+  "reviews.h21": "Discord'da yorum bırak",
+  "reviews.p4": "Discord'umuzdaki leave-feedback kanalına git ve Leave a review'a bas. Yıldızını seç, birkaç kelime yaz, yorumun burada görünsün.",
+  "reviews.a1": "Discord'umuzu aç",
+  "reviews.h22": "Trustpilot'ta bizi değerlendir",
+  "reviews.p5": "Trustpilot hesabın var mı? Orada bırakacağın bir yorum yeni oyuncuların bizi bulmasına yardım eder ve bu sayfadaki puana da sayılır.",
+  "reviews.a2": "Trustpilot'ta yorum yaz",
+  "reviews.p6": "Destek",
+  "reviews.h23": "Desteğimiz ne kadar yardımcı",
+  "reviews.p7": "Discord'umuzdaki bir destek ticket'ı kapanınca, onu açan oyuncu aldığı yardımı 5 yıldız üzerinden puanlar. Ekip kendi ticket'larını puanlayamaz. Bu puanlar burada ayrı gösterilir ve yukarıdaki yorum puanına dahil değildir.",
+  "reviews.h24": "Discord'umuzdan yorumlar",
+  "reviews.button1": "Daha fazla yorum göster"
+}

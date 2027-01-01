@@ -1,0 +1,749 @@
+/* The looks of the inventory page. */
+
+.inventory-header {
+  /* Same stacking-context issue as .inventory-toolbar below: .reveal's
+     fade-in leaves a `transform` on this section once it's animated in,
+     which creates its own stacking context - without a z-index here that
+     beats the toolbar's, the currency dropdown (opened from inside this
+     section) paints underneath the toolbar section instead of over it,
+     no matter how high its own internal z-index is set. */
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.inventory-owner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  /* Flex items default to min-width:auto, which refuses to shrink below
+     the name's unwrapped intrinsic width - without this, a long owner
+     name (or, in the fallback case, a raw 17-digit SteamID64 when a
+     display name isn't available yet) pushes the card wider than the
+     viewport instead of wrapping. Same issue profile.css's
+     .profile-title-row h1 already handles for the equivalent heading there. */
+  min-width: 0;
+}
+.inventory-owner > div {
+  min-width: 0;
+}
+#inventoryOwnerName {
+  font-size: var(--fs-700);
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.inventory-owner-avatar {
+  display: block;
+  transition: box-shadow 150ms ease, transform 150ms ease;
+}
+.inventory-owner-avatar:hover,
+.inventory-owner-avatar:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-accent);
+  transform: translateY(-1px);
+}
+.inventory-owner-avatar img {
+  object-fit: cover;
+}
+
+.inventory-summary {
+  display: flex;
+  gap: var(--space-6);
+}
+.inventory-summary-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+.inventory-summary-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-600);
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+}
+.inventory-summary-label {
+  font-size: var(--fs-100);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-faint);
+}
+
+.inventory-currency-wrap {
+  position: relative;
+}
+.inventory-currency-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.inventory-currency-trigger:hover .inventory-summary-value,
+.inventory-currency-trigger:focus-visible .inventory-summary-value {
+  color: var(--color-accent);
+}
+.inventory-currency-trigger .inventory-summary-value {
+  transition: color 150ms ease;
+}
+#inventoryCurrencyCode {
+  color: var(--color-text-muted);
+}
+.inventory-currency-chevron {
+  display: inline-block;
+  font-size: 11px;
+  transition: transform 180ms ease;
+}
+.inventory-currency-trigger[aria-expanded="true"] .inventory-currency-chevron {
+  transform: rotate(180deg);
+}
+#inventoryCurrencyList {
+  width: 160px;
+}
+
+.inventory-toolbar {
+  /* .reveal's fade-in animation leaves a `transform` on this element, which
+     creates its own stacking context - without an explicit z-index here it
+     paints below the .inventory-grid tiles that come later in the DOM
+     (they get their own reveal-driven stacking contexts too), regardless of
+     the dropdown's own z-index, since that z-index only wins inside this
+     context. Lift the whole toolbar above the grid so the open dropdown
+     shows on top instead of behind it. */
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.inventory-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.inventory-filters-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.inventory-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 160px;
+}
+.inventory-search-wrap svg {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--color-text-faint);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.inventory-search-wrap .field-input {
+  padding-left: 40px;
+}
+.inventory-select {
+  width: 190px;
+  flex-shrink: 0;
+}
+/* The real <select id="inventorySort"> gets visually hidden by
+   .db-select--visually-hidden below and replaced with the custom dropdown
+   markup js/inventory.js builds next to it - a native select's open popup is
+   rendered by the OS/browser, not the page, so it can never be fully
+   themed. This is the same pattern the Skins page uses (js/csdb.js). */
+select.db-select--visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.inventory-toolbar-row .db-custom-select {
+  position: relative;
+  width: 250px;
+  margin-left: auto;
+}
+.db-custom-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  color: var(--color-text);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-300);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+.db-custom-select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.db-custom-select-trigger:hover {
+  border-color: var(--color-border-strong);
+}
+.db-custom-select-trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-accent-muted);
+}
+.db-custom-select-trigger[aria-expanded="true"] {
+  border-color: var(--color-accent);
+  border-radius: var(--radius-1) var(--radius-1) 0 0;
+}
+.db-custom-select-chevron {
+  flex-shrink: 0;
+  color: var(--color-text-faint);
+  font-size: 11px;
+  transition: transform 180ms ease;
+}
+.db-custom-select-trigger[aria-expanded="true"] .db-custom-select-chevron {
+  transform: rotate(180deg);
+}
+.db-custom-select-list {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 250px;
+  z-index: var(--z-dropdown);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-accent);
+  border-top: none;
+  border-radius: 0 0 var(--radius-1) var(--radius-1);
+  max-height: 260px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: var(--space-1);
+  box-shadow: var(--shadow-3);
+  animation: db-dropdown-in var(--duration-fast) var(--ease-decelerate);
+}
+/* The currency picker (#inventoryCurrencyList) reuses .db-custom-select-list
+   for its option styling but needs its own shape: its trigger
+   (.inventory-currency-trigger) is plain text with no border/background of
+   its own, not a boxed control like the toolbar's Category/Sort selects
+   this class was built for, so the "seamless continuation of a bordered
+   trigger" look (border-top: none, flush against it) read as a dropdown
+   with no connection to anything. Standalone floating menu instead - full
+   border + radius + a small gap above it - and sized to what's actually in
+   it (3-letter currency codes - CSUtil.CURRENCIES) rather than the generic
+   250px, which overhung left past the trigger's own edge far enough to
+   cover the Items stat next to it. */
+.inventory-currency-list {
+  width: 112px;
+  border-top: 1px solid var(--color-accent);
+  border-radius: var(--radius-1);
+  margin-top: var(--space-2);
+}
+@keyframes db-dropdown-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.db-custom-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-1);
+  font-size: var(--fs-300);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  box-sizing: border-box;
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+}
+.db-custom-select-option:hover {
+  background: var(--color-surface-hover);
+}
+.db-custom-select-option:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+.db-custom-select-option.is-selected {
+  background: var(--color-accent-muted);
+  color: var(--color-text);
+}
+.db-custom-select-check {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  flex-shrink: 0;
+}
+.db-custom-select-option.is-selected .db-custom-select-check {
+  opacity: 1;
+}
+.inventory-special {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  background: var(--color-bg-elevated);
+  flex-shrink: 0;
+}
+.inventory-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.inventory-checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+.inventory-checkbox-label:hover {
+  color: var(--color-text);
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+/* Invisible on purpose - js/inventory.js watches this with an
+   IntersectionObserver to know when to render the next batch of tiles,
+   it's not meant to be seen. */
+#inventoryLoadMoreSentinel {
+  height: 1px;
+}
+
+/* Placeholder tiles shown in #inventoryGrid while the /api/inventory fetch
+   is in flight (see renderSkeletonTiles in js/inventory.js) - roughly the
+   same footprint as a real .inventory-tile so the grid doesn't jump once
+   real tiles replace them. */
+.inventory-tile-skeleton {
+  aspect-ratio: 0.72;
+  border-radius: var(--radius-1);
+}
+
+.inventory-tile {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  transition: background-color 150ms ease;
+  /* Fades/slides each tile in on arrival instead of it just popping into
+     place. Unlike a scroll-triggered .reveal (see js/inventory.js), this
+     plays automatically the instant the tile is inserted - no
+     IntersectionObserver, no risk of tiles sitting invisible below the
+     fold. js/inventory.js sets --tile-delay per tile so a batch cascades
+     in rather than every tile animating on the same frame; --duration-slow
+     collapses to ~0 under prefers-reduced-motion (tokens.css), which
+     effectively disables the motion for that case.
+  */
+  animation: inventory-tile-in var(--duration-slow) var(--ease-decelerate) var(--tile-delay, 0ms) both;
+  /* This grid has no pagination - a large inventory renders every item's
+     tile (image, float bar, price, name) as real DOM nodes at once.
+     content-visibility skips layout/paint for tiles that are off-screen
+     until they're scrolled into view, which is where the real cost is for
+     a big inventory. contain-intrinsic-size is a rough placeholder size so
+     the scrollbar doesn't jump around before an off-screen tile has ever
+     actually been measured. */
+  content-visibility: auto;
+  contain-intrinsic-size: 180px 250px;
+}
+@keyframes inventory-tile-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.inventory-tile:hover,
+.inventory-tile:focus-visible {
+  background: var(--color-surface-hover);
+  outline: none;
+}
+
+.inventory-tile-image {
+  position: relative;
+  aspect-ratio: 1.15;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--tile-rarity, var(--color-accent)) 14%, transparent), transparent 70%),
+    var(--color-bg-elevated);
+  padding: var(--space-2);
+}
+.inventory-tile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.inventory-tile-image svg {
+  width: 34%;
+  height: 34%;
+  fill: none;
+  stroke: #e4ecfa;
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+/* Every applied sticker's own art, docked along the image's bottom edge -
+   same convention the Skins Database's table view already uses
+   (.db-table-applied-badge in csdb.css) and the one real CS marketplaces
+   (Steam, CSFloat, Buff) all share, rather than a count badge standing in
+   for them: showing WHICH stickers are on an item, not just how many,
+   needs no icon or label to explain itself either way. Each sticker gets
+   its own small dark chip (stickers render on a transparent background,
+   so without one they'd have no contrast against a bright patch of the
+   item's own artwork behind them). */
+.inventory-tile-stickers {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  right: 6px;
+  display: flex;
+  gap: 3px;
+}
+.inventory-tile-stickers img,
+.inventory-tile-stickers-fallback {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  background: rgba(4, 9, 18, 0.75);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.inventory-tile-stickers img {
+  object-fit: contain;
+  padding: 2px;
+}
+.inventory-tile-stickers-fallback {
+  display: block;
+}
+
+/* "Rank #1/#2/#3" - lowest float for this exact skin+phase across every
+   copy anyone on the server owns (server/lib/inventoryDb.js's
+   getFloatRanks()). Third design after two overlays on the image itself
+   (an icon pill that read as noise, then a corner ribbon that either
+   covered the artwork or shrank to an odd sliver) - given up on the image
+   overlay entirely. Lives as plain colored text next to wear on the tile
+   (.inventory-tile-wear) and as its own row in the detail modal's stats
+   grid, the same "color is the whole signal, no shape needed" idea as
+   .inventory-quality-tag's StatTrak/Souvenir text right above it. */
+.inventory-tile-rank {
+  margin-left: var(--space-1);
+  padding-left: var(--space-1);
+  border-left: 1px solid var(--color-border);
+  font-weight: var(--fw-bold);
+  color: var(--rank-color);
+}
+.inventory-tile-rank--gold { --rank-color: var(--color-warning); }
+.inventory-tile-rank--silver { --rank-color: #b7c2d6; }
+.inventory-tile-rank--bronze { --rank-color: #d3915e; }
+
+.inventory-tile-divider {
+  height: 3px;
+  background: var(--tile-rarity, var(--color-accent));
+  flex-shrink: 0;
+}
+
+.inventory-tile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+.inventory-tile-weapon {
+  font-size: var(--fs-100);
+  color: var(--color-text-faint);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.inventory-tile-name {
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-200);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* StatTrak/Souvenir prefix on the tile name and the detail modal's title -
+   colored inline text rather than a pill (csdb.css's .db-stattrak-badge/
+   .db-souvenir-badge aren't loaded on this page - see pageStylesheets in
+   views/pages/inventory.ejs - so this page keeps its own copy). */
+.inventory-quality-tag {
+  font-weight: var(--fw-bold);
+}
+.inventory-quality-tag--stattrak { color: var(--color-stattrak); }
+.inventory-quality-tag--souvenir { color: var(--color-warning); }
+.inventory-tile-float-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: 2px;
+}
+.inventory-tile-float-bar {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--float-gradient);
+}
+.inventory-tile-float-marker {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 10px;
+  background: #fff;
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.5);
+}
+.inventory-tile-float-value {
+  font-size: 11px;
+  color: var(--color-text-faint);
+  white-space: nowrap;
+}
+/* Wear + price sit together as the tile's "footer" - a hairline separator
+   above it (matching the reference mockup's price-row treatment) sets the
+   price apart from the name/wear metadata above, the same way a receipt
+   total is set apart from its line items.
+   flex-wrap: a high-value item's price (e.g. "£14,418.40") can be wider
+   than the wear label leaves room for on a narrow tile - it used to just
+   get clipped by .inventory-tile's own overflow:hidden with no wrap and no
+   shrink (flex items default to min-width:auto, so they never shrink below
+   their own content). Wrapping drops the price onto its own full-width
+   line instead; margin-left:auto on .inventory-tile-price keeps it right-
+   aligned there the same as when it shares the line with the wear label. */
+.inventory-tile-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--space-2);
+  margin-top: 4px;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+.inventory-tile-price {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-300);
+  color: var(--color-text);
+  white-space: nowrap;
+  margin-left: auto;
+}
+.inventory-tile-wear {
+  font-size: var(--fs-100);
+  color: var(--color-accent-hover);
+}
+
+/* Detail modal - reuses the shared .modal-backdrop/.modal-panel chrome from
+   components.css, this file only styles what's inside modalContent. */
+.inventory-detail-panel {
+  width: min(460px, 100%);
+}
+.inventory-detail-image {
+  aspect-ratio: 1;
+  max-width: 240px;
+  margin: 0 auto var(--space-4);
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--tile-rarity, var(--color-accent)) 20%, transparent), transparent 70%),
+    var(--color-bg-elevated);
+  border-radius: var(--radius-2);
+  border-bottom: 3px solid var(--tile-rarity, var(--color-accent));
+}
+.inventory-detail-image img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+}
+#inventoryDetailTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-500);
+  font-weight: var(--fw-bold);
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+.inventory-detail-sep {
+  color: var(--color-text-faint);
+  font-weight: var(--fw-regular);
+}
+.inventory-detail-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  text-align: center;
+}
+.inventory-detail-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.inventory-detail-label {
+  font-size: var(--fs-100);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-faint);
+}
+.inventory-detail-nametag {
+  margin-top: var(--space-4);
+  text-align: center;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+.inventory-detail-stickers {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.inventory-detail-sticker {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-1);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  display: grid;
+  place-items: center;
+}
+.inventory-detail-sticker img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+.inventory-detail-sticker-fallback {
+  width: 55%;
+  height: 55%;
+  fill: none;
+  stroke: var(--color-text-faint);
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.inventory-value-bar {
+  position: fixed;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  z-index: var(--z-modal-backdrop);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-1);
+  box-shadow: var(--shadow-2);
+}
+.inventory-value-bar-amount {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+.inventory-value-bar-count {
+  font-size: var(--fs-200);
+  color: var(--color-text-faint);
+}
+
+@media (max-width: 640px) {
+  .inventory-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+  .inventory-owner {
+    width: 100%;
+  }
+  .inventory-owner-avatar {
+    --avatar-size: 64px;
+  }
+  .inventory-summary {
+    width: 100%;
+    gap: 0;
+    padding: var(--space-3) 0;
+    border-block: 1px solid var(--color-border-strong);
+  }
+  .inventory-summary-stat {
+    flex: 1;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .inventory-currency-trigger {
+    align-items: flex-start;
+  }
+  .inventory-summary-value {
+    font-size: var(--fs-500);
+  }
+  #inventoryOwnerName {
+    font-size: 2.4rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  /* Search on its own line, the two lists side by side under it. */
+  .inventory-search-wrap {
+    flex: 1 1 100%;
+  }
+  .inventory-search-wrap .field-input {
+    font-size: 16px;
+  }
+  .inventory-toolbar-row .db-custom-select {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    margin-left: 0;
+  }
+  .inventory-toolbar-row .db-custom-select-list {
+    width: 100%;
+    min-width: 210px;
+  }
+  .inventory-toolbar-row .db-custom-select:not(:last-child) .db-custom-select-list {
+    right: auto;
+    left: 0;
+  }
+}
+
+/* 23 Dec 2026: item names stay in English, so in Arabic they read left to right
+   while still sitting on the right of the tile. */
+[dir="rtl"] .inventory-tile-weapon,
+[dir="rtl"] .inventory-tile-name {
+  unicode-bidi: plaintext;
+  text-align: right;
+}

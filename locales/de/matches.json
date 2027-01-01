@@ -1,0 +1,23 @@
+{
+  "matches.title": "Matches | CS:GO Project",
+  "matches.description": "Match-Verlauf bei CS:GO Project.",
+  "matches.p1": "Wettkampf",
+  "matches.h11": "Match-Verlauf",
+  "matches.arialabel1": "Match-Bereiche",
+  "matches.button1": "Match-Verlauf",
+  "matches.button2": "Demo-Bibliothek",
+  "matches.a1": "&larr; Zurück zum Profil",
+  "matches.arialabel2": "Nach Ergebnis filtern",
+  "matches.button3": "Alle",
+  "matches.button4": "Siege",
+  "matches.button5": "Niederlagen",
+  "matches.mapFilter": "Nach Map filtern",
+  "matches.span1": "Noch keine Demos",
+  "matches.span2": "Aufnahmen deiner Matches erscheinen hier, sobald sie verfügbar sind.",
+  "matches.js.noneTitle": "Keine Matches für diese Filter",
+  "matches.js.noneBody": "Probier ein anderes Ergebnis oder eine andere Map.",
+  "matches.js.clearFilters": "Filter zurücksetzen",
+  "matches.js.showing": "{from}–{to} von {total} Matches",
+  "matches.js.anyMap": "Jede Map",
+  "matches.js.loadFailed": "Deine Matches konnten nicht geladen werden - bitte versuch es noch einmal."
+}

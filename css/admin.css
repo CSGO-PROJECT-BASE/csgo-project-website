@@ -1,0 +1,548 @@
+/* .dashboard-main is `display: grid; gap: var(--space-5)` (app.css), so the
+   hero/tabs/panel stack below gets consistent spacing for free - no
+   per-section margin rules needed here, same as every other app page. */
+
+.admin-hero-lead {
+  color: var(--color-text-muted);
+  font-size: var(--fs-300);
+  max-width: 64ch;
+  margin-top: var(--space-2);
+}
+
+/* Icon chip above each summary number - same accent-tinted-box language as
+   the dashboard's stat tiles, layered onto the shared .ticker component
+   (components.css) without changing its other users (Profile's Stats tab). */
+.admin-ticker .ticker-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.admin-ticker-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--color-accent-muted);
+}
+.admin-ticker-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--color-accent-hover);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.admin-ticker .ticker-item.is-highlighted .admin-ticker-icon {
+  background: var(--color-danger-muted);
+}
+.admin-ticker .ticker-item.is-highlighted .admin-ticker-icon svg {
+  stroke: var(--color-danger);
+}
+
+/* Mirrors components.css's .matches-table-card (padding around a
+   .table-wrap) - not reused directly since the name is specific to the
+   Match History card it was built for. */
+.admin-panel-card {
+  padding: var(--space-5);
+}
+
+.admin-panel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+/* Groups the Audit Log tab's search box and Action Type dropdown into one
+   flex item so .admin-panel-toolbar's justify-content: space-between keeps
+   them together on the left with Export CSV pushed to the right, instead
+   of spacing all three evenly. */
+.admin-toolbar-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+#auditLogActionFilter {
+  width: auto;
+  min-width: 160px;
+}
+
+.admin-detail-cell {
+  max-width: 360px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Absolute date/time (dateCell() in js/admin.js) plus a short relative form
+   stacked underneath it, muted and a size down - same "how long ago" scan
+   pattern as the dashboard's recent-matches feed, just inline instead of a
+   separate element since these are dense table rows. */
+.admin-relative-time {
+  display: block;
+  color: var(--color-text-faint);
+  font-size: var(--fs-100);
+}
+
+/* Search input with an inset icon - same shape as leaderboard.css's
+   .leaderboard-search-wrap (built on the shared .field-input look from
+   components.css), kept local to this file since it isn't shared across
+   pages yet - .segmented only moved to components.css once a second page
+   actually needed it. */
+.admin-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 280px;
+  max-width: 100%;
+}
+.admin-search-wrap svg {
+  position: absolute;
+  left: var(--space-3);
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--color-text-faint);
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+.admin-search-wrap .field-input {
+  width: 100%;
+  padding-left: calc(var(--space-3) * 2 + 16px);
+}
+.admin-search-wrap .field-input::-webkit-search-cancel-button {
+  filter: invert(0.6);
+}
+
+/* Small unread-style count pill on the Reports tab button, same shape as
+   the sidebar's Chat nav-badge - only shown while summaryOpenReports > 0
+   (js/admin.js toggles [hidden]), so a quiet page doesn't carry a visible
+   "0" around forever. */
+.admin-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 5px;
+  margin-left: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-danger);
+  color: var(--color-text-on-accent);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-100);
+  font-weight: var(--fw-bold);
+  vertical-align: middle;
+}
+
+.admin-subheading {
+  font-size: var(--fs-400);
+  margin-bottom: var(--space-4);
+}
+.admin-panel-card + .admin-panel-card {
+  margin-top: var(--space-5);
+}
+
+.admin-lookup-search {
+  margin-bottom: var(--space-4);
+}
+
+/* Closes the open dossier and returns to a blank search state (js/admin.js's
+   clearPlayerLookup) - sits above the dossier header so there's always a
+   way back to search without reloading the page. */
+.admin-dossier-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding-inline: var(--space-2);
+}
+.admin-dossier-back svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Name link + "open in Player Lookup" icon button (Audit Log/Reports -
+   nameCellWithLookup in js/admin.js). Always visible rather than a
+   hover-reveal - this page's tables are scanned top to bottom, not
+   hovered row by row, so a hidden-by-default action would mostly go
+   unused. */
+.admin-name-lookup-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.admin-lookup-jump-btn {
+  width: 24px;
+  height: 24px;
+}
+.admin-lookup-jump-btn svg {
+  width: 12px;
+  height: 12px;
+}
+@media (pointer: coarse) {
+  /* 24x24 is far under the 44x44 touch minimum and this button sits inline
+     next to name links in dense audit/report rows - trivially mis-tapped
+     on a phone. Grow it on coarse pointers only so the desktop density
+     stays. */
+  .admin-lookup-jump-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .admin-lookup-jump-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.admin-lookup-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.admin-lookup-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-1);
+  color: var(--color-text);
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+.admin-lookup-result-item:hover,
+.admin-lookup-result-item:focus-visible {
+  background: var(--color-surface-hover);
+}
+
+/* System tab - DB pool / integration status (server/lib/dbHealth.js,
+   js/admin.js's loadSystemHealth). Reuses components.css's .badge--success/
+   --warning/--danger/--neutral for the state pill itself rather than
+   inventing new colors - "reachable"/"unreachable"/"not configured" is the
+   same kind of status language a badge already exists for. */
+.admin-panel-toolbar .admin-subheading {
+  margin-bottom: 0;
+}
+.admin-health-lead {
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+  max-width: 72ch;
+  margin: calc(-1 * var(--space-2)) 0 var(--space-4);
+}
+.admin-health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+.admin-health-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+}
+.admin-health-row-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.admin-health-row-label span:first-child {
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-200);
+}
+.admin-health-row-latency {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-100);
+  color: var(--color-text-faint);
+}
+.admin-health-row-error {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-100);
+  color: var(--color-danger);
+  max-width: 30ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.admin-health-checked {
+  margin-top: var(--space-4);
+  color: var(--color-text-faint);
+  font-size: var(--fs-100);
+}
+
+.admin-lookup-dossier {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+.admin-dossier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.admin-dossier-name {
+  font-size: var(--fs-500);
+  margin-bottom: var(--space-1);
+}
+.admin-dossier-meta {
+  color: var(--color-text-faint);
+  font-size: var(--fs-200);
+}
+.admin-dossier-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.admin-dossier-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.admin-dossier-stat-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-500);
+  color: var(--color-text);
+}
+.admin-dossier-stat-label {
+  display: block;
+  margin-top: var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--fs-100);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-text-faint);
+}
+.admin-dossier-section h3 {
+  font-size: var(--fs-300);
+  margin-bottom: var(--space-3);
+}
+.admin-dossier-section + .admin-dossier-section {
+  margin-top: var(--space-6);
+}
+
+/* Hidden detail row toggled open by the Trades tab's "View Items" button
+   (js/admin.js's toggleTradeItems) - lives as a sibling <tr> rather than a
+   popover so it reflows the table naturally and needs no positioning
+   logic. */
+.admin-trade-items-row td {
+  background: var(--color-bg-elevated);
+  padding: var(--space-4);
+}
+
+/* Real wallet cash either side put into the trade (js/admin.js's
+   tradeCashHtml) - sits above the item flow groups it paid for, in its own
+   callout so it doesn't read as just another line of plain text next to
+   real structured item data. Absent entirely for the large majority of
+   trades that never involved money. */
+.admin-trade-cash {
+  margin-bottom: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-success-muted);
+  border: 1px solid color-mix(in srgb, var(--color-success) 35%, var(--color-border));
+  border-radius: var(--radius-1);
+  font-size: var(--fs-200);
+  color: var(--color-text-muted);
+}
+.admin-trade-cash strong {
+  color: var(--color-text);
+  font-weight: var(--fw-medium);
+}
+
+/* One trade can move items in one direction only (a straight gift) or both
+   (an actual swap) - js/admin.js's groupTradeItemsByDirection splits the
+   flat item list into one .admin-trade-flow-group per direction that
+   actually occurred, so a one-directional trade renders one group, not an
+   empty/misleading second one. */
+.admin-trade-flow-group + .admin-trade-flow-group {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+.admin-trade-flow-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-200);
+  color: var(--color-text-muted);
+}
+.admin-trade-flow-heading a {
+  color: var(--color-text);
+  font-weight: var(--fw-medium);
+}
+.admin-trade-flow-heading svg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--color-text-faint);
+}
+.admin-trade-flow-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-100);
+  color: var(--color-text-faint);
+}
+
+/* Item cards for that detail row - same anatomy as .inventory-tile on the
+   Inventory page (css/inventory.css), just denser: smaller image, no
+   stattrak/sticker badges or float bar. Reused as its own recipe rather
+   than sharing the class directly since this page doesn't load
+   inventory.css and a trade card carries different info than an inventory
+   tile. No per-card From -> To line - that's said once in the group's own
+   heading above (.admin-trade-flow-heading), not repeated per card. */
+.admin-trade-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--space-3);
+}
+.admin-trade-item-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  overflow: hidden;
+}
+.admin-trade-item-image {
+  position: relative;
+  aspect-ratio: 1.15;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--tile-rarity, var(--color-accent)) 16%, transparent), transparent 70%),
+    var(--color-bg-elevated);
+  padding: var(--space-2);
+}
+/* dedupeTradeItems collapses N identical items into one card - this is the
+   only remaining sign there were actually N of them, not just 1. */
+.admin-trade-item-qty {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  background: rgba(4, 9, 18, 0.75);
+  border: 1px solid var(--color-border);
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(4px);
+}
+.admin-trade-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.admin-trade-item-image svg {
+  width: 32%;
+  height: 32%;
+  fill: none;
+  stroke: #e4ecfa;
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+.admin-trade-item-divider {
+  height: 3px;
+  background: var(--tile-rarity, var(--color-accent));
+  flex-shrink: 0;
+}
+.admin-trade-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+.admin-trade-item-name {
+  font-size: var(--fs-200);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Item swatch shared by the Trades detail table and Market Sales - same
+   recipe as csdb.css's .db-item-swatch (rarity-tinted radial glow behind
+   the item's own artwork, diamond glyph fallback), just sized down for a
+   table cell instead of the Skins Database's browsing grid. */
+.admin-item-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.admin-item-swatch {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-1);
+  background-image: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--rarity-color, var(--color-accent)) 24%, transparent), transparent 65%);
+}
+.admin-item-swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.admin-item-swatch svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+.admin-item-cell span {
+  color: var(--color-text);
+  font-weight: var(--fw-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .admin-panel-toolbar {
+    align-items: stretch;
+  }
+  .admin-toolbar-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .admin-search-wrap,
+  #auditLogActionFilter {
+    width: 100%;
+  }
+}

@@ -1,0 +1,383 @@
+/* The looks of the chat with friends. */
+
+.chat-content {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  padding: 0;
+  overflow: hidden;
+  height: calc(100vh - 90px);
+}
+
+.chat-sidebar {
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(45, 127, 255, 0.35) transparent;
+}
+.chat-sidebar::-webkit-scrollbar {
+  display: block;
+  width: 8px;
+}
+.chat-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(45, 127, 255, 0.35);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.chat-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 127, 255, 0.55);
+  background-clip: padding-box;
+}
+
+.chat-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+.chat-mute-btn.is-muted {
+  color: var(--color-accent-hover);
+  border-color: var(--color-accent-border);
+}
+
+.chat-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-list .reveal:nth-child(2) {
+  animation-delay: 30ms;
+}
+.chat-list .reveal:nth-child(3) {
+  animation-delay: 60ms;
+}
+.chat-list .reveal:nth-child(4) {
+  animation-delay: 90ms;
+}
+.chat-list .reveal:nth-child(5) {
+  animation-delay: 120ms;
+}
+.chat-list .reveal:nth-child(6) {
+  animation-delay: 150ms;
+}
+.chat-list .reveal:nth-child(7) {
+  animation-delay: 180ms;
+}
+.chat-list .reveal:nth-child(8) {
+  animation-delay: 210ms;
+}
+
+.chat-thread {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  border-left: 3px solid transparent;
+  text-align: left;
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+.chat-thread:hover {
+  background: var(--color-surface-hover);
+}
+.chat-thread.is-active {
+  background: var(--color-accent-muted);
+  border-left-color: var(--color-accent);
+}
+
+/* Real online-status dot (chatDb.js now selects players.last_seen_at
+   alongside each conversation) - same affordance/timing window as the
+   Friends page's own online dot. */
+.thread-avatar,
+.room-avatar {
+  position: relative;
+}
+.thread-avatar-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-success);
+  /* .chat-sidebar's resting background (.card's surface color) - the
+     .room-avatar copy of this dot sits on .chat-room-header's own
+     bg-elevated background instead, so it overrides just the border. */
+  border: 2px solid var(--color-surface);
+}
+.room-avatar .thread-avatar-dot {
+  border-color: var(--color-bg-elevated);
+}
+
+.thread-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.thread-name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.thread-name-row strong {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+}
+.thread-time {
+  font-size: var(--fs-100);
+  color: var(--color-text-faint);
+  flex-shrink: 0;
+}
+.thread-subtitle {
+  font-size: var(--fs-200);
+  color: var(--color-text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.thread-name,
+.chat-room-meta h2 {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-room-meta,
+.chat-room-meta > div {
+  min-width: 0;
+}
+.thread-preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.chat-unread-badge {
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 6px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  text-align: center;
+  border-radius: var(--radius-full);
+}
+
+.chat-room {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-room::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, var(--color-surface-alt) 64%);
+  pointer-events: none;
+}
+
+.chat-room-header,
+.chat-messages,
+.chat-connection-notice,
+.chat-input-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.chat-room-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+}
+.chat-room-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.chat-room-meta h2 {
+  font-size: var(--fs-400);
+  margin-top: var(--space-1);
+}
+.chat-room-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+.chat-room-actions svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.chat-messages .reveal:nth-child(2) {
+  animation-delay: 40ms;
+}
+.chat-messages .reveal:nth-child(3) {
+  animation-delay: 80ms;
+}
+.chat-messages .reveal:nth-child(4) {
+  animation-delay: 120ms;
+}
+.chat-messages .reveal:nth-child(5) {
+  animation-delay: 160ms;
+}
+.chat-messages .reveal:nth-child(6) {
+  animation-delay: 200ms;
+}
+
+.message-row {
+  display: flex;
+}
+/* A long web address wraps instead of running off the side. */
+.message-row .chat-bubble {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.chat-back-btn {
+  display: none;
+}
+.message-row.outgoing {
+  justify-content: flex-end;
+}
+
+.chat-thread-empty {
+  text-align: center;
+  color: var(--color-text-faint);
+  margin-top: var(--space-6);
+}
+
+.chat-input-panel {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+}
+.chat-input {
+  flex: 1;
+}
+.chat-input:disabled {
+  opacity: 0.6;
+}
+
+/* Small, unobtrusive note above the composer for a failed background poll
+   ("having trouble reconnecting") - stays out of the way otherwise, not a
+   blocking error, just a quiet status line. */
+.chat-connection-notice {
+  padding: var(--space-2) var(--space-5) 0;
+  font-size: var(--fs-100);
+  color: var(--color-text-faint);
+}
+
+/* Error variant of the shared .empty-state - conversation-load and
+   message-load failures that should persist (with a retry action) after
+   the matching toast fades, rather than leaving the panel silently blank. */
+.empty-state--error .empty-state-title {
+  color: var(--color-danger);
+}
+
+#chatConversationsError {
+  padding: var(--space-6) var(--space-4);
+}
+
+@media (max-width: 1024px) {
+  .chat-content {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  /* One thing at a time: the whole page is the list of conversations, or the
+     conversation that was tapped (.is-room-open, js/chat.js), with a back
+     button. Sharing the page left room for a single name in the list. */
+  .chat-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .chat-sidebar {
+    border-right: none;
+  }
+  .chat-room {
+    display: none;
+    min-height: 0;
+  }
+  .chat-content.is-room-open .chat-sidebar {
+    display: none;
+  }
+  .chat-content.is-room-open .chat-room {
+    display: flex;
+  }
+  .chat-messages {
+    min-height: 0;
+  }
+  .chat-back-btn {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+  }
+  .chat-room-header {
+    justify-content: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+  }
+  .chat-room-header .label {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .chat-page {
+    padding: 0;
+  }
+  .chat-content {
+    height: calc(100dvh - 61px - 64px - env(safe-area-inset-bottom, 0px));
+    border: none;
+    border-radius: 0;
+  }
+  .chat-thread {
+    min-height: 64px;
+  }
+  .chat-messages {
+    padding: var(--space-4);
+  }
+  .chat-input-panel {
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+  .message-row .chat-bubble {
+    max-width: 84%;
+  }
+  /* Text inputs under 16px trigger iOS zoom on focus - keep the composer
+     at the readable minimum so tapping it doesn't zoom the page. */
+  .chat-input {
+    font-size: 16px;
+  }
+}

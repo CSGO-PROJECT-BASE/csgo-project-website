@@ -1,0 +1,101 @@
+/* Shop page (views/pages/shop.ejs, was the Donations page until 27 Sep 2026). Built from the same tokens/
+   components every other app page uses (css/tokens.css, css/components.css)
+   - .hero, .card, .btn, .label are all shared, not redefined here. This file
+   adds the intro card's title and description, and the Patreon boxes. The old
+   payment form's styles were taken out on 19 Dec 2026. */
+
+/* ---------- Intro card ---------- */
+/* .hero-wedge/.hero-lines/.hero-glow (see EJS) are absolutely positioned and
+   expect their parent to clip them, same as .hero itself provides
+   (css/components.css) - .card alone doesn't set position/overflow, so this
+   card needs its own copy of just those two rules to host the same
+   decorative texture the hero banner above it uses. */
+.donation-intro {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Same title/description treatment as .project-title/.project-description
+   (css/project.css) - defined here instead of just reusing those class
+   names, because this page never loads project.css at all (only app.css +
+   this file - see pageStylesheets in the head include above). Borrowing
+   project.css's classes without loading that stylesheet left the heading
+   completely unstyled and the description with no max-width, which is
+   exactly why it was stretching edge-to-edge instead of wrapping. */
+.donation-hero-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-600);
+  margin-bottom: var(--space-3);
+}
+.donation-hero-description {
+  color: var(--color-text-muted);
+  max-width: 60ch;
+}
+
+/* Text on the left, the monthly-goal readout docked to the right - the
+   first thing on the page that isn't scene-setting copy is now "here's the
+   goal", not something you find after scrolling past two more cards. Stacks
+   on narrow screens (below), same as the trust row already did. */
+.donation-hero-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-7);
+}
+.donation-hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Below this, the hero's text and the monthly-goal readout stack instead of
+   sitting side by side - at ~760px there isn't room for both without
+   squeezing the description down to a couple of words per line. */
+@media (max-width: 760px) {
+  .donation-hero-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-5);
+  }
+
+}
+
+/* ---- Patreon (18 Nov 2026): the Shop page sends players to Patreon ------- */
+.patreon-tiers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  margin-block: var(--space-5);
+}
+@media (min-width: 760px) {
+  .patreon-tiers { grid-template-columns: 1fr 1fr; }
+}
+.patreon-tier,
+.patreon-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-6);
+}
+.patreon-link { margin-block-end: var(--space-5); }
+.patreon-tier--plus { border-color: var(--color-warning, #d9a441); }
+.patreon-tier__name,
+.patreon-link__title { margin: 0; font-size: var(--fs-600, 2.4rem); }
+.patreon-tier__price { margin: 0; font-size: var(--fs-500, 2rem); font-weight: 700; color: var(--color-text); }
+.patreon-tier__price span { font-size: var(--fs-300); font-weight: 400; color: var(--color-text-muted); }
+.patreon-tier__body,
+.patreon-link__body { margin: 0; color: var(--color-text-muted); }
+.patreon-link__body { color: var(--color-text); }
+.patreon-link__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.patreon-link__small { margin: 0; font-size: var(--fs-300); color: var(--color-text-muted); }
+.patreon-notice {
+  margin-block: var(--space-5) 0;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text);
+}
+.patreon-notice--good { border-color: var(--color-success, #3fb97a); }
+.patreon-notice--warn { border-color: var(--color-warning, #d9a441); }
+.patreon-notice--bad { border-color: var(--color-danger, #d8576b); }

@@ -1,0 +1,23 @@
+{
+  "matches.title": "Partidas | CS:GO Project",
+  "matches.description": "Histórico de partidas do CS:GO Project.",
+  "matches.p1": "Compita",
+  "matches.h11": "Histórico de partidas",
+  "matches.arialabel1": "Seções de partidas",
+  "matches.button1": "Histórico de partidas",
+  "matches.button2": "Biblioteca de demos",
+  "matches.a1": "&larr; Voltar ao perfil",
+  "matches.arialabel2": "Filtrar por resultado",
+  "matches.button3": "Todas",
+  "matches.button4": "Vitórias",
+  "matches.button5": "Derrotas",
+  "matches.mapFilter": "Filtrar por mapa",
+  "matches.span1": "Nenhuma demo ainda",
+  "matches.span2": "As gravações de demo das suas partidas vão aparecer aqui quando estiverem disponíveis.",
+  "matches.js.noneTitle": "Nenhuma partida corresponde a estes filtros",
+  "matches.js.noneBody": "Tente outro resultado ou mapa.",
+  "matches.js.clearFilters": "Limpar filtros",
+  "matches.js.showing": "Mostrando {from}–{to} de {total} partidas",
+  "matches.js.anyMap": "Qualquer mapa",
+  "matches.js.loadFailed": "Não foi possível carregar suas partidas. Tente de novo."
+}

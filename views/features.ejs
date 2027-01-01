@@ -1,0 +1,249 @@
+<%# Every feature on one page. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('partials/head', { ogCard: 'features', title: t('features.title'), description: t('features.description'), pageStylesheets: ['styles.css', 'features-page.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+<%- include('partials/marketing-header') %>
+
+  <main id="main">
+    <div class="features-page">
+      <div class="container">
+        <div class="features-page__top">
+          <p class="label reveal"><%- th('features.p1') %></p>
+          <h1 class="reveal"><%- th('features.h11') %></h1>
+          <p class="features-page__lead reveal"><%- th('features.p2') %></p>
+        </div>
+
+        <nav class="features-jump" aria-label="<%= t('features.arialabel1') %>">
+          <a href="#modes"><%- th('features.a1') %></a>
+          <a href="#ranks"><%- th('features.a2') %></a>
+          <a href="#stats"><%- th('features.a3') %></a>
+          <a href="#warmup"><%- th('features.a4') %></a>
+          <a href="#game"><%- th('features.a5') %></a>
+          <a href="#launcher"><%- th('features.a6') %></a>
+          <a href="#skins"><%- th('features.a7') %></a>
+          <a href="#fair-play"><%- th('features.a8') %></a>
+          <a href="#members"><%- th('features.a9') %></a>
+          <a href="#discord"><%- th('features.a10') %></a>
+          <a href="#website"><%- th('features.a11') %></a>
+        </nav>
+
+        <section class="features-section" id="modes" aria-labelledby="modes-title">
+          <div class="features-section__head">
+            <h2 id="modes-title"><%- th('features.h21') %></h2>
+            <p><%- th('features.p3') %></p>
+          </div>
+          <div class="features-list">
+            <article class="feature-item"><h3><%- th('features.h31') %></h3><p><%- th('features.p4') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h32') %></h3><p><%- th('features.p5') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h33') %></h3><p><%- th('features.p6') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h34') %></h3><p><%- th('features.p7') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h35') %></h3><p><%- th('features.p8') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h36') %></h3><p><%- th('features.p9') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h37') %></h3><p><%- th('features.p10') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h38') %></h3><p><%- th('features.p11') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h39') %></h3><p><%- th('features.p12') %></p></article>
+          </div>
+        </section>
+        <section class="features-section" id="ranks" aria-labelledby="ranks-title">
+          <div class="features-section__head">
+            <h2 id="ranks-title"><%- th('features.h22') %></h2>
+            <p><%- th('features.p13') %></p>
+          </div>
+          <div class="features-list">
+            <article class="feature-item"><h3><%- th('features.h310') %></h3><p><%- th('features.p14') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h311') %></h3><p><%- th('features.p15') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h312') %></h3><p><%- th('features.p16') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h313') %></h3><p><%- th('features.p17') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h314') %></h3><p><%- th('features.p18') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h315') %></h3><p><%- th('features.p19') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h316') %></h3><p><%- th('features.p20') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h317') %></h3><p><%- th('features.p21') %></p></article>
+          </div>
+        </section>
+        <section class="features-section" id="stats" aria-labelledby="stats-title">
+          <div class="features-section__head">
+            <h2 id="stats-title"><%- th('features.h23') %></h2>
+            <p><%- th('features.p22') %></p>
+          </div>
+          <div class="features-list">
+            <article class="feature-item"><h3><%- th('features.h318') %></h3><p><%- th('features.p23') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h319') %></h3><p><%- th('features.p24') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h320') %></h3><p><%- th('features.p25') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h321') %></h3><p><%- th('features.p26') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h322') %></h3><p><%- th('features.p27') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h323') %></h3><p><%- th('features.p28') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h324') %></h3><p><%- th('features.p29') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h325') %></h3><p><%- th('features.p30') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h326') %></h3><p><%- th('features.p31') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h327') %></h3><p><%- th('features.p32') %></p></article>
+          </div>
+        </section>
+        <section class="features-section" id="warmup" aria-labelledby="warmup-title">
+          <div class="features-section__head">
+            <h2 id="warmup-title"><%- th('features.h24') %></h2>
+            <p><%- th('features.p33') %></p>
+          </div>
+          <div class="features-list">
+            <article class="feature-item"><h3><%- th('features.h328') %></h3><p><%- th('features.p34') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h329') %></h3><p><%- th('features.p35') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h330') %></h3><p><%- th('features.p36') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h331') %></h3><p><%- th('features.p37') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h332') %></h3><p><%- th('features.p38') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h333') %></h3><p><%- th('features.p39') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h334') %></h3><p><%- th('features.p40') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h335') %></h3><p><%- th('features.p41') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h336') %></h3><p><%- th('features.p42') %></p></article>
+          </div>
+        </section>
+        <section class="features-section" id="game" aria-labelledby="game-title">
+          <div class="features-section__head">
+            <h2 id="game-title"><%- th('features.h25') %></h2>
+            <p><%- th('features.p43') %></p>
+          </div>
+          <div class="features-list">
+            <article class="feature-item"><h3><%- th('features.h337') %></h3><p><%- th('features.p44') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h338') %></h3><p><%- th('features.p45') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h339') %></h3><p><%- th('features.p46') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h340') %></h3><p><%- th('features.p47') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h341') %></h3><p><%- th('features.p48') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h342') %></h3><p><%- th('features.p49') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h343') %></h3><p><%- th('features.p50') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h344') %></h3><p><%- th('features.p51') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h345') %></h3><p><%- th('features.p52') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h346') %></h3><p><%- th('features.p53') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h347') %></h3><p><%- th('features.p54') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h348') %></h3><p><%- th('features.p55') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h349') %></h3><p><%- th('features.p56') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h350') %></h3><p><%- th('features.p57') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h351') %></h3><p><%- th('features.p58') %></p></article>
+          </div>
+        </section>
+        <section class="features-section" id="launcher" aria-labelledby="launcher-title">
+          <div class="features-section__head">
+            <h2 id="launcher-title"><%- th('features.h26') %></h2>
+            <p><%- th('features.p59') %></p>
+          </div>
+          <div class="features-list">
+            <article class="feature-item"><h3><%- th('features.h352') %></h3><p><%- th('features.p60') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h353') %></h3><p><%- th('features.p61') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h354') %></h3><p><%- th('features.p62') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h355') %></h3><p><%- th('features.p63') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h356') %></h3><p><%- th('features.p64') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h357') %></h3><p><%- th('features.p65') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h358') %></h3><p><%- th('features.p66') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h359') %></h3><p><%- th('features.p67') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h360') %></h3><p><%- th('features.p68') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h361') %></h3><p><%- th('features.p69') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h362') %></h3><p><%- th('features.p70') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h363') %></h3><p><%- th('features.p71') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h364') %></h3><p><%- th('features.p72') %></p></article>
+          </div>
+        </section>
+        <section class="features-section" id="skins" aria-labelledby="skins-title">
+          <div class="features-section__head">
+            <h2 id="skins-title"><%- th('features.h27') %></h2>
+            <p><%- th('features.p73') %></p>
+          </div>
+          <div class="features-list">
+            <article class="feature-item"><h3><%- th('features.h365') %></h3><p><%- th('features.p74') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h366') %></h3><p><%- th('features.p75') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h367') %></h3><p><%- th('features.p76') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h368') %></h3><p><%- th('features.p77') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h369') %></h3><p><%- th('features.p78') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h370') %></h3><p><%- th('features.p79') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h371') %></h3><p><%- th('features.p80') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h372') %></h3><p><%- th('features.p81') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h373') %></h3><p><%- th('features.p82') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h374') %></h3><p><%- th('features.p83') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h375') %></h3><p><%- th('features.p84') %></p></article>
+          </div>
+        </section>
+        <section class="features-section" id="fair-play" aria-labelledby="fair-play-title">
+          <div class="features-section__head">
+            <h2 id="fair-play-title"><%- th('features.h28') %></h2>
+            <p><%- th('features.p85') %></p>
+          </div>
+          <div class="features-list">
+            <article class="feature-item"><h3><%- th('features.h377') %></h3><p><%- th('features.p87') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h378') %></h3><p><%- th('features.p88') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h379') %></h3><p><%- th('features.p89') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h380') %></h3><p><%- th('features.p90') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h381') %></h3><p><%- th('features.p91') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h382') %></h3><p><%- th('features.p92') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h383') %></h3><p><%- th('features.p93') %></p></article>
+          </div>
+        </section>
+        <section class="features-section" id="members" aria-labelledby="members-title">
+          <div class="features-section__head">
+            <h2 id="members-title"><%- th('features.h29') %></h2>
+            <p><%- th('features.p94') %></p>
+          </div>
+          <div class="features-list">
+            <article class="feature-item"><h3><%- th('features.h384') %></h3><p><%- th('features.p95') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h385') %></h3><p><%- th('features.p96') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h386') %></h3><p><%- th('features.p97') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h387') %></h3><p><%- th('features.p98') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h388') %></h3><p><%- th('features.p99') %></p></article>
+          </div>
+        </section>
+        <section class="features-section" id="discord" aria-labelledby="discord-title">
+          <div class="features-section__head">
+            <h2 id="discord-title"><%- th('features.h210') %></h2>
+            <p><%- th('features.p100') %></p>
+          </div>
+          <div class="features-list">
+            <article class="feature-item"><h3><%- th('features.h389') %></h3><p><%- th('features.p101') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h390') %></h3><p><%- th('features.p102') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h391') %></h3><p><%- th('features.p103') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h392') %></h3><p><%- th('features.p104') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h393') %></h3><p><%- th('features.p105') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h394') %></h3><p><%- th('features.p106') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h395') %></h3><p><%- th('features.p107') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h396') %></h3><p><%- th('features.p108') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h397') %></h3><p><%- th('features.p109') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h398') %></h3><p><%- th('features.p110') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h399') %></h3><p><%- th('features.p111') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h3100') %></h3><p><%- th('features.p112') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h3101') %></h3><p><%- th('features.p113') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h3102') %></h3><p><%- th('features.p114') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h3103') %></h3><p><%- th('features.p115') %></p></article>
+          </div>
+        </section>
+        <section class="features-section" id="website" aria-labelledby="website-title">
+          <div class="features-section__head">
+            <h2 id="website-title"><%- th('features.h211') %></h2>
+            <p><%- th('features.p116') %></p>
+          </div>
+          <div class="features-list">
+            <article class="feature-item"><h3><%- th('features.h3104') %></h3><p><%- th('features.p117') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h3105') %></h3><p><%- th('features.p118') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h3106') %></h3><p><%- th('features.p119') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h3107') %></h3><p><%- th('features.p120') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h3108') %></h3><p><%- th('features.p121') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h3109') %></h3><p><%- th('features.p122') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h3110') %></h3><p><%- th('features.p123') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h3111') %></h3><p><%- th('features.p124') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h3112') %></h3><p><%- th('features.p125') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h3113') %></h3><p><%- th('features.p126') %></p></article>
+            <article class="feature-item"><h3><%- th('features.h3114') %></h3><p><%- th('features.p127') %></p></article>
+          </div>
+        </section>
+
+        <div class="features-cta">
+          <a href="<%= localHref('/assets/downloads/CsgoProjectInstaller.exe') %>" download class="btn btn--primary btn--lg"><%- th('features.a12') %></a>
+          <a href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--lg"><%- th('features.a13') %></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<%- include('partials/footer') %>
+
+<%- include('partials/scripts', { scripts: ['auth.js', 'user.js', 'reveal.js', 'script.js'] }) %>
+</body>
+</html>

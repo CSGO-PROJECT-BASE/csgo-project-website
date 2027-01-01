@@ -1,0 +1,183 @@
+<%# Staff page, made by hand, English only. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('../partials/head', { title: 'Admin | CS:GO Project', description: 'CS:GO Project admin dashboard.', pageStylesheets: ['app.css', 'admin.css'], noindex: true }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+<%- include('../partials/app-sidebar', { active: active }) %>
+
+    <main id="main" class="dashboard-main admin-page">
+      <section class="page-head reveal" aria-label="Admin dashboard">
+        <div>
+          <p class="label">Staff Only</p>
+          <h1>Admin</h1>
+          <p class="admin-hero-lead">Audit log, player reports, bans, and invite codes - read from the same tables the game's own admin tooling writes to.</p>
+        </div>
+      </section>
+
+      <div class="ticker admin-ticker reveal">
+        <div class="ticker-item is-highlighted">
+          <span class="admin-ticker-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg></span>
+          <span class="ticker-value num" id="summaryOpenReports">–</span>
+          <span class="ticker-label">Open Reports</span>
+        </div>
+        <div class="ticker-item">
+          <span class="admin-ticker-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg></span>
+          <span class="ticker-value num" id="summaryActionsToday">–</span>
+          <span class="ticker-label">Actions Today</span>
+        </div>
+        <div class="ticker-item">
+          <span class="admin-ticker-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg></span>
+          <span class="ticker-value num" id="summaryActiveSessions">–</span>
+          <span class="ticker-label">Active Now</span>
+        </div>
+      </div>
+
+      <!-- Not built here (deliberately): spawning items. admin_whitelist
+           already has a can_spawn_items column for a future version of
+           this, but that stays in the game's own admin tooling for now. -->
+      <div class="tabs tabs--pill admin-tabs" role="tablist" aria-label="Admin sections">
+        <button role="tab" id="admin-tab-audit" aria-selected="true" aria-controls="admin-panel-audit" type="button">Audit Log</button>
+        <button role="tab" id="admin-tab-reports" aria-selected="false" aria-controls="admin-panel-reports" type="button">Reports<span class="admin-tab-badge" id="reportsTabBadge" hidden></span></button>
+        <button role="tab" id="admin-tab-trades" aria-selected="false" aria-controls="admin-panel-trades" type="button">Trades</button>
+        <button role="tab" id="admin-tab-lookup" aria-selected="false" aria-controls="admin-panel-lookup" type="button">Player Lookup</button>
+        <button role="tab" id="admin-tab-system" aria-selected="false" aria-controls="admin-panel-system" type="button">System<span class="admin-tab-badge" id="systemTabBadge" hidden>!</span></button>
+      </div>
+
+      <div id="admin-panel-audit" role="tabpanel" aria-labelledby="admin-tab-audit" tabindex="0">
+        <div class="card admin-panel-card">
+          <div class="admin-panel-toolbar">
+            <div class="admin-toolbar-filters">
+              <div class="admin-search-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
+                <input type="search" id="auditLogSearch" class="field-input" placeholder="Filter by actor, target, or action…" autocomplete="off">
+              </div>
+              <select id="auditLogActionFilter" class="field-input" aria-label="Filter by action type">
+                <option value="">All Actions</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" id="exportAuditLogBtn">Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="auditLogTable">
+              <caption class="sr-only">Recent admin actions</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Action</th>
+                  <th scope="col">Actor</th>
+                  <th scope="col">Target</th>
+                  <th scope="col">Detail</th>
+                  <th scope="col" class="num">When</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="admin-panel-reports" role="tabpanel" aria-labelledby="admin-tab-reports" tabindex="0" hidden>
+        <div class="card admin-panel-card">
+          <div class="admin-panel-toolbar">
+            <div class="segmented" id="reportsFilter" role="group" aria-label="Filter reports">
+              <button type="button" class="segmented-btn is-active" data-reports-filter="open">Open</button>
+              <button type="button" class="segmented-btn" data-reports-filter="all">All</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="reportsTable">
+              <caption class="sr-only">Player reports</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Reporter</th>
+                  <th scope="col">Subject</th>
+                  <th scope="col">Reason</th>
+                  <th scope="col" class="num">Reported</th>
+                  <th scope="col">Status</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="admin-panel-trades" role="tabpanel" aria-labelledby="admin-tab-trades" tabindex="0" hidden>
+        <div class="card admin-panel-card">
+          <h2 class="admin-subheading">Recent Trades</h2>
+          <div class="table-wrap">
+            <table class="table" id="tradesTable">
+              <caption class="sr-only">Recent player trades</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Player A</th>
+                  <th scope="col">Player B</th>
+                  <th scope="col" class="num">Items</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="num">When</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card admin-panel-card">
+          <h2 class="admin-subheading">Recent Market Sales</h2>
+          <div class="table-wrap">
+            <table class="table" id="marketSalesTable">
+              <caption class="sr-only">Recent marketplace sales</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Seller</th>
+                  <th scope="col">Buyer</th>
+                  <th scope="col" class="num">Price</th>
+                  <th scope="col" class="num">Sold</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="admin-panel-lookup" role="tabpanel" aria-labelledby="admin-tab-lookup" tabindex="0" hidden>
+        <div class="card admin-panel-card">
+          <div class="admin-search-wrap admin-lookup-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
+            <input type="search" id="playerLookupSearch" class="field-input" placeholder="Steam ID or player name…" autocomplete="off">
+          </div>
+          <div id="playerLookupResults" class="admin-lookup-results"></div>
+          <div id="playerLookupDossier" class="admin-lookup-dossier" hidden></div>
+        </div>
+      </div>
+
+      <div id="admin-panel-system" role="tabpanel" aria-labelledby="admin-tab-system" tabindex="0" hidden>
+        <div class="card admin-panel-card">
+          <div class="admin-panel-toolbar">
+            <h2 class="admin-subheading admin-subheading">Database Pools</h2>
+            <button type="button" class="btn btn--ghost btn--sm" id="refreshHealthBtn">Refresh</button>
+          </div>
+          <p class="admin-health-lead">Live reachability, checked with a real query against each pool - not just whether it's configured. Each of these already degrades gracefully elsewhere in the app if it's down (the site stays up), but that also means an outage here is otherwise invisible outside the server logs.</p>
+          <div class="admin-health-grid" id="dbHealthGrid" aria-live="polite"></div>
+          <p class="admin-health-checked" id="healthCheckedAt"></p>
+        </div>
+        <div class="card admin-panel-card">
+          <h2 class="admin-subheading admin-subheading">Integrations</h2>
+          <p class="admin-health-lead">Configured-or-not only - each already has its own fallback behavior when it's off (see the relevant page), this just makes that state visible.</p>
+          <div class="admin-health-grid" id="integrationsGrid"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+<%- include('../partials/scripts', { scripts: ['auth.js', 'user.js', 'util.js', 'reveal.js', 'tabs.js', 'app.js', 'sidebar.js', 'admin.js'] }) %>
+</body>
+</html>

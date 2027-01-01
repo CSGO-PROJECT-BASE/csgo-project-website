@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS:GO Project Partner API</title>
+<meta name="description" content="How to show CS:GO Project players' ranks, stats, match history and bans on your own site.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/assets/fonts/FrauncesSoft-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/developers.css?v=20261122">
+</head>
+<body>
+<a class="skip" href="#start">Skip to the docs</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" alt="" width="30" height="30">
+      <span class="wordmark">CS:GO <span>PROJECT</span></span>
+      <span class="brand-sub">Developers</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#start">Get started</a>
+      <a href="#endpoints">Endpoints</a>
+      <a href="#tryit">Try it</a>
+      <a href="https://example.com">Main site</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div>
+    <h1 id="hero-title">Put CS:GO Project players on your site</h1>
+    <p class="lead">One key, one request per player. Ranks, full stats, match history and bans, straight from our servers.</p>
+    <div class="hero-actions">
+      <a class="button button-main" href="#start">Start in three steps</a>
+      <a class="button button-quiet" href="#tryit">Try it live</a>
+    </div>
+  </div>
+  <figure class="demo" aria-label="An example request and what it gives you">
+    <pre class="demo-request"><span class="cmd">curl</span> -H "Authorization: Bearer YOUR_KEY" \
+  <span class="url">https://api.example.com/v1/partner<wbr>/players/76561198012345678</span></pre>
+    <div class="demo-answer">
+      <div class="demo-status">200 OK</div>
+      <div class="player-card">
+        <div class="tier" aria-label="Rank B1">B1</div>
+        <div class="player-name">frosty</div>
+        <div class="player-meta">Competitive rating 2215, Season 3</div>
+        <div class="player-figures">
+          <div><b>1.36</b><span>K/D</span></div>
+          <div><b>83.3</b><span>ADR</span></div>
+          <div><b>75%</b><span>Win rate</span></div>
+          <div><b>1.13</b><span>Rating</span></div>
+        </div>
+      </div>
+      <p class="demo-fields">Drawn from <code>ranks.competitive</code> in the profile and <code>totals</code> in the stats.</p>
+    </div>
+  </figure>
+</section>
+
+<div class="page">
+  <nav class="sidenav" aria-label="On this page">
+    <button class="button button-quiet menu-toggle" type="button" aria-expanded="false">Menu</button>
+    <div class="menu-lists">
+      <p>Start</p>
+      <ul>
+        <li><a href="#start">Get started in three steps</a></li>
+        <li><a href="#basics">The basics</a></li>
+        <li><a href="#steam-ids">Steam IDs</a></li>
+      </ul>
+      <p>Endpoints</p>
+      <ul>
+        <li><a href="#endpoints">All endpoints</a></li>
+        <li><a href="#ep-me">Check your key</a></li>
+        <li><a href="#ep-player">Player profile</a></li>
+        <li><a href="#ep-players">Several players at once</a></li>
+        <li><a href="#ep-stats">Player stats</a></li>
+        <li><a href="#ep-matches">Match history</a></li>
+        <li><a href="#ep-match">One match</a></li>
+        <li><a href="#ep-bans">A player&#x27;s bans</a></li>
+        <li><a href="#ep-feed">Ban feed</a></li>
+        <li><a href="#ep-leaderboard">Leaderboard</a></li>
+      </ul>
+      <p>Using it well</p>
+      <ul>
+        <li><a href="#paging">Paging and keeping up to date</a></li>
+        <li><a href="#rules">How to show our data</a></li>
+        <li><a href="#errors">Errors and limits</a></li>
+      </ul>
+      <p>Reference</p>
+      <ul>
+        <li><a href="#ranks">Rank tiers</a></li>
+        <li><a href="#modes">Modes and seasons</a></li>
+        <li><a href="#stat-meanings">What the stats mean</a></li>
+        <li><a href="#ban-fields">Ban fields</a></li>
+      </ul>
+      <p>Tools</p>
+      <ul>
+        <li><a href="#tryit">Try it live</a></li>
+        <li><a href="#help">Help and changes</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="section" id="start">
+      <h2>Get started in three steps</h2>
+      <p class="intro">You will have a player on screen in about five minutes.</p>
+      <ol class="steps">
+        <li>
+          <h3>Get your key</h3>
+          <p>CS:GO Project staff give you a partner key. It starts with <code>csp_</code>. Keep it on your server only: never put it in browser code, an app, or a public repo, because anyone holding it uses your limits. If it ever leaks, tell us and we will swap it for a new one straight away.</p>
+        </li>
+        <li>
+          <h3>Check it works</h3>
+          <p>Send this. Replace <code>YOUR_KEY</code> with your key.</p>
+          <div class="example" data-path="/me"><pre>curl -H "Authorization: Bearer YOUR_KEY" "https://api.example.com/v1/partner/me"</pre></div>
+          <p>You should get back your partner name and how many requests you have left:</p>
+          <div class="code" data-title="Answer"><pre class="json">{
+  &quot;ok&quot;: true,
+  &quot;partner&quot;: &quot;cstracker&quot;,
+  &quot;limits&quot;: {
+    &quot;perMinute&quot;: 60,
+    &quot;perDay&quot;: 20000,
+    &quot;leftThisMinute&quot;: 59,
+    &quot;leftToday&quot;: 19999
+  },
+  &quot;serverTime&quot;: 1795363200
+}</pre></div>
+        </li>
+        <li>
+          <h3>Look up a player</h3>
+          <p>Put any player's Steam ID on the end of <code>/players/</code>:</p>
+          <div class="example" data-path="/players/76561198012345678"><pre>curl -H "Authorization: Bearer YOUR_KEY" "https://api.example.com/v1/partner/players/76561198012345678"</pre></div>
+          <div class="code" data-title="Answer, shortened"><pre class="json">{
+  &quot;ok&quot;: true,
+  &quot;player&quot;: {
+    &quot;steamId&quot;: &quot;76561198012345678&quot;,
+    &quot;displayName&quot;: &quot;frosty&quot;,
+    &quot;ranks&quot;: {
+      &quot;competitive&quot;: {
+        &quot;ratingVisible&quot;: true,
+        &quot;rating&quot;: 2215,
+        &quot;rankTier&quot;: &quot;B1&quot;,
+        &quot;seasonPeakRating&quot;: 2215,
+        &quot;seasonPeakTier&quot;: &quot;B1&quot;,
+        &quot;placementMatchesPlayed&quot;: 10,
+        &quot;placementMatchesRequired&quot;: 10
+      }
+    }
+  }
+}</pre></div>
+          <p>That's it. Every other endpoint works the same way: the same key, a different address.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="basics">
+      <h2>The basics</h2>
+      <p class="intro">The same rules apply to every request.</p>
+      <div class="table-wrap"><table><thead><tr><th>What</th><th>How</th></tr></thead><tbody><tr><td>Address</td><td>Every request starts with <code>https://api.example.com/v1/partner</code></td></tr><tr><td>Your key</td><td>In the Authorization header: <code>Authorization: Bearer YOUR_KEY</code></td></tr><tr><td>Method</td><td><code>GET</code> for everything. Nothing you send can change our data</td></tr><tr><td>Answers</td><td>JSON. Every answer has <code>"ok": true</code> or <code>"ok": false</code></td></tr><tr><td>Times</td><td>Unix seconds, UTC, for example <code>1795351200</code></td></tr><tr><td>Steam IDs in answers</td><td>Always text, for example <code>"76561198012345678"</code>. They are too big to be safe numbers in JavaScript</td></tr><tr><td>Percentages</td><td>0 to 100, not 0 to 1</td></tr><tr><td>Missing figures</td><td><code>null</code>, never 0. A 0 always means a real zero</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section" id="steam-ids">
+      <h2>Steam IDs</h2>
+      <p class="intro">Players are found by the Steam account their CS:GO Project account is linked to. That link never changes.</p>
+      <p>Send the Steam ID in any of these forms:</p>
+      <div class="table-wrap"><table><thead><tr><th>Form</th><th>Example</th></tr></thead><tbody><tr><td>Steam64 (best)</td><td><code>76561198012345678</code></td></tr><tr><td>Steam2</td><td><code>STEAM_1:0:26039975</code></td></tr><tr><td>Steam3</td><td><code>[U:1:52079950]</code></td></tr><tr><td>Profile link</td><td><code>https://steamcommunity.com/profiles/76561198012345678</code></td></tr></tbody></table></div>
+      <p>Custom profile names, like <code>steamcommunity.com/id/name</code>, are not accepted. Turn those into a Steam64 ID first with Steam's own <code>ResolveVanityURL</code>.</p>
+    </section>
+
+    <section class="section" id="endpoints">
+      <h2>Endpoints</h2>
+      <p class="intro">Nine addresses cover everything. Each one is shown below with a request you can copy and the answer it gives.</p>
+      <div class="table-wrap"><table><thead><tr><th>Address</th><th>What it gives you</th></tr></thead><tbody><tr><td><a href="#ep-me"><code>/me</code></a></td><td>Check your key</td></tr><tr><td><a href="#ep-player"><code>/players/{steamId}</code></a></td><td>Player profile</td></tr><tr><td><a href="#ep-players"><code>/players?steamIds=a,b,c</code></a></td><td>Several players at once</td></tr><tr><td><a href="#ep-stats"><code>/players/{steamId}/stats</code></a></td><td>Player stats</td></tr><tr><td><a href="#ep-matches"><code>/players/{steamId}/matches</code></a></td><td>Match history</td></tr><tr><td><a href="#ep-match"><code>/matches/{matchId}</code></a></td><td>One match</td></tr><tr><td><a href="#ep-bans"><code>/players/{steamId}/bans</code></a></td><td>A player&#x27;s bans</td></tr><tr><td><a href="#ep-feed"><code>/bans</code></a></td><td>Ban feed</td></tr><tr><td><a href="#ep-leaderboard"><code>/leaderboard</code></a></td><td>Leaderboard</td></tr></tbody></table></div>
+      <article class="endpoint" id="ep-me"><h3>Check your key</h3><div class="address"><span class="method">GET</span><span>/me</span></div><p>Says which partner your key belongs to and how many requests it has left. It is the quickest way to test your key, and it never touches player data.</p><p class="label">Example request</p><div class="example" data-path="/me"><pre>curl -H "Authorization: Bearer YOUR_KEY" "https://api.example.com/v1/partner/me"</pre></div><details class="answer" open><summary>Example answer</summary><div class="code" data-title="JSON"><pre class="json">{
+  &quot;ok&quot;: true,
+  &quot;partner&quot;: &quot;cstracker&quot;,
+  &quot;limits&quot;: {
+    &quot;perMinute&quot;: 60,
+    &quot;perDay&quot;: 20000,
+    &quot;leftThisMinute&quot;: 59,
+    &quot;leftToday&quot;: 19999
+  },
+  &quot;serverTime&quot;: 1795363200
+}</pre></div></details><p class="label">Good to know</p><ul class="notes"><li><code>serverTime</code> is our clock, in Unix seconds.</li></ul></article><article class="endpoint" id="ep-player"><h3>Player profile</h3><div class="address"><span class="method">GET</span><span>/players/<span class="param">{steamId}</span></span></div><p>One player's name, rank in each mode, League team and ban status. Most player pages only need this one.</p><p class="label">Example request</p><div class="example" data-path="/players/76561198012345678"><pre>curl -H "Authorization: Bearer YOUR_KEY" "https://api.example.com/v1/partner/players/76561198012345678"</pre></div><details class="answer" open><summary>Example answer</summary><div class="code" data-title="JSON"><pre class="json">{
+  &quot;ok&quot;: true,
+  &quot;player&quot;: {
+    &quot;steamId&quot;: &quot;76561198012345678&quot;,
+    &quot;displayName&quot;: &quot;frosty&quot;,
+    &quot;nameChosen&quot;: true,
+    &quot;joinedAt&quot;: 1756982400,
+    &quot;lastMatchAt&quot;: 1795351200,
+    &quot;level&quot;: 34,
+    &quot;prestige&quot;: 1,
+    &quot;commends&quot;: 2,
+    &quot;ranks&quot;: {
+      &quot;competitive&quot;: {
+        &quot;ratingVisible&quot;: true,
+        &quot;rating&quot;: 2215,
+        &quot;rankTier&quot;: &quot;B1&quot;,
+        &quot;seasonPeakRating&quot;: 2215,
+        &quot;seasonPeakTier&quot;: &quot;B1&quot;,
+        &quot;placementMatchesPlayed&quot;: 10,
+        &quot;placementMatchesRequired&quot;: 10
+      },
+      &quot;wingman&quot;: {
+        &quot;ratingVisible&quot;: false,
+        &quot;rating&quot;: null,
+        &quot;rankTier&quot;: null,
+        &quot;seasonPeakRating&quot;: null,
+        &quot;seasonPeakTier&quot;: null,
+        &quot;placementMatchesPlayed&quot;: 4,
+        &quot;placementMatchesRequired&quot;: 10
+      }
+    },
+    &quot;league&quot;: {
+      &quot;teamId&quot;: &quot;481&quot;,
+      &quot;teamName&quot;: &quot;Night Shift&quot;,
+      &quot;teamTag&quot;: &quot;NS&quot;,
+      &quot;seasonPoints&quot;: 37
+    },
+    &quot;season&quot;: {
+      &quot;number&quot;: 3,
+      &quot;startsAt&quot;: 1793923200,
+      &quot;endsAt&quot;: 1796342400
+    },
+    &quot;ban&quot;: {
+      &quot;banned&quot;: false,
+      &quot;activeBan&quot;: null,
+      &quot;pastBans&quot;: 0
+    }
+  }
+}</pre></div></details><p class="label">Good to know</p><ul class="notes"><li>While a player is in placements, <code>rating</code>, <code>rankTier</code> and the season peak are <code>null</code> and <code>ratingVisible</code> is <code>false</code>. <code>placementMatchesPlayed</code> says how far along they are.</li><li><code>league</code> is <code>null</code> when the player is not in a League team. <code>seasonPoints</code> is <code>null</code> when no league season is running.</li><li><code>lastMatchAt</code> is <code>null</code> for a player who has never finished a match.</li><li><code>nameChosen</code> is <code>true</code> when the player picked their own name in the launcher, and <code>false</code> when <code>displayName</code> is their Steam name.</li><li>When <code>ban.banned</code> is <code>true</code>, <code>activeBan</code> has the same fields as an entry in <a href="#ep-bans">a player's bans</a>.</li></ul></article><article class="endpoint" id="ep-players"><h3>Several players at once</h3><div class="address"><span class="method">GET</span><span>/players?steamIds=a,b,c</span></div><p>The same profile for up to 25 players in one request. Use it to fill a scoreboard or a list without 25 separate calls.</p><p class="label">Settings</p><div class="table-wrap"><table><thead><tr><th>Setting</th><th>What to send</th><th>If left out</th></tr></thead><tbody><tr><td><code>steamIds</code></td><td>Up to 25 Steam IDs, separated by commas</td><td>Needed</td></tr></tbody></table></div><p class="label">Example request</p><div class="example" data-path="/players?steamIds=76561198012345678,76561198099999998"><pre>curl -H "Authorization: Bearer YOUR_KEY" "https://api.example.com/v1/partner/players?steamIds=76561198012345678,76561198099999998"</pre></div><details class="answer"><summary>Example answer</summary><div class="code" data-title="JSON"><pre class="json">{
+  &quot;ok&quot;: true,
+  &quot;players&quot;: [
+    {
+      &quot;steamId&quot;: &quot;76561198012345678&quot;,
+      &quot;displayName&quot;: &quot;frosty&quot;,
+      &quot;nameChosen&quot;: true,
+      &quot;joinedAt&quot;: 1756982400,
+      &quot;lastMatchAt&quot;: 1795351200,
+      &quot;level&quot;: 34,
+      &quot;prestige&quot;: 1,
+      &quot;commends&quot;: 2,
+      &quot;ranks&quot;: {
+        &quot;competitive&quot;: {
+          &quot;ratingVisible&quot;: true,
+          &quot;rating&quot;: 2215,
+          &quot;rankTier&quot;: &quot;B1&quot;,
+          &quot;seasonPeakRating&quot;: 2215,
+          &quot;seasonPeakTier&quot;: &quot;B1&quot;,
+          &quot;placementMatchesPlayed&quot;: 10,
+          &quot;placementMatchesRequired&quot;: 10
+        },
+        &quot;wingman&quot;: {
+          &quot;ratingVisible&quot;: false,
+          &quot;rating&quot;: null,
+          &quot;rankTier&quot;: null,
+          &quot;seasonPeakRating&quot;: null,
+          &quot;seasonPeakTier&quot;: null,
+          &quot;placementMatchesPlayed&quot;: 4,
+          &quot;placementMatchesRequired&quot;: 10
+        }
+      },
+      &quot;league&quot;: {
+        &quot;teamId&quot;: &quot;481&quot;,
+        &quot;teamName&quot;: &quot;Night Shift&quot;,
+        &quot;teamTag&quot;: &quot;NS&quot;,
+        &quot;seasonPoints&quot;: 37
+      },
+      &quot;season&quot;: {
+        &quot;number&quot;: 3,
+        &quot;startsAt&quot;: 1793923200,
+        &quot;endsAt&quot;: 1796342400
+      },
+      &quot;ban&quot;: {
+        &quot;banned&quot;: false,
+        &quot;activeBan&quot;: null,
+        &quot;pastBans&quot;: 0
+      }
+    }
+  ],
+  &quot;notFound&quot;: [
+    &quot;76561198099999998&quot;
+  ]
+}</pre></div></details><p class="label">Good to know</p><ul class="notes"><li>Steam IDs with no CS:GO Project account are listed in <code>notFound</code> instead of failing the whole request.</li><li>It counts as one request towards your limit.</li></ul></article><article class="endpoint" id="ep-stats"><h3>Player stats</h3><div class="address"><span class="method">GET</span><span>/players/<span class="param">{steamId}</span>/stats</span></div><p>Everything we know about how a player plays, for one mode and one season: totals, averages from match recordings, six skill ratings and a map by map table.</p><p class="label">Settings</p><div class="table-wrap"><table><thead><tr><th>Setting</th><th>What to send</th><th>If left out</th></tr></thead><tbody><tr><td><code>mode</code></td><td><code>5v5</code> or <code>wingman</code></td><td><code>5v5</code></td></tr><tr><td><code>season</code></td><td><code>current</code>, <code>all</code>, or a season number such as <code>2</code></td><td><code>current</code></td></tr></tbody></table></div><p class="label">Example request</p><div class="example" data-path="/players/76561198012345678/stats?mode=5v5&amp;season=current"><pre>curl -H "Authorization: Bearer YOUR_KEY" "https://api.example.com/v1/partner/players/76561198012345678/stats?mode=5v5&amp;season=current"</pre></div><details class="answer"><summary>Example answer</summary><div class="code" data-title="JSON"><pre class="json">{
+  &quot;ok&quot;: true,
+  &quot;steamId&quot;: &quot;76561198012345678&quot;,
+  &quot;mode&quot;: &quot;5v5&quot;,
+  &quot;season&quot;: 3,
+  &quot;totals&quot;: {
+    &quot;matches&quot;: 4,
+    &quot;wins&quot;: 3,
+    &quot;losses&quot;: 1,
+    &quot;ties&quot;: 0,
+    &quot;winRate&quot;: 75,
+    &quot;roundsPlayed&quot;: 89,
+    &quot;kills&quot;: 80,
+    &quot;deaths&quot;: 59,
+    &quot;kd&quot;: 1.36,
+    &quot;headshots&quot;: 39,
+    &quot;headshotPct&quot;: 48.8,
+    &quot;damage&quot;: 7410,
+    &quot;adr&quot;: 83.3,
+    &quot;mvps&quot;: 10,
+    &quot;disconnects&quot;: 0
+  },
+  &quot;analysed&quot;: {
+    &quot;maps&quot;: 2,
+    &quot;gameRating&quot;: 1.13,
+    &quot;adr&quot;: 80.6,
+    &quot;kast&quot;: 71.7,
+    &quot;roundSwing&quot;: 1.5,
+    &quot;survivedPct&quot;: 26.9,
+    &quot;aim&quot;: {
+      &quot;headshotPct&quot;: 48,
+      &quot;accuracy&quot;: 20.2,
+      &quot;spottedAccuracy&quot;: 35,
+      &quot;headAccuracy&quot;: 18.1,
+      &quot;sprayAccuracy&quot;: 26.3,
+      &quot;counterStrafePct&quot;: 79,
+      &quot;reactionMs&quot;: 296,
+      &quot;crosshairDegrees&quot;: 4.3
+    },
+    &quot;utility&quot;: {
+      &quot;enemiesPerFlash&quot;: 0.46,
+      &quot;teammatesPerFlash&quot;: 0.23,
+      &quot;blindSecondsPerFlash&quot;: 1.4,
+      &quot;damagePerHe&quot;: 8.4,
+      &quot;utilityAdr&quot;: 3.7,
+      &quot;unusedUtilityOnDeath&quot;: 230
+    },
+    &quot;duels&quot;: {
+      &quot;tradeKillPct&quot;: 17.9,
+      &quot;tradedDeathPct&quot;: 20.3,
+      &quot;openingAttemptPct&quot;: 41,
+      &quot;openingWinPct&quot;: 33,
+      &quot;clutchWinPct&quot;: 7.2
+    },
+    &quot;sides&quot;: {
+      &quot;tRating&quot;: 1.05,
+      &quot;ctRating&quot;: 1.2,
+      &quot;tAdr&quot;: 75,
+      &quot;ctAdr&quot;: 85.5
+    }
+  },
+  &quot;skillRatings&quot;: {
+    &quot;aim&quot;: 78,
+    &quot;utility&quot;: 60,
+    &quot;positioning&quot;: 51,
+    &quot;trading&quot;: 80,
+    &quot;openingDuels&quot;: 54,
+    &quot;clutches&quot;: 63
+  },
+  &quot;byMap&quot;: [
+    {
+      &quot;map&quot;: &quot;de_mirage&quot;,
+      &quot;matches&quot;: 2,
+      &quot;wins&quot;: 1,
+      &quot;gameRating&quot;: 0.92,
+      &quot;tRating&quot;: 0.9,
+      &quot;ctRating&quot;: 0.95,
+      &quot;adr&quot;: 65.2
+    },
+    {
+      &quot;map&quot;: &quot;de_inferno&quot;,
+      &quot;matches&quot;: 1,
+      &quot;wins&quot;: 1,
+      &quot;gameRating&quot;: 1.34,
+      &quot;tRating&quot;: 1.2,
+      &quot;ctRating&quot;: 1.45,
+      &quot;adr&quot;: 95.9
+    },
+    {
+      &quot;map&quot;: &quot;de_nuke&quot;,
+      &quot;matches&quot;: 1,
+      &quot;wins&quot;: 1,
+      &quot;gameRating&quot;: null,
+      &quot;tRating&quot;: null,
+      &quot;ctRating&quot;: null,
+      &quot;adr&quot;: null
+    }
+  ]
+}</pre></div></details><p class="label">Good to know</p><ul class="notes"><li><code>totals</code> counts every map the player finished. 5v5 means competitive, League and Weekly Cup maps together. Wingman is always kept apart.</li><li><code>analysed</code> is averaged from our match recordings, so it only covers maps that were recorded. <code>analysed.maps</code> says how many.</li><li><code>skillRatings</code> are out of 100, where 100 is top professional level. They need 40 recorded rounds, and are <code>null</code> before that.</li><li><code>byMap</code> lists up to 30 maps, most played first. A map's recorded figures are <code>null</code> when none of its matches were recorded.</li><li>Every stat is explained in <a href="#stat-meanings">what the stats mean</a>.</li></ul></article><article class="endpoint" id="ep-matches"><h3>Match history</h3><div class="address"><span class="method">GET</span><span>/players/<span class="param">{steamId}</span>/matches</span></div><p>Every map the player finished, newest first, with the score, their line and their rating change.</p><p class="label">Settings</p><div class="table-wrap"><table><thead><tr><th>Setting</th><th>What to send</th><th>If left out</th></tr></thead><tbody><tr><td><code>mode</code></td><td><code>5v5</code>, <code>wingman</code> or <code>all</code></td><td><code>all</code></td></tr><tr><td><code>season</code></td><td><code>current</code>, <code>all</code>, or a season number</td><td><code>all</code></td></tr><tr><td><code>limit</code></td><td>How many maps, 1 to 50</td><td><code>20</code></td></tr><tr><td><code>before</code></td><td>The <code>next</code> value from the page before, to get the next page</td><td>none</td></tr></tbody></table></div><p class="label">Example request</p><div class="example" data-path="/players/76561198012345678/matches?limit=2"><pre>curl -H "Authorization: Bearer YOUR_KEY" "https://api.example.com/v1/partner/players/76561198012345678/matches?limit=2"</pre></div><details class="answer"><summary>Example answer</summary><div class="code" data-title="JSON"><pre class="json">{
+  &quot;ok&quot;: true,
+  &quot;steamId&quot;: &quot;76561198012345678&quot;,
+  &quot;matches&quot;: [
+    {
+      &quot;matchId&quot;: &quot;mm-1795349400-14#m0&quot;,
+      &quot;seriesId&quot;: &quot;mm-1795349400-14&quot;,
+      &quot;map&quot;: &quot;de_inferno&quot;,
+      &quot;mode&quot;: &quot;competitive&quot;,
+      &quot;playedAt&quot;: 1795351200,
+      &quot;result&quot;: &quot;win&quot;,
+      &quot;score&quot;: {
+        &quot;team&quot;: 13,
+        &quot;enemy&quot;: 9
+      },
+      &quot;placement&quot;: false,
+      &quot;disconnected&quot;: false,
+      &quot;kills&quot;: 24,
+      &quot;deaths&quot;: 15,
+      &quot;headshots&quot;: 12,
+      &quot;damage&quot;: 2110,
+      &quot;adr&quot;: 95.9,
+      &quot;mvps&quot;: 4,
+      &quot;ratingBefore&quot;: 2195,
+      &quot;ratingAfter&quot;: 2215,
+      &quot;ratingChange&quot;: 20,
+      &quot;analysed&quot;: true,
+      &quot;gameRating&quot;: 1.34,
+      &quot;kast&quot;: 77.3,
+      &quot;shareUrl&quot;: &quot;https://api.example.com/v1/share/match?matchId=mm-1795349400-14%23m0&quot;
+    },
+    {
+      &quot;matchId&quot;: &quot;mm-1795298100-2#m0&quot;,
+      &quot;seriesId&quot;: &quot;mm-1795298100-2&quot;,
+      &quot;map&quot;: &quot;de_shortdust&quot;,
+      &quot;mode&quot;: &quot;wingman&quot;,
+      &quot;playedAt&quot;: 1795300000,
+      &quot;result&quot;: &quot;win&quot;,
+      &quot;score&quot;: {
+        &quot;team&quot;: 9,
+        &quot;enemy&quot;: 5
+      },
+      &quot;placement&quot;: true,
+      &quot;disconnected&quot;: false,
+      &quot;kills&quot;: 12,
+      &quot;deaths&quot;: 8,
+      &quot;headshots&quot;: 6,
+      &quot;damage&quot;: 1100,
+      &quot;adr&quot;: 78.6,
+      &quot;mvps&quot;: 2,
+      &quot;ratingBefore&quot;: null,
+      &quot;ratingAfter&quot;: null,
+      &quot;ratingChange&quot;: null,
+      &quot;analysed&quot;: false,
+      &quot;gameRating&quot;: null,
+      &quot;kast&quot;: null,
+      &quot;shareUrl&quot;: &quot;https://api.example.com/v1/share/match?matchId=mm-1795298100-2%23m0&quot;
+    }
+  ],
+  &quot;next&quot;: &quot;1795300000-6d6d2d313739353239383130302d32236d30&quot;
+}</pre></div></details><p class="label">Good to know</p><ul class="notes"><li>One entry per map. A best of three is three entries with the same <code>seriesId</code>.</li><li><code>mode</code> is <code>competitive</code>, <code>league</code>, <code>cup</code> or <code>wingman</code>. <code>result</code> is <code>win</code>, <code>loss</code> or <code>tie</code>.</li><li><code>ratingBefore</code>, <code>ratingAfter</code> and <code>ratingChange</code> are <code>null</code> on placement maps, and on league and cup maps, which never move a rating.</li><li><code>analysed</code> turns <code>true</code> once the match recording has been read, usually within 10 minutes. <code>gameRating</code> and <code>kast</code> fill in then.</li><li><code>shareUrl</code> is our public match page. You are welcome to link to it.</li><li><code>next</code> is <code>null</code> on the last page. See <a href="#paging">paging</a>.</li></ul></article><article class="endpoint" id="ep-match"><h3>One match</h3><div class="address"><span class="method">GET</span><span>/matches/<span class="param">{matchId}</span></span></div><p>The full scoreboard of one map: both teams and every player's line.</p><div class="callout warn"><p>Match IDs contain a <code>#</code>. Send it as <code>%23</code>, or your HTTP library will cut the address off there. Most libraries do this for you if you encode the ID, for example <code>encodeURIComponent(matchId)</code> in JavaScript.</p></div><p class="label">Example request</p><div class="example" data-path="/matches/mm-1795349400-14%23m0"><pre>curl -H "Authorization: Bearer YOUR_KEY" "https://api.example.com/v1/partner/matches/mm-1795349400-14%23m0"</pre></div><details class="answer"><summary>Example answer</summary><div class="code" data-title="JSON"><pre class="json">{
+  &quot;ok&quot;: true,
+  &quot;match&quot;: {
+    &quot;matchId&quot;: &quot;mm-1795349400-14#m0&quot;,
+    &quot;seriesId&quot;: &quot;mm-1795349400-14&quot;,
+    &quot;map&quot;: &quot;de_inferno&quot;,
+    &quot;mode&quot;: &quot;competitive&quot;,
+    &quot;playedAt&quot;: 1795351200,
+    &quot;rounds&quot;: 22,
+    &quot;analysed&quot;: true,
+    &quot;teamsKnown&quot;: true,
+    &quot;shareUrl&quot;: &quot;https://api.example.com/v1/share/match?matchId=mm-1795349400-14%23m0&quot;,
+    &quot;teams&quot;: [
+      {
+        &quot;score&quot;: 13,
+        &quot;result&quot;: &quot;win&quot;,
+        &quot;players&quot;: [
+          {
+            &quot;steamId&quot;: &quot;76561198012345678&quot;,
+            &quot;displayName&quot;: &quot;frosty&quot;,
+            &quot;rankTier&quot;: &quot;B2&quot;,
+            &quot;kills&quot;: 24,
+            &quot;deaths&quot;: 15,
+            &quot;headshots&quot;: 12,
+            &quot;damage&quot;: 2110,
+            &quot;adr&quot;: 95.9,
+            &quot;mvps&quot;: 4,
+            &quot;disconnected&quot;: false,
+            &quot;ratingChange&quot;: 20,
+            &quot;gameRating&quot;: 1.34,
+            &quot;kast&quot;: 77.3,
+            &quot;openingWinPct&quot;: 21,
+            &quot;tradeKillPct&quot;: 20.8,
+            &quot;utilityAdr&quot;: 4.3,
+            &quot;banned&quot;: false
+          },
+          {
+            &quot;steamId&quot;: &quot;76561198000000002&quot;,
+            &quot;displayName&quot;: &quot;bravo&quot;,
+            &quot;rankTier&quot;: &quot;Star&quot;,
+            &quot;kills&quot;: 20,
+            &quot;deaths&quot;: 16,
+            &quot;headshots&quot;: 10,
+            &quot;damage&quot;: 1900,
+            &quot;adr&quot;: 86.4,
+            &quot;mvps&quot;: 3,
+            &quot;disconnected&quot;: false,
+            &quot;ratingChange&quot;: 14,
+            &quot;gameRating&quot;: null,
+            &quot;kast&quot;: null,
+            &quot;openingWinPct&quot;: null,
+            &quot;tradeKillPct&quot;: null,
+            &quot;utilityAdr&quot;: null,
+            &quot;banned&quot;: false
+          },
+          {
+            &quot;steamId&quot;: &quot;76561198000000003&quot;,
+            &quot;displayName&quot;: &quot;Charlie&quot;,
+            &quot;rankTier&quot;: null,
+            &quot;kills&quot;: 8,
+            &quot;deaths&quot;: 18,
+            &quot;headshots&quot;: 2,
+            &quot;damage&quot;: 700,
+            &quot;adr&quot;: 31.8,
+            &quot;mvps&quot;: 0,
+            &quot;disconnected&quot;: false,
+            &quot;ratingChange&quot;: null,
+            &quot;gameRating&quot;: null,
+            &quot;kast&quot;: null,
+            &quot;openingWinPct&quot;: null,
+            &quot;tradeKillPct&quot;: null,
+            &quot;utilityAdr&quot;: null,
+            &quot;banned&quot;: false
+          }
+        ]
+      },
+      {
+        &quot;score&quot;: 9,
+        &quot;result&quot;: &quot;loss&quot;,
+        &quot;players&quot;: [
+          {
+            &quot;steamId&quot;: &quot;76561198000000004&quot;,
+            &quot;displayName&quot;: &quot;D3lta&quot;,
+            &quot;rankTier&quot;: &quot;A1&quot;,
+            &quot;kills&quot;: 30,
+            &quot;deaths&quot;: 10,
+            &quot;headshots&quot;: 25,
+            &quot;damage&quot;: 2800,
+            &quot;adr&quot;: 127.3,
+            &quot;mvps&quot;: 5,
+            &quot;disconnected&quot;: false,
+            &quot;ratingChange&quot;: -20,
+            &quot;gameRating&quot;: 1.9,
+            &quot;kast&quot;: 80,
+            &quot;openingWinPct&quot;: 70,
+            &quot;tradeKillPct&quot;: 25,
+            &quot;utilityAdr&quot;: 6,
+            &quot;banned&quot;: true
+          }
+        ]
+      }
+    ]
+  }
+}</pre></div></details><p class="label">Good to know</p><ul class="notes"><li>Teams come winners first. Inside a team, players are sorted by Rating when the match was recorded, otherwise by kills.</li><li><code>rankTier</code> is the player's rank when the match was played, and <code>null</code> if they were in placements then.</li><li><code>banned</code> is whether that player is banned now, so you can flag cheaters on old scoreboards.</li><li><code>teamsKnown</code> is <code>false</code> in the rare case of an unrecorded draw, where we cannot tell the teams apart. All players are then in one list.</li></ul></article><article class="endpoint" id="ep-bans"><h3>A player&#x27;s bans</h3><div class="address"><span class="method">GET</span><span>/players/<span class="param">{steamId}</span>/bans</span></div><p>Every ban the player has ever had, newest first, including ones that ended or were lifted.</p><p class="label">Example request</p><div class="example" data-path="/players/76561198000000004/bans"><pre>curl -H "Authorization: Bearer YOUR_KEY" "https://api.example.com/v1/partner/players/76561198000000004/bans"</pre></div><details class="answer"><summary>Example answer</summary><div class="code" data-title="JSON"><pre class="json">{
+  &quot;ok&quot;: true,
+  &quot;steamId&quot;: &quot;76561198000000004&quot;,
+  &quot;bans&quot;: [
+    {
+      &quot;banId&quot;: &quot;9031&quot;,
+      &quot;type&quot;: &quot;cheating&quot;,
+      &quot;decidedBy&quot;: &quot;anti-cheat&quot;,
+      &quot;scope&quot;: &quot;all&quot;,
+      &quot;startedAt&quot;: 1795300000,
+      &quot;endsAt&quot;: null,
+      &quot;liftedAt&quot;: null,
+      &quot;active&quot;: true
+    }
+  ]
+}</pre></div></details><p class="label">Good to know</p><ul class="notes"><li>The fields are explained in <a href="#ban-fields">ban fields</a>.</li><li>We never send staff notes, proof, or how the anti-cheat caught someone.</li></ul></article><article class="endpoint" id="ep-feed"><h3>Ban feed</h3><div class="address"><span class="method">GET</span><span>/bans</span></div><p>Every ban that was made, lifted or ended, across all players, oldest first. Use it to keep your own cheater list up to date without asking about every player.</p><p class="label">Settings</p><div class="table-wrap"><table><thead><tr><th>Setting</th><th>What to send</th><th>If left out</th></tr></thead><tbody><tr><td><code>since</code></td><td>Unix seconds for your first call (<code>0</code> for everything), then the <code>next</code> value from the answer before</td><td><code>0</code></td></tr><tr><td><code>limit</code></td><td>How many changes, 1 to 500</td><td><code>100</code></td></tr></tbody></table></div><p class="label">Example request</p><div class="example" data-path="/bans?since=1795050000&amp;limit=1"><pre>curl -H "Authorization: Bearer YOUR_KEY" "https://api.example.com/v1/partner/bans?since=1795050000&amp;limit=1"</pre></div><details class="answer"><summary>Example answer</summary><div class="code" data-title="JSON"><pre class="json">{
+  &quot;ok&quot;: true,
+  &quot;changes&quot;: [
+    {
+      &quot;change&quot;: &quot;lifted&quot;,
+      &quot;at&quot;: 1795100000,
+      &quot;steamId&quot;: &quot;76561198000000005&quot;,
+      &quot;ban&quot;: {
+        &quot;banId&quot;: &quot;9040&quot;,
+        &quot;type&quot;: &quot;toxicity&quot;,
+        &quot;decidedBy&quot;: &quot;staff&quot;,
+        &quot;scope&quot;: &quot;matchmaking&quot;,
+        &quot;startedAt&quot;: 1795000000,
+        &quot;endsAt&quot;: 1795600000,
+        &quot;liftedAt&quot;: 1795100000,
+        &quot;active&quot;: false
+      }
+    }
+  ],
+  &quot;next&quot;: &quot;1795100000.9040.2&quot;,
+  &quot;more&quot;: true
+}</pre></div></details><p class="label">Good to know</p><ul class="notes"><li><code>change</code> is <code>banned</code>, <code>lifted</code> (ended early by staff) or <code>ended</code> (ran out by itself).</li><li>When <code>more</code> is <code>true</code>, ask again straight away with the new <code>next</code>. When it is <code>false</code>, you are up to date: keep <code>next</code> and ask again in 5 minutes or more.</li><li>The full loop is shown in <a href="#paging">paging</a>.</li></ul></article><article class="endpoint" id="ep-leaderboard"><h3>Leaderboard</h3><div class="address"><span class="method">GET</span><span>/leaderboard</span></div><p>The top players in one mode and season.</p><p class="label">Settings</p><div class="table-wrap"><table><thead><tr><th>Setting</th><th>What to send</th><th>If left out</th></tr></thead><tbody><tr><td><code>mode</code></td><td><code>competitive</code> or <code>wingman</code></td><td><code>competitive</code></td></tr><tr><td><code>season</code></td><td><code>current</code> or a past season number</td><td><code>current</code></td></tr><tr><td><code>limit</code></td><td>How many players, 1 to 100</td><td><code>50</code></td></tr><tr><td><code>offset</code></td><td>How many to skip, for the next page</td><td><code>0</code></td></tr></tbody></table></div><p class="label">Example request</p><div class="example" data-path="/leaderboard?mode=competitive&amp;limit=50"><pre>curl -H "Authorization: Bearer YOUR_KEY" "https://api.example.com/v1/partner/leaderboard?mode=competitive&amp;limit=50"</pre></div><details class="answer"><summary>Example answer</summary><div class="code" data-title="JSON"><pre class="json">{
+  &quot;ok&quot;: true,
+  &quot;mode&quot;: &quot;competitive&quot;,
+  &quot;season&quot;: 3,
+  &quot;total&quot;: 3,
+  &quot;players&quot;: [
+    {
+      &quot;position&quot;: 1,
+      &quot;steamId&quot;: &quot;76561198000000002&quot;,
+      &quot;displayName&quot;: &quot;bravo&quot;,
+      &quot;rating&quot;: 3184,
+      &quot;rankTier&quot;: &quot;Star&quot;,
+      &quot;matches&quot;: 1,
+      &quot;winRate&quot;: 100
+    },
+    {
+      &quot;position&quot;: 2,
+      &quot;steamId&quot;: &quot;76561198012345678&quot;,
+      &quot;displayName&quot;: &quot;frosty&quot;,
+      &quot;rating&quot;: 2215,
+      &quot;rankTier&quot;: &quot;B1&quot;,
+      &quot;matches&quot;: 3,
+      &quot;winRate&quot;: 66.7
+    },
+    {
+      &quot;position&quot;: 3,
+      &quot;steamId&quot;: &quot;76561198000000005&quot;,
+      &quot;displayName&quot;: &quot;echo&quot;,
+      &quot;rating&quot;: 1500,
+      &quot;rankTier&quot;: &quot;C2&quot;,
+      &quot;matches&quot;: 0,
+      &quot;winRate&quot;: null
+    }
+  ]
+}</pre></div></details><p class="label">Good to know</p><ul class="notes"><li>Only players who have finished placements and are not banned are listed.</li><li>For a past season, <code>rating</code> is where the player finished that season.</li><li><code>matches</code> and <code>winRate</code> count that season only. <code>total</code> is how many players are on the whole leaderboard.</li></ul></article>
+    </section>
+
+    <section class="section" id="paging">
+      <h2>Paging and keeping up to date</h2>
+      <p class="intro">Two endpoints can give more than fits in one answer. Both hand you a <code>next</code> value to ask for the rest.</p>
+      <h3>Keeping a cheater list up to date</h3>
+      <p>Call the ban feed with <code>since=0</code> once to get every ban so far. After that, call it every 5 minutes with the <code>next</code> value you saved. You will only get what changed.</p>
+      <div class="code" data-title="JavaScript"><pre>// Keeps your cheater list up to date. Run it every 5 minutes.
+// Save `next` somewhere that lasts (your database or a file) between runs.
+const API = &quot;https://api.example.com/v1/partner&quot;;
+const headers = { Authorization: &quot;Bearer &quot; + process.env.CS_PARTNER_KEY };
+
+async function syncBans(next) {           // next = &quot;0&quot; the very first time
+  let more = true;
+  while (more) {
+    const res = await fetch(`${API}/bans?since=${next}&amp;limit=500`, { headers });
+    const page = await res.json();
+    if (!page.ok) throw new Error(page.error + &quot;: &quot; + page.message);
+    for (const item of page.changes) {
+      // Store each ban by its banId. A player is banned while any of
+      // their bans has active: true.
+      await saveBan(item.steamId, item.ban);
+    }
+    next = page.next;
+    more = page.more;
+  }
+  return next;                            // save this for the next run
+}</pre></div>
+      <div class="code" data-title="Python"><pre># Keeps your cheater list up to date. Run it every 5 minutes.
+# Save `next` somewhere that lasts (your database or a file) between runs.
+import os, requests
+
+API = &quot;https://api.example.com/v1/partner&quot;
+HEADERS = {&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;CS_PARTNER_KEY&quot;]}
+
+def sync_bans(next_value=&quot;0&quot;):            # &quot;0&quot; the very first time
+    more = True
+    while more:
+        page = requests.get(f&quot;{API}/bans&quot;,
+                            params={&quot;since&quot;: next_value, &quot;limit&quot;: 500},
+                            headers=HEADERS, timeout=10).json()
+        if not page[&quot;ok&quot;]:
+            raise Exception(page[&quot;error&quot;] + &quot;: &quot; + page[&quot;message&quot;])
+        for item in page[&quot;changes&quot;]:
+            # Store each ban by its banId. A player is banned while any of
+            # their bans has active: true.
+            save_ban(item[&quot;steamId&quot;], item[&quot;ban&quot;])
+        next_value = page[&quot;next&quot;]
+        more = page[&quot;more&quot;]
+    return next_value                     # save this for the next run</pre></div>
+      <h3>A player's whole match history</h3>
+      <p>Ask for 50 maps at a time and pass <code>next</code> back as <code>before</code> until it comes back <code>null</code>.</p>
+      <div class="code" data-title="JavaScript"><pre>// Every map a player has played, 50 at a time.
+async function wholeHistory(steamId) {
+  const all = [];
+  let before = &quot;&quot;;
+  do {
+    const url = `${API}/players/${steamId}/matches?limit=50` + (before ? `&amp;before=${before}` : &quot;&quot;);
+    const page = await (await fetch(url, { headers })).json();
+    all.push(...page.matches);
+    before = page.next;                   // null on the last page
+  } while (before);
+  return all;
+}</pre></div>
+    </section>
+
+    <section class="section" id="rules">
+      <h2>How to show our data</h2>
+      <p class="intro">The API follows the same rules as our launcher and website. Please show the data the same way.</p>
+      <ol>
+        <li><strong>No rating during placements.</strong> A player needs 10 placement matches in a mode before their rating shows. Show something like "Placements 3/10", never a guessed rank.</li>
+        <li><strong>5v5 and Wingman stay apart.</strong> Wingman has its own rating, placements and stats. Never add Wingman figures into 5v5 figures.</li>
+        <li><strong>League and cup maps don't move a rating.</strong> They count in a player's 5v5 stats and match history, but their rating change is always empty.</li>
+        <li><strong>Lifted bans are not active bans.</strong> Banned players still show, with their ban. A ban that was lifted or ran out stays in the history: show it as lifted or ended, not as a current ban.</li>
+        <li><strong>Recorded stats arrive a little later.</strong> Kills, deaths and damage are there when the map ends. Stats read from the match recording follow within about 10 minutes.</li>
+        <li><strong>Say where it came from.</strong> When you show CS:GO Project data, please say it comes from CS:GO Project and link to <a href="https://example.com">example.com</a>.</li>
+      </ol>
+      <div class="callout"><p>We never share how our anti-cheat caught someone, staff notes, or anything private: no money, inventory, Discord accounts, PC details, addresses, countries, friends or reports. Only game data.</p></div>
+    </section>
+
+    <section class="section" id="errors">
+      <h2>Errors and limits</h2>
+      <p class="intro">When something goes wrong you get <code>"ok": false</code>, a short code to check in your code, and a plain sentence to log.</p>
+      <div class="code" data-title="Example error"><pre class="json">{
+  &quot;ok&quot;: false,
+  &quot;error&quot;: &quot;player_not_found&quot;,
+  &quot;message&quot;: &quot;No CS:GO Project account is linked to that Steam ID.&quot;
+}</pre></div>
+      <div class="table-wrap"><table><thead><tr><th>Status</th><th><code>error</code></th><th>What it means and what to do</th></tr></thead><tbody><tr><td>400</td><td><code>bad_steam_id</code></td><td>The Steam ID is not in a form we read. Send a Steam64 ID.</td></tr><tr><td>400</td><td><code>bad_setting</code></td><td>A setting has a value we don't know, such as <code>limit=500</code> on match history. The message says which.</td></tr><tr><td>401</td><td><code>missing_key</code></td><td>No Authorization header was sent.</td></tr><tr><td>401</td><td><code>bad_key</code></td><td>The key is wrong or has been cancelled. Ask us for a new one.</td></tr><tr><td>404</td><td><code>player_not_found</code></td><td>That Steam account has never signed in to CS:GO Project.</td></tr><tr><td>404</td><td><code>match_not_found</code></td><td>No match has that ID. Check the <code>#</code> was sent as <code>%23</code>.</td></tr><tr><td>404</td><td><code>not_found</code></td><td>There is no route at that address. Check the spelling against this page.</td></tr><tr><td>429</td><td><code>rate_limited</code></td><td>Too many requests. Wait the number of seconds in the <code>Retry-After</code> header.</td></tr><tr><td>503</td><td><code>busy</code></td><td>We are restarting or very busy. Try again in a minute.</td></tr></tbody></table></div>
+      <h3>Limits</h3>
+      <p>Each key may make <strong>60 requests a minute</strong> and <strong>20,000 a day</strong> (the day resets at midnight UTC). If you need more, ask us.</p>
+      <p>Every answer tells you where you stand:</p>
+      <div class="table-wrap"><table><thead><tr><th>Header</th><th>What it says</th></tr></thead><tbody><tr><td><code>X-RateLimit-Limit</code></td><td>Requests allowed each minute</td></tr><tr><td><code>X-RateLimit-Remaining</code></td><td>Requests left right now</td></tr><tr><td><code>X-RateLimit-Reset</code></td><td>When the minute resets, in Unix seconds</td></tr><tr><td><code>Retry-After</code></td><td>Only on a 429: seconds to wait before trying again</td></tr></tbody></table></div>
+      <div class="code" data-title="JavaScript: wait and try again"><pre>// Waits when the limit is reached, then tries again.
+async function get(path) {
+  for (let attempt = 0; attempt &lt; 3; attempt++) {
+    const res = await fetch(API + path, { headers });
+    if (res.status === 429) {
+      const wait = Number(res.headers.get(&quot;Retry-After&quot;) || 5);
+      await new Promise((r) =&gt; setTimeout(r, wait * 1000));
+      continue;
+    }
+    return res.json();
+  }
+  throw new Error(&quot;Still rate limited after 3 tries&quot;);
+}</pre></div>
+      <h3>How long you can keep answers</h3>
+      <p>Keeping answers for a while saves your limit and makes your pages faster.</p>
+      <div class="table-wrap"><table><thead><tr><th>What</th><th>Keep it for</th></tr></thead><tbody><tr><td>Profiles and ranks</td><td>1 minute</td></tr><tr><td>Stats</td><td>5 minutes</td></tr><tr><td>Match history</td><td>1 minute</td></tr><tr><td>One match</td><td>For good once <code>analysed</code> is <code>true</code>. Before that, ask again after 10 minutes</td></tr><tr><td>A player's bans</td><td>1 minute</td></tr><tr><td>Ban feed</td><td>Ask every 5 minutes or more</td></tr><tr><td>Leaderboard</td><td>5 minutes</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section" id="ranks">
+      <h2>Rank tiers</h2>
+      <p class="intro">Everyone starts at 1000, which is D1. Each tier is 200 points wide. Wingman uses the same tiers on its own rating.</p>
+      <div class="table-wrap"><table><thead><tr><th>Tier</th><th>Rating</th><th>Colour we use</th></tr></thead><tbody><tr><td><span class="chip chip-star">Star</span></td><td>3000 and above</td><td>#ecdfc0</td></tr><tr><td><span class="chip chip-a">A1</span></td><td>2800 to 2999</td><td>#7fc4ea</td></tr><tr><td><span class="chip chip-a">A2</span></td><td>2600 to 2799</td><td>#7fc4ea</td></tr><tr><td><span class="chip chip-a">A3</span></td><td>2400 to 2599</td><td>#7fc4ea</td></tr><tr><td><span class="chip chip-b">B1</span></td><td>2200 to 2399</td><td>#e6bd5c</td></tr><tr><td><span class="chip chip-b">B2</span></td><td>2000 to 2199</td><td>#e6bd5c</td></tr><tr><td><span class="chip chip-b">B3</span></td><td>1800 to 1999</td><td>#e6bd5c</td></tr><tr><td><span class="chip chip-c">C1</span></td><td>1600 to 1799</td><td>#7d8aa8</td></tr><tr><td><span class="chip chip-c">C2</span></td><td>1400 to 1599</td><td>#7d8aa8</td></tr><tr><td><span class="chip chip-c">C3</span></td><td>1200 to 1399</td><td>#7d8aa8</td></tr><tr><td><span class="chip chip-d">D1</span></td><td>1000 to 1199</td><td>#e2853f</td></tr><tr><td><span class="chip chip-d">D2</span></td><td>800 to 999</td><td>#e2853f</td></tr><tr><td><span class="chip chip-d">D3</span></td><td>600 to 799</td><td>#e2853f</td></tr><tr><td><span class="chip chip-e">E1</span></td><td>400 to 599</td><td>#8b93a1</td></tr><tr><td><span class="chip chip-e">E2</span></td><td>200 to 399</td><td>#8b93a1</td></tr><tr><td><span class="chip chip-e">E3</span></td><td>0 to 199</td><td>#8b93a1</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section" id="modes">
+      <h2>Modes and seasons</h2>
+      <div class="table-wrap"><table><thead><tr><th>Mode</th><th>What it is</th><th>Moves a rating</th></tr></thead><tbody><tr><td><code>competitive</code></td><td>5v5 matchmaking</td><td>Yes, the competitive rating</td></tr><tr><td><code>league</code></td><td>League: 5v5 between registered teams</td><td>No, only the team's league points</td></tr><tr><td><code>cup</code></td><td>The Weekly Cup, 5v5</td><td>No</td></tr><tr><td><code>wingman</code></td><td>2v2</td><td>Yes, the Wingman rating</td></tr></tbody></table></div>
+      <p>In the stats endpoint, <code>5v5</code> means competitive, league and cup together.</p>
+      <h3>Seasons</h3>
+      <p>A season runs from the first Friday of one month at 00:00 UTC to the first Friday of the next. When a new season starts, every player's rating is rounded to the nearest 100 and they play their placements again. The profile's <code>season</code> block always gives the current season's number and dates.</p>
+    </section>
+
+    <section class="section" id="stat-meanings">
+      <h2>What the stats mean</h2>
+      <p class="intro">Percentages are 0 to 100. A stat we could not work out comes back as <code>null</code>.</p>
+      <div class="table-wrap"><table><thead><tr><th>Field</th><th>What it means</th></tr></thead><tbody><tr><td><code>kd</code></td><td>Kills divided by deaths</td></tr><tr><td><code>adr</code></td><td>Average damage to enemies per round</td></tr><tr><td><code>headshotPct</code></td><td>Share of kills that were headshots</td></tr><tr><td><code>winRate</code></td><td>Share of maps won. Draws count as maps played</td></tr><tr><td><code>gameRating</code></td><td>Our own match rating, built from everything a player does, not just kills. 1.00 is an average CS:GO Project player. It is scaled on our own players, so it is not the same number as other sites&#x27; ratings</td></tr><tr><td><code>kast</code></td><td>Share of rounds with a kill, an assist, survival, or a death that a teammate traded</td></tr><tr><td><code>roundSwing</code></td><td>How much the player moved their team&#x27;s chance of winning each round, on average, in percentage points</td></tr><tr><td><code>survivedPct</code></td><td>Share of rounds survived</td></tr><tr><td><code>accuracy</code></td><td>Share of bullets that hit anyone</td></tr><tr><td><code>spottedAccuracy</code></td><td>Share of bullets that hit, counting only shots fired with an enemy in sight</td></tr><tr><td><code>headAccuracy</code></td><td>Share of bullets that hit the head</td></tr><tr><td><code>sprayAccuracy</code></td><td>Accuracy from the fourth bullet of a burst onwards</td></tr><tr><td><code>counterStrafePct</code></td><td>Share of shots fired while properly stopped</td></tr><tr><td><code>reactionMs</code></td><td>Time from an enemy coming into sight to the first shot, in milliseconds. Lower is better</td></tr><tr><td><code>crosshairDegrees</code></td><td>How far the crosshair was from the enemy&#x27;s head when they came into sight. Lower is better</td></tr><tr><td><code>enemiesPerFlash</code></td><td>Enemies blinded per flashbang thrown</td></tr><tr><td><code>teammatesPerFlash</code></td><td>Teammates blinded per flashbang thrown. Lower is better</td></tr><tr><td><code>blindSecondsPerFlash</code></td><td>Seconds of enemy blindness per flashbang</td></tr><tr><td><code>damagePerHe</code></td><td>Damage per HE grenade</td></tr><tr><td><code>utilityAdr</code></td><td>Grenade and fire damage per round</td></tr><tr><td><code>unusedUtilityOnDeath</code></td><td>Average value of grenades still held when dying, in game dollars. Lower is better</td></tr><tr><td><code>tradeKillPct</code></td><td>Share of teammates&#x27; deaths the player traded straight away</td></tr><tr><td><code>tradedDeathPct</code></td><td>Share of the player&#x27;s deaths that a teammate traded</td></tr><tr><td><code>openingAttemptPct</code></td><td>Share of rounds where the player was in the first fight</td></tr><tr><td><code>openingWinPct</code></td><td>Share of those first fights the player won</td></tr><tr><td><code>clutchWinPct</code></td><td>Share of clutches won (last alive against one or more)</td></tr><tr><td><code>tRating, ctRating</code></td><td>Rating on each side of the map</td></tr><tr><td><code>skillRatings</code></td><td>Aim, utility, positioning, trading, opening duels and clutches, each out of 100, where 100 is top professional level</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section" id="ban-fields">
+      <h2>Ban fields</h2>
+      <div class="table-wrap"><table><thead><tr><th>Field</th><th>Values</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>cheating</code>, <code>ban-evasion</code>, <code>smurfing</code>, <code>griefing</code>, <code>toxicity</code>, <code>match-abandon</code> or <code>other</code></td></tr><tr><td><code>decidedBy</code></td><td><code>anti-cheat</code> (found by our anti-cheat), <code>staff</code> (a staff member) or <code>automatic</code> (one of our automatic checks)</td></tr><tr><td><code>scope</code></td><td><code>all</code> (cannot use CS:GO Project at all), <code>matchmaking</code> (cannot queue) or <code>launcher</code> (cannot open the launcher)</td></tr><tr><td><code>startedAt</code></td><td>When the ban was made</td></tr><tr><td><code>endsAt</code></td><td>When it runs out. <code>null</code> means permanent</td></tr><tr><td><code>liftedAt</code></td><td>When staff ended it early, for example after an appeal. <code>null</code> if they did not</td></tr><tr><td><code>active</code></td><td>Whether it is in force right now</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section" id="tryit">
+      <h2>Try it live</h2>
+      <p class="intro">Send a real request from this page and see the answer.</p>
+      <div class="callout warn"><p>Only use a test key here. Your key stays in this page and is only sent to our API, but browsers are not the place for your real key.</p></div>
+      <form class="tryit" id="tryit-form" autocomplete="off">
+        <div class="field">
+          <label for="tryit-key">Your partner key</label>
+          <input id="tryit-key" type="password" placeholder="csp_..." spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="tryit-route">What to ask for</label>
+          <select id="tryit-route">
+            <option value="me">Check your key</option>
+            <option value="player" selected>Player profile</option>
+            <option value="players">Several players at once</option>
+            <option value="stats">Player stats</option>
+            <option value="matches">Match history</option>
+            <option value="match">One match</option>
+            <option value="bans">A player's bans</option>
+            <option value="feed">Ban feed</option>
+            <option value="leaderboard">Leaderboard</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field" id="tryit-id-field">
+            <label for="tryit-id" id="tryit-id-label">Steam ID</label>
+            <input id="tryit-id" type="text" spellcheck="false" placeholder="7656119...">
+            <small id="tryit-id-help"></small>
+          </div>
+          <div class="field">
+            <label for="tryit-settings">Settings</label>
+            <input id="tryit-settings" type="text" spellcheck="false" placeholder="mode=5v5&amp;season=current">
+            <small>Optional, written like a web address: <code>limit=5&amp;mode=wingman</code></small>
+          </div>
+        </div>
+        <p class="tryit-url" id="tryit-url"></p>
+        <button class="button button-main" type="submit">Send request</button>
+        <div class="tryit-result" id="tryit-result" hidden aria-live="polite">
+          <div class="tryit-status" id="tryit-status"></div>
+          <div class="code"><pre id="tryit-output"></pre></div>
+        </div>
+      </form>
+    </section>
+
+    <section class="section" id="help">
+      <h2>Help and changes</h2>
+      <p>Stuck, or need something the API doesn't give yet? Open a ticket in the <a href="https://discord.gg/your-invite">CS:GO Project Discord</a> and say you are a partner. Include the address you called and the <code>error</code> you got back.</p>
+      <p>This is version 1. We will add new fields and endpoints without warning, so make sure your code ignores fields it doesn't know. Anything that would break your code will go out as <code>/v2</code>, with notice.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>&copy; 2026 CS:GO Project. An independent community project.</span>
+    <span><a href="https://example.com">example.com</a> &nbsp; <a href="https://example.com/terms.html">Terms</a> &nbsp; <a href="https://example.com/privacy.html">Privacy</a></span>
+  </div>
+</footer>
+<script src="/developers.js?v=20261122"></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+/* The looks of the friends page. */
+
+.friends-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.friends-intro {
+  color: var(--color-text-muted);
+  max-width: 56ch;
+  margin-top: var(--space-2);
+}
+
+.friends-search-card {
+  /* .reveal's fade-in animation leaves a `transform` on this card, which
+     creates its own stacking context - without an explicit z-index here it
+     paints below the later .reveal cards in the summary panel regardless of
+     the dropdown's z-index, since that z-index only wins inside this
+     context. Lift the whole card above them so the dropdown shows on top. */
+  position: relative;
+  z-index: 2;
+}
+
+.friends-search-row {
+  display: flex;
+  gap: var(--space-3);
+}
+.friends-search-row .search-input {
+  flex: 1;
+}
+
+.friends-search-input-wrap {
+  position: relative;
+  flex: 1;
+}
+.friends-search-input-wrap .search-input {
+  width: 100%;
+}
+
+.friends-search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: var(--space-2);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  box-shadow: var(--shadow-2);
+  z-index: var(--z-dropdown);
+  max-height: 320px;
+  overflow-y: auto;
+}
+.friends-search-result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+.friends-search-result:last-child {
+  border-bottom: none;
+}
+.friends-search-result-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--fw-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.friends-search-empty {
+  padding: var(--space-4);
+  color: var(--color-text-faint);
+  font-size: var(--fs-200);
+  text-align: center;
+}
+.friends-search-loading {
+  padding: var(--space-4);
+  color: var(--color-text-faint);
+  font-size: var(--fs-200);
+  text-align: center;
+}
+
+.friends-body {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.friend-panel-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+.friend-panel-title span {
+  color: var(--color-text-faint);
+  font-size: var(--fs-200);
+  margin-left: var(--space-2);
+}
+
+.card-meta-link {
+  color: var(--color-accent-hover);
+  font-size: var(--fs-200);
+  font-weight: var(--fw-medium);
+}
+.card-meta-link:hover {
+  color: var(--color-text);
+}
+
+.friend-panel-offline {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Online-first grouping headers within the accepted-friends list (see
+   js/friends.js's renderFriendsList) - a plain label + status dot, not a
+   full section heading, so it doesn't compete with .friend-panel-title
+   above it. */
+.friend-group-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--fs-100);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-faint);
+}
+.friend-panel-offline > .friend-group-label {
+  padding-top: 0;
+}
+.friend-group-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-success);
+  flex-shrink: 0;
+}
+.friend-panel-offline .friend-group-dot {
+  background: var(--color-text-faint);
+}
+
+.friend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3);
+  border-top: 1px solid var(--color-border);
+  box-shadow: inset 3px 0 0 transparent;
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+.friend-item:first-of-type {
+  border-top: none;
+}
+
+.friend-item.reveal:nth-of-type(2) {
+  animation-delay: 40ms;
+}
+.friend-item.reveal:nth-of-type(3) {
+  animation-delay: 80ms;
+}
+.friend-item.reveal:nth-of-type(4) {
+  animation-delay: 120ms;
+}
+.friend-item.reveal:nth-of-type(5) {
+  animation-delay: 160ms;
+}
+.friend-item:hover,
+.friend-item:focus-within {
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.friend-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Real online-status dot on the avatar itself, alongside the existing
+   Online/Offline .friend-pill badge at the end of the row - same
+   affordance as the sidebar's own .sidebar-user-status dot, just scoped to
+   friends who are actually online right now (friends.js only ever renders
+   this element for an online row). */
+.friend-avatar {
+  position: relative;
+}
+.friend-avatar-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-success);
+  border: 2px solid var(--color-surface);
+}
+
+/* Wraps avatar + name for accepted friends only, linking to their read-only
+   profile - the rest of the row (status pill, Remove button) stays outside
+   so those clicks don't navigate. Takes over .friend-meta's flex:1 since
+   .friend-meta is now nested inside this instead of a direct flex child. */
+.friend-item-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-1);
+}
+.friend-item-identity:hover .friend-name,
+.friend-item-identity:focus-visible .friend-name {
+  text-decoration: underline;
+}
+.friend-item-identity:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.friend-name {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.friend-status {
+  font-size: var(--fs-200);
+  color: var(--color-text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friends-summary-panel {
+  display: grid;
+  gap: var(--space-4);
+}
+.friends-summary-panel .reveal:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+/* Same icon-chip language as the dashboard's stat tiles (app.css's
+   .stat-tile-icon, already loaded here) - accent-tinted box above the
+   label rather than a bare text card. */
+.summary-card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-1);
+  display: grid;
+  place-items: center;
+  background: var(--color-accent-muted);
+  margin-bottom: var(--space-3);
+}
+.summary-card-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--color-accent-hover);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.summary-card h3 {
+  font-size: var(--fs-500);
+  margin-block: var(--space-2);
+}
+.summary-card > p:not(.label) {
+  color: var(--color-text-muted);
+  font-size: var(--fs-200);
+  margin-bottom: var(--space-4);
+}
+.summary-meta {
+  display: flex;
+  gap: var(--space-3);
+}
+.summary-pill {
+  flex: 1;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  text-align: center;
+}
+.summary-pill span {
+  display: block;
+  font-size: var(--fs-100);
+  color: var(--color-text-faint);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  margin-bottom: var(--space-1);
+}
+.summary-pill strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-500);
+}
+
+@media (max-width: 1024px) {
+  .friends-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* One line per friend on a phone: picture, name, then the button. The dot on
+   the picture and the line under the name already say who is online. */
+@media (max-width: 640px) {
+  .friends-body .card {
+    padding: var(--space-4);
+  }
+  .friend-item {
+    gap: var(--space-2);
+    padding-inline: 0;
+  }
+  .friend-item .friend-pill {
+    display: none;
+  }
+  .friend-item .btn {
+    flex-shrink: 0;
+    padding-inline: var(--space-3);
+  }
+  .friend-group-label {
+    padding-inline: 0;
+  }
+  .friend-panel-title span {
+    margin-left: 0;
+  }
+}

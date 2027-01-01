@@ -1,0 +1,9 @@
+{
+  "login.title": "登录 | CS:GO Project",
+  "login.description": "使用你的 Steam 账号登录 CS:GO Project，查看你的资料和战绩。",
+  "login.p1": "账号登录",
+  "login.h11": "使用 Steam 登录",
+  "login.p2": "使用 Steam 登录，查看你的 CS:GO Project 资料、库存和比赛记录。",
+  "login.text1": "通过 Steam 继续",
+  "login.p3": "你将被转到 Steam 登录。我们只会收到你的 Steam ID、昵称和头像。"
+}

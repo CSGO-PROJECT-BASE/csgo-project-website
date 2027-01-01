@@ -1,0 +1,23 @@
+{
+  "matches.title": "Matchs | CS:GO Project",
+  "matches.description": "Historique des matchs CS:GO Project.",
+  "matches.p1": "Compétition",
+  "matches.h11": "Historique des matchs",
+  "matches.arialabel1": "Sections des matchs",
+  "matches.button1": "Historique des matchs",
+  "matches.button2": "Bibliothèque de démos",
+  "matches.a1": "&larr; Retour au profil",
+  "matches.arialabel2": "Filtrer par résultat",
+  "matches.button3": "Tous",
+  "matches.button4": "Victoires",
+  "matches.button5": "Défaites",
+  "matches.mapFilter": "Filtrer par carte",
+  "matches.span1": "Aucune démo pour l'instant",
+  "matches.span2": "Les enregistrements de vos matchs apparaîtront ici dès qu'ils seront disponibles.",
+  "matches.js.noneTitle": "Aucun match ne correspond à ces filtres",
+  "matches.js.noneBody": "Essayez un autre résultat ou une autre carte.",
+  "matches.js.clearFilters": "Effacer les filtres",
+  "matches.js.showing": "Matchs {from}–{to} sur {total}",
+  "matches.js.anyMap": "Toutes les cartes",
+  "matches.js.loadFailed": "Impossible de charger vos matchs - veuillez réessayer."
+}

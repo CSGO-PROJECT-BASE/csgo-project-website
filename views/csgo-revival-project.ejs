@@ -1,0 +1,49 @@
+<%# A page for people who search what the project is. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('partials/head', { title: t('csgo-revival-project.title'), description: t('csgo-revival-project.description'), pageStylesheet: 'styles.css', ogCard: 'csgo-revival-project' }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+<%- include('partials/marketing-header') %>
+
+  <%# Words from Marketing, 20 Dec 2026. Only change them for true ones. %>
+  <main id="main">
+    <section class="legal">
+      <div class="container legal-layout">
+        <div class="legal-content">
+          <p class="label reveal"><%- th('csgo-revival-project.p1') %></p>
+          <h1 class="reveal"><%- th('csgo-revival-project.h11') %></h1>
+          <p class="reveal"><%- th('csgo-revival-project.p2') %></p>
+          <p class="reveal"><%- th('csgo-revival-project.p3') %></p>
+          <h2 class="reveal"><%- th('csgo-revival-project.h21') %></h2>
+          <p class="reveal"><%- th('csgo-revival-project.p4') %></p>
+          <h2 class="reveal"><%- th('csgo-revival-project.h22') %></h2>
+          <ul class="reveal">
+            <li><%- th('csgo-revival-project.li1') %></li>
+            <li><%- th('csgo-revival-project.li2') %></li>
+            <li><%- th('csgo-revival-project.li3') %></li>
+            <li><%- th('csgo-revival-project.li4') %></li>
+            <li><%- th('csgo-revival-project.li5') %></li>
+          </ul>
+          <h2 class="reveal"><%- th('csgo-revival-project.h23') %></h2>
+          <p class="reveal"><%- th('csgo-revival-project.p5') %></p>
+          <h2 class="reveal"><%- th('csgo-revival-project.h24') %></h2>
+          <p class="reveal"><%- th('csgo-revival-project.p6') %></p>
+          <h2 class="reveal"><%- th('csgo-revival-project.h25') %></h2>
+          <p class="reveal"><%- th('csgo-revival-project.p7') %></p>
+          <h2 class="reveal"><%- th('csgo-revival-project.h26') %></h2>
+          <p class="reveal"><%- th('csgo-revival-project.p8') %></p>
+          <p class="hero-actions reveal"><%- th('csgo-revival-project.p9') %></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<%- include('partials/footer') %>
+
+<%- include('partials/scripts', { scripts: ['auth.js', 'user.js', 'reveal.js', 'script.js'] }) %>
+</body>
+</html>

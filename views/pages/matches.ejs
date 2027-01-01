@@ -1,0 +1,64 @@
+<%# The Matches page: your own recent matches. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('../partials/head', { title: t('matches.title'), description: t('matches.description'), pageStylesheets: ['app.css', 'matches.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('common.skip') %></a>
+
+  <div class="app-shell">
+<%- include('../partials/app-sidebar', { active: active }) %>
+
+    <main id="main" class="dashboard-main matches-page">
+      <section class="matches-panel">
+        <div class="page-head matches-header-row">
+          <div>
+            <p class="label"><%- th('matches.p1') %></p>
+            <h1><%- th('matches.h11') %></h1>
+          </div>
+          <div class="matches-filters">
+            <div class="tabs tabs--pill" role="tablist" aria-label="<%= t('matches.arialabel1') %>">
+              <button role="tab" id="matches-tab-history" aria-selected="true" aria-controls="matches-panel-history" type="button"><%- th('matches.button1') %></button>
+              <button role="tab" id="matches-tab-demos" aria-selected="false" aria-controls="matches-panel-demos" type="button"><%- th('matches.button2') %></button>
+            </div>
+            <span class="tier-chip" id="matchesTierChip" hidden></span>
+            <a class="btn btn--ghost btn--sm back-button" href="<%= localHref('/pages/profile.html') %>"><%- th('matches.a1') %></a>
+          </div>
+        </div>
+
+        <div id="matches-panel-history" role="tabpanel" aria-labelledby="matches-tab-history" tabindex="0">
+          <div class="map-breakdown" id="mapBreakdown" hidden></div>
+
+          <div class="matches-toolbar">
+            <div class="segmented" id="resultFilter" role="group" aria-label="<%= t('matches.arialabel2') %>">
+              <button type="button" class="segmented-btn is-active" data-result-filter="all"><%- th('matches.button3') %></button>
+              <button type="button" class="segmented-btn" data-result-filter="win"><%- th('matches.button4') %></button>
+              <button type="button" class="segmented-btn" data-result-filter="loss"><%- th('matches.button5') %></button>
+            </div>
+            <label><span class="sr-only"><%= t('matches.mapFilter') %></span> <select class="field-input matches-map-select" id="mapFilter"> <option value=""><%= t('matches.js.anyMap') %></option> </select></label>
+          </div>
+
+          <div class="card matches-table-card">
+<%- include('../partials/match-table', { matches: [] }) %>
+            <div class="matches-footer matches-pagination" id="matchesPagination" hidden>
+              <p class="matches-pagination-summary" id="matchesPaginationSummary"></p>
+              <div class="pager" id="matchesPager"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="matches-panel-demos" role="tabpanel" aria-labelledby="matches-tab-demos" tabindex="0" hidden>
+          <div class="card empty-state">
+            <span class="empty-state-title"><%- th('matches.span1') %></span>
+            <span class="empty-state-body"><%- th('matches.span2') %></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script type="application/json" id="pageWords"><%- scriptWords('matches') %></script>
+<%- include('../partials/scripts', { scripts: ['words.js', 'auth.js', 'user.js', 'reveal.js', 'tabs.js', 'app.js', 'sidebar.js', 'matchHistory.js', 'matches.js'] }) %>
+</body>
+</html>

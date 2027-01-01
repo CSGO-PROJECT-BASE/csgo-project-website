@@ -1,0 +1,228 @@
+/* The looks of the sign-in page. */
+
+body {
+  background: radial-gradient(120% 130% at 0% 0%, var(--color-surface-alt) 0%, var(--color-bg) 50%, #05070a 100%);
+  min-height: 100vh;
+}
+
+/* Was min(1200px, calc(100% - 40px)) - a second, slightly different
+   definition of the same .container class styles.css already defines as
+   min(var(--container-max), calc(100% - 48px)). The only element that
+   actually uses .container on these auth pages is partials/auth-header's
+   header row, so there's no real narrower-context reason for these values
+   to differ - reconciled onto the token-based value. */
+.container {
+  width: min(var(--container-max), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.auth-header {
+  backdrop-filter: blur(10px);
+  background: rgba(5, 8, 15, 0.55);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.auth-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-4);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  min-width: 0;
+}
+.brand img {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+.brand-text {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 16px;
+  white-space: nowrap;
+}
+.brand-text-accent {
+  color: var(--color-brand-strike);
+}
+
+.back-link {
+  position: relative;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-size: var(--fs-200);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+  transition: color var(--duration-base) var(--ease-standard);
+}
+.back-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+.back-link:hover,
+.back-link:focus-visible {
+  color: var(--color-text);
+}
+.back-link:hover::after,
+.back-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.auth-main {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - 82px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+.auth-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, var(--color-surface-alt) 64%);
+  z-index: 0;
+}
+
+.auth-panel {
+  position: relative;
+  z-index: 1;
+  width: min(600px, 100%);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2);
+  padding: var(--space-7);
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+/* Guards against the login form flashing visible for an already-signed-in
+   user while login.js's isAuthenticated() check is still in flight - the
+   panel starts hidden and login.js removes "is-checking" once the check
+   resolves (redirecting away if signed in, revealing the form otherwise).
+   Scoped under html.js (set synchronously by no-fouc.js before first paint,
+   independent of login.js) so a user with JS disabled - who will never get
+   the class removed - still gets the panel visible immediately instead of
+   permanently hidden. */
+html.js .auth-panel.is-checking {
+  opacity: 0;
+}
+
+/* Shared by login/404/access-denied (all three load login.css and reuse
+   this exact class) - a soft glow behind the icon instead of a flat chip,
+   same corner-light language as the app hero panels' .hero-glow. */
+.login-icon {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-2);
+  background: var(--color-accent-muted);
+  color: var(--color-accent-hover);
+  margin-bottom: var(--space-4);
+}
+.login-icon::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  z-index: -1;
+  background: radial-gradient(circle, rgba(78, 130, 255, 0.22) 0%, transparent 70%);
+  filter: blur(4px);
+}
+.login-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.auth-panel h1 {
+  font-size: var(--fs-700);
+  margin-block: var(--space-2) var(--space-4);
+}
+
+.auth-panel > .reveal:nth-child(1) {
+  animation-delay: 0ms;
+}
+.auth-panel > .reveal:nth-child(2) {
+  animation-delay: 80ms;
+}
+.auth-panel > .reveal:nth-child(3) {
+  animation-delay: 160ms;
+}
+.auth-panel > .reveal:nth-child(4) {
+  animation-delay: 160ms;
+}
+.auth-panel > .reveal:nth-child(5) {
+  animation-delay: 220ms;
+}
+.auth-panel > .reveal:nth-child(6) {
+  animation-delay: 280ms;
+}
+.auth-panel > .reveal:nth-child(7) {
+  animation-delay: 340ms;
+}
+
+.subtext {
+  color: var(--color-text-muted);
+  font-size: var(--fs-300);
+  margin-bottom: var(--space-4);
+}
+
+.steam-login {
+  width: 100%;
+  margin-bottom: var(--space-4);
+}
+
+.note {
+  font-size: var(--fs-200);
+  color: var(--color-text-faint);
+}
+
+@media (max-width: 480px) {
+  .auth-panel {
+    padding: var(--space-6);
+  }
+}
+
+/* The narrowest phones: logo, name and "Back to Home" on one line, and room
+   around the words in the long sign-in button. */
+@media (max-width: 400px) {
+  .auth-header .brand {
+    gap: var(--space-2);
+  }
+  .auth-header .brand img {
+    width: 24px;
+    height: 24px;
+  }
+  .auth-header .brand-text {
+    font-size: 13px;
+  }
+  .auth-header .back-link {
+    font-size: 1.3rem;
+  }
+  .auth-main .btn {
+    padding-inline: var(--space-3);
+    font-size: 1.5rem;
+  }
+}

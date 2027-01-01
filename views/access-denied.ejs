@@ -1,0 +1,45 @@
+<%# "This account can't sign in", with own words for a ban. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<% const isBanned = typeof banned !== 'undefined' && banned === true; %>
+<%- include('partials/head', { title: (isBanned ? 'Account Banned' : 'Access Denied') + ' | CS:GO Project', description: 'This Steam account is not authorised to access CS:GO Project.', pageStylesheets: ['login.css', 'access-denied.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<%- include('partials/auth-header') %>
+
+  <main id="main" class="auth-main">
+    <section class="auth-panel" aria-labelledby="denied-title">
+      <div class="login-icon reveal" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5z" /><path d="m9.5 9.5 5 5m0-5-5 5" /></svg>
+      </div>
+<% if (isBanned) { %>
+      <p class="label reveal">Account Banned</p>
+      <h1 id="denied-title" class="reveal">This Steam Account Is Banned</h1>
+      <p class="subtext reveal">
+        This Steam account is banned from CS:GO Project, so it can't sign in to the website.
+        If you think the ban is a mistake, you can appeal it. Staff read every appeal and their answer shows on the appeal page.
+      </p>
+
+      <a class="btn btn--primary reveal" href="/appeal.html">Appeal This Ban</a>
+      <a class="btn btn--secondary reveal" href="/auth/steam">Try Another Steam Account</a>
+<% } else { %>
+      <p class="label reveal">Access Denied</p>
+      <h1 id="denied-title" class="reveal">This Steam Account Doesn't Have Access Yet</h1>
+      <p class="subtext reveal">
+        Access is by invite. Apply in our Discord: once you pass the join check, our bot sends you your own
+        invite code. Sign up in the CS:GO Project app with it, then sign in here with the same Steam account.
+      </p>
+
+      <a class="btn btn--primary reveal" href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer">Request Access in Discord</a>
+      <p class="note reveal">Can't use Discord? <a href="/verify.html">Get your invite code on our website</a>.</p>
+      <a class="btn btn--secondary reveal" href="/auth/steam">Try Another Steam Account</a>
+<% } %>
+    </section>
+  </main>
+
+<%- include('partials/scripts', { scripts: ['reveal.js', 'script.js'] }) %>
+</body>
+</html>

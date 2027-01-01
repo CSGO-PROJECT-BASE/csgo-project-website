@@ -1,0 +1,329 @@
+<%# Skins: every skin our players own. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('../partials/head', { title: t('csdb.title'), description: t('csdb.description'), pageStylesheets: ['app.css', 'csdb.css'] }) %>
+</head>
+<body>
+  <a class="skip-link" href="#db-results">Skip to results</a>
+  <div class="app-shell">
+<%- include('../partials/app-sidebar', { active: active }) %>
+
+    <main id="main" class="dashboard-main db-page">
+      <h1 class="sr-only"><%- th('csdb.h11') %></h1>
+      <div class="db-container">
+        <div class="db-sidebar-backdrop" id="dbSidebarBackdrop" hidden></div>
+
+        <aside class="db-sidebar" id="dbSidebarFilters" aria-label="<%= t('csdb.arialabel1') %>">
+
+          <button class="db-sidebar-close" type="button" aria-label="<%= t('csdb.arialabel2') %>">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m16 15-3-3 3-3" /></svg>
+          </button>
+          <div class="db-search-input-wrap">
+            <svg class="db-search-input-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="<%= t('csdb.placeholderSearch') %>"
+              class="db-search-input"
+              aria-label="<%= t('csdb.arialabel3') %>">
+            <span class="db-search-hint" aria-hidden="true">/</span>
+          </div>
+
+          <div class="db-filter-section" data-filter="sort">
+            <button class="db-filter-header" data-section="sortBy" aria-expanded="false" aria-controls="sortBy" type="button">
+              <span class="db-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4" /></svg></span>
+              <span><%- th('csdb.span1') %></span>
+              <span class="db-filter-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+            </button>
+            <div class="db-filter-content" id="sortBy">
+              <div class="db-filter-content-inner">
+                <select id="sortSelectTop" class="db-select" aria-label="<%= t('csdb.arialabel4') %>">
+                  <option value="lowfloat"><%- th('csdb.option1') %></option>
+                  <option value="highfloat"><%- th('csdb.option2') %></option>
+                  <option value="highvalue"><%- th('csdb.option3') %></option>
+                  <option value="lowvalue"><%- th('csdb.option4') %></option>
+                  <option value="newid"><%- th('csdb.option5') %></option>
+                  <option value="oldid"><%- th('csdb.option6') %></option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="db-filter-section" data-filter="itemType">
+            <button class="db-filter-header" data-section="itemType" aria-expanded="false" aria-controls="itemType" type="button">
+              <span class="db-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg></span>
+              <span><%- th('csdb.span2') %></span>
+              <span class="db-filter-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+            </button>
+            <div class="db-filter-content" id="itemType">
+              <div class="db-filter-content-inner">
+                <select id="itemTypeSelect" class="db-select" aria-label="<%= t('csdb.arialabel5') %>">
+                  <option value=""><%- th('csdb.option7') %></option>
+                  <option value="weapon"><%- th('csdb.option8') %></option>
+                  <option value="knife"><%- th('csdb.option9') %></option>
+                  <option value="glove"><%- th('csdb.option10') %></option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="db-filter-section" data-filter="wear">
+            <button class="db-filter-header" data-section="wear" aria-expanded="false" aria-controls="wear" type="button">
+              <span class="db-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0" /><path d="M12 18l4.5-6.5" /><circle cx="12" cy="18" r="1" /></svg></span>
+              <span><%- th('csdb.span3') %></span>
+              <span class="db-filter-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+            </button>
+            <div class="db-filter-content" id="wear">
+              <div class="db-filter-content-inner">
+                <div class="db-slider-wrap">
+                  <input type="range" id="minFloat" min="0" max="1" step="0.000001" value="0" class="db-slider db-slider-min" aria-label="<%= t('csdb.arialabel6') %>">
+                  <input type="range" id="maxFloat" min="0" max="1" step="0.000001" value="1" class="db-slider db-slider-max" aria-label="<%= t('csdb.arialabel7') %>">
+                </div>
+                <div class="db-slider-labels" aria-hidden="true">
+                  <span><%- th('csdb.span4') %></span>
+                  <span><%- th('csdb.span5') %></span>
+                </div>
+                <div class="db-slider-values">
+                  <input type="number" id="minValue" class="db-slider-input" min="0" max="1" step="0.000001" value="0" aria-label="<%= t('csdb.arialabel8') %>">
+                  <input type="number" id="maxValue" class="db-slider-input" min="0" max="1" step="0.000001" value="1" aria-label="<%= t('csdb.arialabel9') %>">
+                </div>
+                <p class="field-error-message" id="wearRangeError" hidden><%- th('csdb.p1') %></p>
+                <div class="db-wear-buttons" role="group" aria-label="<%= t('csdb.arialabel10') %>">
+                  <button class="db-wear-btn" data-min="0" data-max="0.07" type="button"><%- th('csdb.button1') %></button>
+                  <button class="db-wear-btn" data-min="0.07" data-max="0.15" type="button"><%- th('csdb.button2') %></button>
+                  <button class="db-wear-btn" data-min="0.15" data-max="0.38" type="button"><%- th('csdb.button3') %></button>
+                  <button class="db-wear-btn" data-min="0.38" data-max="0.45" type="button"><%- th('csdb.button4') %></button>
+                  <button class="db-wear-btn" data-min="0.45" data-max="1" type="button"><%- th('csdb.button5') %></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="db-filter-section" data-filter="special">
+            <button class="db-filter-header" data-section="special" aria-expanded="false" aria-controls="special" type="button">
+              <span class="db-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg></span>
+              <span><%- th('csdb.span6') %></span>
+              <span class="db-filter-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+            </button>
+            <div class="db-filter-content" id="special">
+              <div class="db-filter-content-inner">
+                <label class="db-checkbox-label"><%- th('csdb.label1') %></label>
+                <label class="db-checkbox-label"><%- th('csdb.label2') %></label>
+                <label class="db-checkbox-label"><%- th('csdb.label3') %></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="db-filter-section" data-filter="pattern">
+            <button class="db-filter-header" data-section="pattern" aria-expanded="false" aria-controls="pattern" type="button">
+              <span class="db-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></svg></span>
+              <span><%- th('csdb.span7') %></span>
+              <span class="db-filter-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+            </button>
+            <div class="db-filter-content" id="pattern">
+              <div class="db-filter-content-inner">
+                <input type="number" id="patternSeed" placeholder="<%= t('csdb.placeholder1') %>" class="db-input" aria-label="<%= t('csdb.arialabel11') %>">
+              </div>
+            </div>
+          </div>
+
+          <div class="db-filter-section" data-filter="stickers">
+            <button class="db-filter-header" data-section="stickers" aria-expanded="false" aria-controls="stickers" type="button">
+              <span class="db-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z" /></svg></span>
+              <span><%- th('csdb.span8') %></span>
+              <span class="db-filter-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+            </button>
+            <div class="db-filter-content" id="stickers">
+              <div class="db-filter-content-inner">
+                <% [1,2,3,4,5].forEach(function (n) { %>
+                <div class="db-sticker-row">
+                  <span class="db-sticker-row-label">Sticker <%= n %></span>
+                  <select class="db-select db-sticker-slot-select" data-slot="<%= n - 1 %>" aria-label="Sticker slot <%= n %>">
+                    <option value=""><%- th('csdb.option11') %></option>
+                  </select>
+                </div>
+                <% }) %>
+              </div>
+            </div>
+          </div>
+
+          <div class="db-filter-section" data-filter="rarity">
+            <button class="db-filter-header" data-section="rarity" aria-expanded="false" aria-controls="rarity" type="button">
+              <span class="db-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" /><path d="M2 9h20" /><path d="M9 3l-1 6 4 12 4-12-1-6" /></svg></span>
+              <span><%- th('csdb.span9') %></span>
+              <span class="db-filter-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+            </button>
+            <div class="db-filter-content" id="rarity">
+              <div class="db-filter-content-inner">
+                <select id="raritySelect" class="db-select" aria-label="<%= t('csdb.arialabel12') %>">
+                  <option value=""><%- th('csdb.option12') %></option>
+                  <option value="consumer"><%- th('csdb.option13') %></option>
+                  <option value="industrial"><%- th('csdb.option14') %></option>
+                  <option value="mil-spec"><%- th('csdb.option15') %></option>
+                  <option value="restricted"><%- th('csdb.option16') %></option>
+                  <option value="classified"><%- th('csdb.option17') %></option>
+                  <option value="covert"><%- th('csdb.option18') %></option>
+                  <option value="contraband"><%- th('csdb.option19') %></option>
+                  <option value="gold"><%- th('csdb.option20') %></option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="db-filter-section" data-filter="collection">
+            <button class="db-filter-header" data-section="collection" aria-expanded="false" aria-controls="collection" type="button">
+              <span class="db-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><path d="M3.27 6.96 12 12.01l8.73-5.05" /><path d="M12 22.08V12" /></svg></span>
+              <span><%- th('csdb.span10') %></span>
+              <span class="db-filter-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+            </button>
+            <div class="db-filter-content" id="collection">
+              <div class="db-filter-content-inner">
+
+                <select id="collectionSelect" class="db-select" aria-label="<%= t('csdb.arialabel13') %>">
+                  <option value=""><%- th('csdb.option21') %></option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="db-filter-section" data-filter="tournament">
+            <button class="db-filter-header" data-section="tournament" aria-expanded="false" aria-controls="tournament" type="button">
+              <span class="db-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v6a5 5 0 0 1-10 0z" /><path d="M7 5H4a2 2 0 0 0 2 4h1" /><path d="M17 5h3a2 2 0 0 1-2 4h-1" /></svg></span>
+              <span><%- th('csdb.span11') %></span>
+              <span class="db-filter-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+            </button>
+            <div class="db-filter-content" id="tournament">
+              <div class="db-filter-content-inner">
+                <label class="db-field-label" for="tournamentSelect"><%- th('csdb.label4') %></label>
+                <select id="tournamentSelect" class="db-select" aria-label="<%= t('csdb.arialabel14') %>">
+                  <option value=""><%- th('csdb.option22') %></option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="db-filter-section" data-filter="source">
+            <button class="db-filter-header" data-section="source" aria-expanded="false" aria-controls="source" type="button">
+              <span class="db-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg></span>
+              <span><%- th('csdb.span12') %></span>
+              <span class="db-filter-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+            </button>
+            <div class="db-filter-content" id="source">
+              <div class="db-filter-content-inner">
+                <label class="db-field-label" for="sourceSelect"><%- th('csdb.label5') %></label>
+                <select id="sourceSelect" class="db-select" aria-label="<%= t('csdb.arialabel15') %>">
+                  <option value=""><%- th('csdb.option23') %></option>
+                </select>
+                <label class="db-field-label" for="ownerSteamId"><%- th('csdb.label6') %></label>
+                <div class="db-field-with-icon">
+                  <input type="text" id="ownerSteamId" class="db-input" aria-label="<%= t('csdb.arialabel16') %>">
+                  <span class="db-field-info-icon" title="<%= t('csdb.title1') %>" aria-hidden="true">ⓘ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="db-filter-section" data-filter="age">
+            <button class="db-filter-header" data-section="age" aria-expanded="false" aria-controls="age" type="button">
+              <span class="db-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></span>
+              <span><%- th('csdb.span13') %></span>
+              <span class="db-filter-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+            </button>
+            <div class="db-filter-content" id="age">
+              <div class="db-filter-content-inner">
+                <div class="db-age-row">
+                  <label class="db-field-label" for="minAge"><%- th('csdb.label7') %></label>
+                  <input type="number" id="minAge" placeholder="<%= t('csdb.placeholder2') %>" class="db-input" aria-label="<%= t('csdb.arialabel17') %>">
+                </div>
+                <div class="db-age-row">
+                  <label class="db-field-label" for="maxAge"><%- th('csdb.label8') %></label>
+                  <input type="number" id="maxAge" placeholder="<%= t('csdb.placeholder3') %>" class="db-input" aria-label="<%= t('csdb.arialabel18') %>">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="db-reset-btn" type="button" aria-label="<%= t('csdb.arialabel19') %>">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>
+            <%- th('csdb.text5') %>
+          </button>
+        </aside>
+
+        <div class="db-main">
+          <button class="db-filters-toggle" type="button" aria-expanded="false" aria-controls="dbSidebarFilters" aria-label="<%= t('csdb.arialabel20') %>">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m6 9 3 3-3 3" /></svg>
+            <%- th('csdb.text6') %>
+          </button>
+          <p id="sortNote" class="db-sort-note" role="status" hidden></p>
+          <div class="db-table-wrap reveal" id="db-results">
+            <table class="db-table" id="dbTable">
+              <caption class="sr-only"><%- th('csdb.caption1') %></caption>
+              <thead>
+                <tr>
+                  <th scope="col"><%- th('csdb.th1') %></th>
+                  <th scope="col"><%- th('csdb.th2') %></th>
+                  <th scope="col"><%- th('csdb.th3') %></th>
+                  <th scope="col"><%- th('csdb.th4') %></th>
+                  <th scope="col"><%- th('csdb.th5', { tip: t('csdb.tipPrice').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') }) %></th>
+                  <th scope="col"><%- th('csdb.th6', { tip: t('csdb.tipApplied').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') }) %></th>
+                  <th scope="col"><%- th('csdb.th7') %></th>
+                  <th scope="col"><%- th('csdb.th8') %></th>
+                </tr>
+              </thead>
+              <tbody id="tableBody" role="rowgroup"></tbody>
+            </table>
+          </div>
+          <div class="cs-resultsbar">
+            <div id="resultsLabel" class="cs-resultsbar-label" aria-live="polite" aria-atomic="true"><%- th('csdb.div1') %></div>
+            <div class="cs-resultsbar-controls">
+              <label class="cs-resultsbar-field">
+                <span><%- th('csdb.span14') %></span>
+                <span class="currency-field">
+                  <select id="currencySelect" aria-label="<%= t('csdb.arialabel21') %>">
+                    <option value="USD" selected>USD $</option>
+                    <option value="EUR">EUR €</option>
+                    <option value="GBP">GBP £</option>
+                    <option value="CAD">CAD $</option>
+                    <option value="AUD">AUD $</option>
+                    <option value="JPY">JPY ¥</option>
+                    <option value="CNY">CNY ¥</option>
+                    <option value="BRL">BRL R$</option>
+                    <option value="RUB">RUB ₽</option>
+                  </select>
+                  <button type="button" class="currency-rates-info" id="currencyRatesInfo" aria-label="<%= t('csdb.arialabel22') %>" title="<%= t('csdb.title2') %>">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 16v-5" /><path d="M12 8h.01" /></svg>
+                  </button>
+                </span>
+              </label>
+              <label class="cs-resultsbar-field">
+                <span><%- th('csdb.span15') %></span>
+                <select id="perPageSelect" aria-label="<%= t('csdb.arialabel23') %>">
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50" selected>50</option>
+                  <option value="100">100</option>
+                </select>
+              </label>
+              <div class="cs-pager" role="group" aria-label="<%= t('csdb.arialabel24') %>">
+                <button id="prevPage" class="cs-pager-btn" type="button" aria-label="<%= t('csdb.arialabel25') %>"><%- th('csdb.button6') %></button>
+                <button id="nextPage" class="cs-pager-btn" type="button" aria-label="<%= t('csdb.arialabel26') %>"><%- th('csdb.button7') %></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="detailModal" class="modal-backdrop" hidden aria-hidden="true">
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <button id="closeModal" class="modal-close" type="button" aria-label="<%= t('csdb.arialabel27') %>">×</button>
+          <div id="modalContent"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script type="application/json" id="pageWords"><%- scriptWords('csdb') %></script>
+<%- include('../partials/scripts', { scripts: ['words.js', 'auth.js', 'user.js', 'util.js', 'reveal.js', 'tabs.js', 'app.js', 'sidebar.js', 'csdb.js'] }) %>
+</body>
+</html>

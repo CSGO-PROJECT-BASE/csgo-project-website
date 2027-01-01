@@ -1,0 +1,9 @@
+{
+  "login.title": "Вход | CS:GO Project",
+  "login.description": "Войдите в CS:GO Project через свой аккаунт Steam.",
+  "login.p1": "Доступ к аккаунту",
+  "login.h11": "Вход через Steam",
+  "login.p2": "Войдите через Steam, чтобы открыть свой профиль CS:GO Project, инвентарь и историю матчей.",
+  "login.text1": "Продолжить через Steam",
+  "login.p3": "Вы перейдёте на Steam, чтобы войти. Мы получаем только ваш Steam ID, имя и аватар."
+}

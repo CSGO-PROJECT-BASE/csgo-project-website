@@ -1,0 +1,29 @@
+<%# Terms of service page. The words are a template: put your own in. -%>
+<!doctype html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>" dir="<%= typeof langDir !== 'undefined' ? langDir : 'ltr' %>">
+<head>
+<%- include('partials/head', { ogCard: 'terms', title: 'Terms of Service | CS:GO Project', description: 'The rules for using CS:GO Project, including memberships, refunds, chargebacks and bans.', pageStylesheet: 'styles.css' }) %>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<%- include('partials/marketing-header') %>
+
+  <main id="main">
+    <section class="legal">
+      <div class="container legal-layout">
+        <div class="legal-content">
+          <p class="label reveal">Legal</p>
+          <h1 class="reveal">Terms of Service</h1>
+          <p class="reveal">Put your own text here. Say who runs this site and how to reach them, what you keep about
+            players, why, for how long, and how somebody can ask for it to be shown or deleted.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<%- include('partials/footer') %>
+
+<%- include('partials/scripts', { scripts: ['auth.js', 'user.js', 'reveal.js', 'script.js'] }) %>
+</body>
+</html>

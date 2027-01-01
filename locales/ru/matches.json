@@ -1,0 +1,23 @@
+{
+  "matches.title": "Матчи | CS:GO Project",
+  "matches.description": "История матчей CS:GO Project.",
+  "matches.p1": "Соревнуйтесь",
+  "matches.h11": "История матчей",
+  "matches.arialabel1": "Разделы матчей",
+  "matches.button1": "История матчей",
+  "matches.button2": "Библиотека демо",
+  "matches.a1": "&larr; Назад в профиль",
+  "matches.arialabel2": "Фильтр по результату",
+  "matches.button3": "Все",
+  "matches.button4": "Победы",
+  "matches.button5": "Поражения",
+  "matches.mapFilter": "Фильтр по карте",
+  "matches.span1": "Демо пока нет",
+  "matches.span2": "Записи ваших матчей появятся здесь, когда будут доступны.",
+  "matches.js.noneTitle": "Нет матчей под эти фильтры",
+  "matches.js.noneBody": "Попробуйте другой результат или карту.",
+  "matches.js.clearFilters": "Сбросить фильтры",
+  "matches.js.showing": "Показаны матчи {from}–{to} из {total}",
+  "matches.js.anyMap": "Любая карта",
+  "matches.js.loadFailed": "Не удалось загрузить ваши матчи. Попробуйте ещё раз."
+}
